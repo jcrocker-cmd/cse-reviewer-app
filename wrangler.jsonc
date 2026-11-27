@@ -1,0 +1,28 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "cse-review",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-11-01",
+
+  // The app page (public/index.html) is served as a static file.
+  // Only /api/* requests run the Worker code in src/worker.ts.
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "none",
+    "run_worker_first": ["/api/*"]
+  },
+
+  // No database_id needed: local dev uses a local SQLite file under .wrangler/,
+  // and `wrangler deploy` creates the real D1 database on first deploy.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "cse-review",
+      "migrations_dir": "./migrations"
+    }
+  ],
+
+  "observability": {
+    "enabled": true
+  }
+}

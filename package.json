@@ -1,0 +1,24 @@
+{
+  "name": "cse-review",
+  "private": true,
+  "type": "module",
+  "description": "CSE Professional mock exams with a pass/fail calendar. Cloudflare Workers + D1.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "types": "wrangler types",
+    "check": "tsc --noEmit",
+    "check:seeds": "node scripts/seed.mjs --check",
+    "db:migrate:local": "wrangler d1 migrations apply cse-review --local",
+    "db:migrate:remote": "wrangler d1 migrations apply cse-review --remote",
+    "db:seed:local": "node scripts/seed.mjs --local",
+    "db:seed:remote": "node scripts/seed.mjs --remote",
+    "db:reset:local": "node scripts/reset-local.mjs",
+    "db:sample:local": "node scripts/sample-local.mjs",
+    "db:sample:clear": "node scripts/sample-local.mjs --clear"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "wrangler": "^4.168.0"
+  }
+}

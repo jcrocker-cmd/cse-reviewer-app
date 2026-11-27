@@ -1,0 +1,2293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CSE Mock Exams</title>
+<style>html { color-scheme: light; } body { margin: 0; } [hidden] { display: none !important; } img { max-width: 100%; } :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&family=PT+Serif:wght@400;700&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+/* Layout: exam-booklet column for the test; scorebook dashboard around it.
+   Look: plain bond paper, graphite ink, typewritten numbers, highlighter yellow, red-pen pass marks, OMR dropout-red ovals. */
+:root {
+  --paper: #ebeae6;
+  --surface: #ffffff;
+  --ink: #1c1c1a;
+  --muted: #62605a;
+  --rule: #d3d1ca;
+  --accent: #1c1c1a;      /* graphite ink: primary buttons, links, chart line */
+  --mark: #f7d64a;        /* highlighter */
+  --mark-ink: #1c1c1a;
+  --dropout: #e3a193;     /* OMR answer sheets print their bubbles in dropout red */
+  --graphite: #2b2b28;
+  --good: #2f6b3c;
+  --good-soft: #e3eedf;
+  --bad: #b3261e;         /* red pen */
+  --bad-soft: #f6e0db;
+  --font-display: "Libre Franklin", "Franklin Gothic Medium", Arial, sans-serif;
+  --font-body: "PT Serif", Georgia, "Times New Roman", serif;
+  --font-mono: "Courier Prime", "Courier New", Courier, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #151513; --surface: #1e1e1b; --ink: #ebeae4; --muted: #a29f97; --rule: #3a3833;
+    --accent: #ebeae4; --mark: #e2c13a; --mark-ink: #1c1c1a; --dropout: #8e584f; --graphite: #ebeae4;
+    --good: #74c088; --good-soft: #1b2c1f; --bad: #f0806f; --bad-soft: #3a1c18;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #151513; --surface: #1e1e1b; --ink: #ebeae4; --muted: #a29f97; --rule: #3a3833;
+  --accent: #ebeae4; --mark: #e2c13a; --mark-ink: #1c1c1a; --dropout: #8e584f; --graphite: #ebeae4;
+  --good: #74c088; --good-soft: #1b2c1f; --bad: #f0806f; --bad-soft: #3a1c18;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font-display); font-size: 1rem; line-height: 1.5; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
+::selection { background: var(--mark); color: var(--mark-ink); }
+
+.wrap {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding-block: 24px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid;
+  gap: 18px;
+}
+.wrap.narrow { max-width: 800px; }
+
+h1, h2, h3, p { margin: 0; }
+.eyebrow { font: 400 0.92rem var(--font-mono); color: var(--muted); }
+h1 { font-weight: 800; font-size: clamp(1.9rem, 5vw, 2.6rem); line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; margin-top: 2px; }
+.card-title { font-size: 1.02rem; font-weight: 700; color: var(--ink); }
+.muted { color: var(--muted); }
+.small { font-size: 0.86rem; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 24px; }
+.countdown { color: var(--muted); font-size: 0.95rem; }
+.countdown strong { color: var(--ink); font: 700 1.25rem var(--font-mono); }
+
+.card { background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: clamp(16px, 3vw, 24px); display: grid; gap: 14px; min-width: 0; align-content: start; }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+.banner { padding: 12px 16px; border-radius: 4px; border: 1px solid var(--rule); background: var(--surface); font-size: 0.92rem; }
+.banner.bad { border-color: var(--bad); background: var(--bad-soft); }
+
+.btn { font: 600 0.92rem/1.2 var(--font-display); padding: 11px 16px; border-radius: 3px; cursor: pointer; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); text-align: center; }
+.btn:hover:not(:disabled) { border-color: var(--ink); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.btn.primary:hover:not(:disabled) { border-color: var(--accent); }
+.btn.danger { background: var(--bad); border-color: var(--bad); color: var(--surface); }
+.btn.small { padding: 7px 12px; font-size: 0.84rem; }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.link { background: none; border: 0; padding: 0; color: var(--ink); font: 600 0.86rem var(--font-display); cursor: pointer; text-decoration: underline; text-decoration-color: var(--mark); text-decoration-thickness: 3px; text-underline-offset: 2px; }
+
+/* Start panel */
+.sizes { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 10px; }
+.size-btn { display: grid; gap: 4px; text-align: left; padding: 16px; border-radius: 4px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); cursor: pointer; font-family: var(--font-display); }
+.size-btn:hover:not(:disabled) { border-color: var(--ink); }
+.size-btn.primary { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.size-btn:disabled { opacity: 0.5; cursor: default; }
+.size-name { font-weight: 700; font-size: 1.08rem; }
+.size-meta { font: 400 0.92rem var(--font-mono); opacity: 0.85; }
+.resume { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.resume-info { display: grid; gap: 2px; min-width: 0; }
+.resume-title { font-weight: 700; font-size: 1.12rem; }
+.confirm { display: grid; gap: 10px; padding: 14px 16px; border-radius: 4px; border: 1px solid var(--bad); background: var(--bad-soft); }
+
+/* Stat tiles */
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.tile { background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: 16px; display: grid; gap: 4px; min-width: 0; }
+.tile-label { font-size: 0.9rem; font-weight: 600; color: var(--muted); }
+.tile-value { font: 700 clamp(1.6rem, 3.6vw, 2.1rem)/1.1 var(--font-mono); font-variant-numeric: tabular-nums; }
+.tile-value small { font-size: 0.55em; color: var(--muted); font-weight: 400; }
+.tile-sub { font-size: 0.84rem; color: var(--muted); }
+
+.split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+
+/* Calendar */
+.cal-nav { display: flex; align-items: center; gap: 8px; }
+.cal-month { font-weight: 700; font-size: 1.05rem; min-width: 9.5em; text-align: center; }
+.icon-btn { width: 34px; height: 34px; border-radius: 3px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); cursor: pointer; font: 700 1rem var(--font-display); }
+.icon-btn:hover { border-color: var(--ink); }
+.cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.cal-dow { font: 400 0.82rem var(--font-mono); color: var(--muted); text-align: center; padding-bottom: 2px; }
+.day { min-height: 58px; border-radius: 3px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); padding: 5px 6px; display: grid; align-content: space-between; text-align: left; font-family: var(--font-display); min-width: 0; }
+.day.blank { border-color: transparent; background: transparent; }
+.day.today { border-color: var(--ink); border-width: 2px; padding: 4px 5px; }
+.day.pass { background: var(--good-soft); border-color: var(--good); }
+.day.fail { background: var(--bad-soft); border-color: var(--bad); }
+.day.selected { outline: 2px solid var(--ink); outline-offset: 1px; }
+button.day { cursor: pointer; }
+.d-num { font: 400 0.8rem var(--font-mono); color: var(--muted); display: flex; justify-content: space-between; gap: 2px; }
+.d-pct { font: 700 0.92rem var(--font-mono); font-variant-numeric: tabular-nums; }
+.day.pass .d-pct { color: var(--good); }
+.day.fail .d-pct { color: var(--bad); }
+.d-tag { justify-self: start; font: 700 0.7rem var(--font-mono); background: var(--mark); color: var(--mark-ink); padding: 0 3px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.82rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.swatch { width: 12px; height: 12px; border-radius: 2px; border: 1px solid; }
+.swatch.pass { background: var(--good-soft); border-color: var(--good); }
+.swatch.fail { background: var(--bad-soft); border-color: var(--bad); }
+.swatch.today { background: var(--surface); border: 2px solid var(--ink); }
+
+/* Area bars */
+.areas { display: grid; gap: 14px; }
+.area-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: baseline; }
+.area-name { font-size: 0.96rem; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.tag { font: 700 0.76rem var(--font-mono); padding: 0 5px; background: var(--mark); color: var(--mark-ink); }
+.area-val { font: 700 0.95rem var(--font-mono); font-variant-numeric: tabular-nums; }
+.track { grid-column: 1 / -1; position: relative; height: 8px; background: var(--rule); }
+.fill { height: 100%; background: var(--graphite); }
+.pass-mark { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--bad); left: 80%; }
+
+/* Trend */
+.chart-box { position: relative; }
+.chart-box svg { display: block; width: 100%; height: auto; }
+.chart-box text { font-family: var(--font-mono); font-size: 12px; fill: var(--muted); }
+.tip { position: fixed; z-index: 30; pointer-events: none; background: var(--ink); color: var(--paper); font: 500 0.82rem/1.35 var(--font-display); padding: 7px 10px; border-radius: 3px; white-space: nowrap; transform: translate(-50%, calc(-100% - 10px)); }
+
+/* History */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th { text-align: left; font-size: 0.84rem; font-weight: 600; color: var(--muted); padding: 8px 10px; border-bottom: 2px solid var(--ink); white-space: nowrap; }
+td { padding: 10px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+td.num, th.num { text-align: right; }
+td.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+tr:last-child td { border-bottom: 0; }
+.pill { display: inline-flex; align-items: center; gap: 5px; font-size: 0.82rem; font-weight: 700; padding: 2px 8px; border-radius: 3px; }
+.pill.pass { background: var(--good-soft); color: var(--good); }
+.pill.fail { background: var(--bad-soft); color: var(--bad); }
+
+.bank-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.bank-cell { display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 3px; }
+.bank-cell strong { font: 700 1.25rem var(--font-mono); }
+.empty { color: var(--muted); font-family: var(--font-body); font-size: 1rem; }
+
+/* Exam */
+.exam-bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border: 1px solid var(--rule); border-bottom: 2px solid var(--ink); border-radius: 4px; padding: 10px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.bar-left { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.timer { font: 700 1.65rem var(--font-mono); font-variant-numeric: tabular-nums; }
+.timer.low { color: var(--bad); }
+.bar-meta { font: 400 0.92rem var(--font-mono); color: var(--muted); }
+.bar-right { display: flex; gap: 8px; flex-wrap: wrap; }
+.exam-note { font-size: 0.86rem; color: var(--bad); }
+
+.sheet-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 4px; }
+.cell { display: grid; justify-items: center; gap: 3px; padding: 5px 0; border: 1px solid transparent; border-radius: 2px; background: none; color: var(--muted); cursor: pointer; font: 400 0.74rem var(--font-mono); font-variant-numeric: tabular-nums; }
+.cell:hover { border-color: var(--rule); }
+.cell.is-current { border-color: var(--ink); background: var(--mark); color: var(--mark-ink); }
+.cell-oval { width: 22px; height: 13px; border: 1.5px solid var(--dropout); border-radius: 50%; }
+.cell.filled .cell-oval { background: var(--graphite); border-color: var(--graphite); }
+.cell.is-current.filled .cell-oval { background: var(--mark-ink); border-color: var(--mark-ink); }
+.cell.flagged .cell-num { color: var(--bad); font-weight: 700; }
+.sheet-part { grid-column: 1 / -1; font: 700 0.8rem var(--font-mono); color: var(--ink); padding-top: 8px; border-bottom: 1px solid var(--rule); }
+
+.item-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.num-label { font: 700 0.95rem var(--font-mono); color: var(--ink); }
+.chip { font: 400 0.84rem var(--font-mono); color: var(--mark-ink); background: var(--mark); padding: 1px 7px; }
+.flag-btn { background: none; border: 1px solid var(--rule); border-radius: 3px; padding: 5px 12px; font: 600 0.82rem var(--font-display); color: var(--muted); cursor: pointer; }
+.flag-btn:hover { border-color: var(--ink); color: var(--ink); }
+.flag-btn.on { border-color: var(--bad); color: var(--bad); background: var(--bad-soft); }
+.passage { font-family: var(--font-body); font-size: 1.02rem; line-height: 1.65; padding: 14px 16px; background: var(--paper); border-left: 3px solid var(--rule); white-space: pre-line; max-width: 70ch; }
+.question { font-family: var(--font-body); font-size: clamp(1.14rem, 2.5vw, 1.32rem); line-height: 1.5; max-width: 64ch; white-space: pre-line; }
+.choices { display: grid; gap: 10px; }
+.choice { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 12px 14px; border: 1px solid var(--rule); border-radius: 3px; background: var(--surface); color: var(--ink); font-family: var(--font-body); font-size: 1.06rem; line-height: 1.4; cursor: pointer; transition: border-color 0.15s, background-color 0.15s; }
+.choice:hover:not(:disabled) { border-color: var(--ink); }
+.choice:disabled { cursor: default; }
+.choice-text { min-width: 0; }
+.oval { flex: none; display: grid; place-items: center; width: 34px; height: 22px; border: 1.5px solid var(--dropout); border-radius: 50%; font: 700 0.8rem var(--font-mono); color: var(--dropout); }
+.choice.is-picked { border-color: var(--graphite); }
+.choice.is-picked .oval { background: var(--graphite); border-color: var(--graphite); color: var(--surface); }
+.choice.is-correct { border-color: var(--good); background: var(--good-soft); }
+.choice.is-correct .oval { background: var(--good); border-color: var(--good); color: var(--surface); }
+.choice.is-wrong { border-color: var(--bad); background: var(--bad-soft); }
+.choice.is-wrong .oval { background: var(--bad); border-color: var(--bad); color: var(--surface); }
+.choice:disabled:not(.is-correct):not(.is-wrong) { opacity: 0.6; }
+.feedback { display: grid; gap: 6px; margin-top: 14px; padding: 12px 14px; border: 1px solid var(--rule); border-left-width: 4px; border-radius: 3px; }
+.feedback.good { border-color: var(--good); background: var(--good-soft); }
+.feedback.bad { border-color: var(--bad); background: var(--bad-soft); }
+.feedback-head { font: 700 0.95rem var(--font-mono); }
+.feedback.good .feedback-head { color: var(--good); }
+.feedback.bad .feedback-head { color: var(--bad); }
+.nav { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; }
+.keys { font-size: 0.82rem; color: var(--muted); }
+
+/* Results */
+.score-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.score { font: 700 clamp(2.6rem, 9vw, 3.8rem)/1 var(--font-mono); font-variant-numeric: tabular-nums; }
+.score small { font-size: 0.42em; color: var(--muted); font-weight: 400; }
+.pct { font: 700 1.4rem var(--font-mono); }
+.stamp { display: inline-flex; align-items: center; gap: 8px; font: 700 1.05rem var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; padding: 5px 14px; border-radius: 3px; border: 3px double; transform: rotate(-2deg); }
+.stamp.pass { color: var(--good); border-color: var(--good); }
+.stamp.fail { color: var(--bad); border-color: var(--bad); }
+.save-line { font-size: 0.9rem; color: var(--muted); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.save-line.bad { color: var(--bad); }
+
+/* Day report */
+.day-score { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.test-score { font: 700 1.3rem var(--font-mono); font-variant-numeric: tabular-nums; }
+
+/* Review */
+.filters { display: inline-flex; border: 1px solid var(--rule); border-radius: 3px; padding: 3px; background: var(--surface); }
+.filters button { border: 0; background: transparent; color: var(--muted); font: 600 0.88rem/1 var(--font-display); padding: 9px 14px; border-radius: 2px; cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--accent); color: var(--surface); }
+.review-list { display: grid; gap: 14px; }
+.review-item { display: grid; gap: 10px; }
+.review-choices { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.review-choices li { display: flex; gap: 10px; align-items: baseline; padding: 8px 12px; border-radius: 3px; border: 1px solid var(--rule); font-family: var(--font-body); }
+.review-choices li.correct { border-color: var(--good); background: var(--good-soft); }
+.review-choices li.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.review-choices .letter { font: 700 0.85rem var(--font-mono); color: var(--muted); flex: none; }
+.review-choices .mark { margin-left: auto; font: 700 0.8rem var(--font-mono); flex: none; }
+.review-choices li.correct .mark { color: var(--good); }
+.review-choices li.wrong .mark { color: var(--bad); }
+.why { font-family: var(--font-body); line-height: 1.6; max-width: 66ch; white-space: pre-line; }
+.cite { font: 700 0.86rem var(--font-mono); color: var(--ink); }
+.frac { position: relative; display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 0.12em; font-size: 0.85em; line-height: 1.15; text-align: center; }
+.frac-top { padding: 0 0.2em 0.06em; border-bottom: 1.5px solid currentColor; }
+.frac-bottom { padding: 0.06em 0.2em 0; }
+.cancel { text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: currentColor; }
+.frac-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+details summary { cursor: pointer; color: var(--ink); font-weight: 600; font-size: 0.88rem; text-decoration: underline; text-decoration-color: var(--mark); text-decoration-thickness: 3px; }
+
+@media (max-width: 860px) {
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .bank-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sizes { grid-template-columns: minmax(0, 1fr); }
+  .bank-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .day { min-height: 50px; padding: 4px; }
+  .d-pct { font-size: 0.8rem; }
+  .timer { font-size: 1.35rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+
+</head>
+<body>
+<div id="app" class="wrap"></div>
+<div id="tip" class="tip" hidden></div>
+
+<script>
+"use strict";
+
+/* ---------- Settings ---------- */
+
+const PASS_MARK = 80;
+const WEEKLY_TARGET = 3;
+const EXAM_DAY = new Date(2027, 2, 14);
+const LETTERS = ["A", "B", "C", "D", "E"];
+
+const AREAS = [
+  { key: "verbal_en", label: "Verbal · English", share: 35 },
+  { key: "verbal_fil", label: "Verbal · Filipino", share: 20 },
+  { key: "analytical", label: "Analytical", share: 40 },
+  { key: "numerical", label: "Numerical", share: 45 },
+  { key: "geninfo", label: "General Information", share: 30 }
+];
+const AREA_KEYS = AREAS.map(function (a) { return a.key; });
+
+const SIZES = [
+  { key: "full", label: "Full mock", items: 170, seconds: 11400 },
+  { key: "half", label: "Half test", items: 85, seconds: 5700 },
+  { key: "quick", label: "Quick test", items: 40, seconds: 2700 }
+];
+
+/* ---------- App state ---------- */
+
+const app = {
+  db: null,
+  dbStatus: "connecting",       // connecting | ready | off
+  bank: [],
+  bankSources: [],
+  bankStatus: "loading",        // loading | ready | error
+  attempts: [],
+  attemptsLoaded: false,
+  attemptsNote: "",
+  seen: {},
+  progress: null,
+  view: "dashboard",            // dashboard | exam | results | review
+  exam: null,
+  segmentStart: null,
+  tickId: null,
+  autosaveId: null,
+  writeChain: Promise.resolve(),
+  examNote: "",
+  sheetOpen: false,
+  confirm: null,                // discard | submit
+  result: null,
+  review: null,
+  reviewBack: "dashboard",
+  calMonth: new Date(new Date().getFullYear(), new Date().getMonth(), 1),
+  dayKey: null,
+  notice: ""
+};
+
+/* ---------- Small helpers ---------- */
+
+function el(id) {
+  return document.getElementById(id);
+}
+
+function esc(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+// Fractions are drawn stacked: the top number over a horizontal line over the
+// bottom number. Handles 3/4, 125/1,000, x/4, (2x − 3)/4 and (4k + 8)/(7k + 8);
+// in a mixed number like 1 1/6 the whole number stays in front.
+// Not touched: units like km/h, dates like 10/10/1974, word pairs like din/rin,
+// and the " / " separators in error-recognition items.
+// The "/" and any parentheses stay in the page as hidden text, so copy-and-paste
+// and screen readers still get "3/4".
+const FRACTION_NUMBER = "(?:\\d{1,3}(?:,\\d{3})+|\\d+)";
+const FRACTION_END = "(?![\\w/]|[.,]\\d)";
+const PAREN_OVER_PAREN = /\(([^()]{1,40})\)\/\(([^()]{1,40})\)/g;
+const PAREN_OVER_NUMBER = new RegExp("\\(([^()]{1,40})\\)\\/(" + FRACTION_NUMBER + ")" + FRACTION_END, "g");
+const SIMPLE_FRACTION = new RegExp("(^|[^\\w/.,])(" + FRACTION_NUMBER + "|[a-z])\\/(" + FRACTION_NUMBER + ")" + FRACTION_END, "g");
+// In explanations, ~~3~~ marks a cancelled number: it is shown crossed out.
+const CANCELLED_NUMBER = /~~([^~\n]{1,12})~~/g;
+
+function fractionHtml(top, bottom, topHadParens, bottomHadParens) {
+  const open = '<span class="frac-hidden">(</span>';
+  const close = '<span class="frac-hidden">)</span>';
+  let topHtml = top;
+  if (topHadParens) topHtml = open + top + close;
+  let bottomHtml = bottom;
+  if (bottomHadParens) bottomHtml = open + bottom + close;
+  return '<span class="frac"><span class="frac-top">' + topHtml + '</span><span class="frac-hidden">/</span><span class="frac-bottom">' + bottomHtml + '</span></span>';
+}
+
+// Same as esc(), plus stacked fractions. Used for question text, passages,
+// choices, and explanations.
+function mathText(value) {
+  let html = esc(value);
+  html = html.replace(PAREN_OVER_PAREN, function (match, top, bottom) {
+    return fractionHtml(top, bottom, true, true);
+  });
+  html = html.replace(PAREN_OVER_NUMBER, function (match, top, bottom) {
+    return fractionHtml(top, bottom, true, false);
+  });
+  html = html.replace(SIMPLE_FRACTION, function (match, before, top, bottom) {
+    return before + fractionHtml(top, bottom, false, false);
+  });
+  html = html.replace(CANCELLED_NUMBER, function (match, number) {
+    return '<span class="cancel">' + number + '</span>';
+  });
+  return html;
+}
+
+function pad2(n) {
+  return n < 10 ? "0" + n : String(n);
+}
+
+function pad3(n) {
+  if (n < 10) return "00" + n;
+  if (n < 100) return "0" + n;
+  return String(n);
+}
+
+function dateKey(date) {
+  return date.getFullYear() + "-" + pad2(date.getMonth() + 1) + "-" + pad2(date.getDate());
+}
+
+function fmtClock(totalSeconds) {
+  const s = Math.max(0, Math.floor(totalSeconds));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sec = s % 60;
+  return h + ":" + pad2(m) + ":" + pad2(sec);
+}
+
+function fmtDuration(totalSeconds) {
+  const s = Math.max(0, Math.round(totalSeconds));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  if (h > 0) return h + "h " + pad2(m) + "m";
+  return m + "m";
+}
+
+function fmtDate(ms) {
+  return new Date(ms).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" });
+}
+
+function fmtShortDate(ms) {
+  return new Date(ms).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+}
+
+function fmtTime(ms) {
+  return new Date(ms).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+}
+
+function fmtPct(value) {
+  return (Math.round(value * 10) / 10).toFixed(1) + "%";
+}
+
+function sizeLabel(count) {
+  for (const size of SIZES) {
+    if (size.items === count) return size.label;
+  }
+  return count + " items";
+}
+
+function areaLabel(key) {
+  for (const area of AREAS) {
+    if (area.key === key) return area.label;
+  }
+  return key;
+}
+
+function shuffle(list) {
+  const copy = list.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const temp = copy[i];
+    copy[i] = copy[j];
+    copy[j] = temp;
+  }
+  return copy;
+}
+
+function clone(value) {
+  return JSON.parse(JSON.stringify(value));
+}
+
+// === GENERATORS START ===
+function randInt(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function pickOne(list) {
+  return list[randInt(0, list.length - 1)];
+}
+
+function gcd(a, b) {
+  a = Math.abs(a);
+  b = Math.abs(b);
+  while (b) {
+    const t = b;
+    b = a % b;
+    a = t;
+  }
+  return a;
+}
+
+function numLabel(n) {
+  const rounded = Math.round(n * 100) / 100;
+  return rounded.toLocaleString("en-US", { maximumFractionDigits: 2 });
+}
+
+function pesoLabel(n) {
+  const rounded = Math.round(n * 100) / 100;
+  const hasCents = Math.abs(rounded - Math.round(rounded)) > 0.001;
+  return "₱" + rounded.toLocaleString("en-US", { minimumFractionDigits: hasCents ? 2 : 0, maximumFractionDigits: 2 });
+}
+
+function hoursLabel(h) {
+  return h === 1 ? "1 hour" : h + " hours";
+}
+
+function fractionLabel(num, den) {
+  const g = gcd(num, den);
+  num = num / g;
+  den = den / g;
+  if (den === 1) return String(num);
+  if (num > den) {
+    const whole = Math.floor(num / den);
+    const rest = num % den;
+    return whole + " " + rest + "/" + den;
+  }
+  return num + "/" + den;
+}
+
+function finishChoices(correct, candidates, fallback) {
+  const choices = [correct];
+  for (const candidate of candidates) {
+    if (choices.length >= 5) break;
+    if (candidate === null || candidate === undefined) continue;
+    if (choices.indexOf(candidate) === -1) choices.push(candidate);
+  }
+  let step = 1;
+  while (choices.length < 5 && step < 80) {
+    const extra = fallback(step);
+    if (extra !== null && choices.indexOf(extra) === -1) choices.push(extra);
+    step++;
+  }
+  return choices;
+}
+
+function makeGenerated(area, topic, q, correct, candidates, fallback, why) {
+  return { id: "gen", area: area, topic: topic, q: q, choices: finishChoices(correct, candidates, fallback), answer: 0, why: why };
+}
+
+function genPercentOf() {
+  const pct = pickOne([5, 12, 15, 20, 25, 35, 40, 45, 60, 75]);
+  const base = randInt(4, 60) * 20;
+  const answer = base * pct / 100;
+  return makeGenerated("numerical", "Percent",
+    "What is " + pct + "% of " + base.toLocaleString("en-US") + "?",
+    numLabel(answer),
+    [numLabel(base * (pct + 10) / 100), numLabel(base * Math.max(pct - 5, 1) / 100), numLabel(answer * 10)],
+    function (step) { return numLabel(answer + step * 3); },
+    [
+      "What we need: " + pct + "% of " + base.toLocaleString("en-US") + ".",
+      "Step 1: Change the percent to a decimal.",
+      "• Percent means “out of 100,” so " + pct + "% = " + pct + " ÷ 100 = " + (pct / 100) + ".",
+      "• Quick way: move the decimal point two places to the left.",
+      "Step 2: In math, “of” means multiply.",
+      "• " + (pct / 100) + " × " + base.toLocaleString("en-US") + " = " + numLabel(answer),
+      "Check: 1% of " + base.toLocaleString("en-US") + " = " + numLabel(base / 100) + ", and " + numLabel(base / 100) + " × " + pct + " = " + numLabel(answer) + " ✓",
+      "Answer: " + numLabel(answer)
+    ].join("\n"));
+}
+
+// "4, 8, 12" — the multiples of n up to limit, for finding an LCD by listing.
+function multiplesUpTo(n, limit) {
+  const list = [];
+  for (let m = n; m <= limit; m = m + n) list.push(m);
+  return list.join(", ");
+}
+
+// One line explaining how a fraction is rewritten over the LCD.
+function rewriteOverLcd(top, bottom, lcd) {
+  const factor = lcd / bottom;
+  if (factor === 1) return top + "/" + bottom + " already has " + lcd + " at the bottom, so it stays " + top + "/" + bottom + ".";
+  return top + "/" + bottom + ": multiply top and bottom by " + factor + " (because " + bottom + " × " + factor + " = " + lcd + ") → " + top + "/" + bottom + " = " + (top * factor) + "/" + lcd + ".";
+}
+
+// A numerator that makes a proper fraction already in lowest terms (e.g. 3/4, never 3/12).
+function pickNumerator(den) {
+  const options = [];
+  for (let n = 1; n < den; n++) {
+    if (gcd(n, den) === 1) options.push(n);
+  }
+  return pickOne(options);
+}
+
+function genFractionAdd() {
+  const dens = [2, 3, 4, 5, 6, 8, 10, 12];
+  const b = pickOne(dens);
+  const d = pickOne(dens);
+  const a = pickNumerator(b);
+  const c = pickNumerator(d);
+  const lcd = b / gcd(b, d) * d;
+  const aUp = a * (lcd / b);
+  const cUp = c * (lcd / d);
+  const num = aUp + cUp;
+  const den = lcd;
+  const correct = fractionLabel(num, den);
+  const steps = [];
+  let stepNumber = 1;
+  if (b === d) {
+    steps.push("Step " + stepNumber + ": Check the denominators (bottom numbers).");
+    steps.push("• Both are " + b + ", so the fractions already have the same denominator.");
+    steps.push("• Keep the " + b + " and add only the numerators (top numbers): " + a + " + " + c + " = " + num + ".");
+    steps.push("→ " + num + "/" + den);
+    stepNumber = stepNumber + 1;
+  } else {
+    steps.push("Step " + stepNumber + ": Find the LCD (least common denominator) of " + b + " and " + d + ".");
+    steps.push("• Multiples of " + b + ": " + multiplesUpTo(b, lcd) + ".");
+    steps.push("• Multiples of " + d + ": " + multiplesUpTo(d, lcd) + ".");
+    steps.push("• The smallest number in both lists is " + lcd + ", so the LCD is " + lcd + ".");
+    stepNumber = stepNumber + 1;
+    steps.push("Step " + stepNumber + ": Rewrite each fraction with " + lcd + " at the bottom.");
+    steps.push("• " + rewriteOverLcd(a, b, lcd));
+    steps.push("• " + rewriteOverLcd(c, d, lcd));
+    steps.push("• Multiplying the top and bottom by the same number doesn't change the value (it's like multiplying by 1).");
+    stepNumber = stepNumber + 1;
+    steps.push("Step " + stepNumber + ": Add the numerators. The denominator stays " + lcd + ".");
+    steps.push("• " + aUp + "/" + lcd + " + " + cUp + "/" + lcd + " = " + num + "/" + lcd);
+    stepNumber = stepNumber + 1;
+  }
+  const g = gcd(num, den);
+  const simpleNum = num / g;
+  const simpleDen = den / g;
+  if (g > 1) {
+    steps.push("Step " + stepNumber + ": Simplify. The GCF (greatest common factor) of " + num + " and " + den + " is " + g + ".");
+    steps.push("• Divide the top and the bottom by " + g + ": " + num + " ÷ " + g + " = " + simpleNum + ", and " + den + " ÷ " + g + " = " + simpleDen + ".");
+    steps.push("→ " + simpleNum + "/" + simpleDen);
+    stepNumber = stepNumber + 1;
+  }
+  if (simpleDen === 1) {
+    steps.push("That is the whole number " + simpleNum + ".");
+  } else if (simpleNum > simpleDen) {
+    const whole = Math.floor(simpleNum / simpleDen);
+    const rest = simpleNum % simpleDen;
+    steps.push("Step " + stepNumber + ": Change the improper fraction (top bigger than bottom) to a mixed number.");
+    steps.push("• " + simpleNum + " ÷ " + simpleDen + " = " + whole + " remainder " + rest + ".");
+    steps.push("• " + whole + " is the whole number, and the remainder " + rest + " stays over " + simpleDen + ".");
+    steps.push("→ " + correct);
+  }
+  steps.push("Watch out: never add the denominators (" + a + "/" + b + " + " + c + "/" + d + " is not " + (a + c) + "/" + (b + d) + ").");
+  steps.push("Answer: " + correct);
+  return makeGenerated("numerical", "Fractions",
+    "What is " + a + "/" + b + " + " + c + "/" + d + "?",
+    correct,
+    [fractionLabel(a + c, b + d), fractionLabel(a * c, b * d), fractionLabel(num + d, den)],
+    function (step) { return fractionLabel(num + step, den); },
+    steps.join("\n"));
+}
+
+function decLabel(n) {
+  return String(Math.round(n * 10000) / 10000);
+}
+
+function genDecimalMultiply() {
+  const A = randInt(11, 99);
+  const B = randInt(11, 99);
+  const product = A * B / 100;
+  const aText = (A / 10).toFixed(1);
+  const bText = (B / 10).toFixed(1);
+  const tensB = Math.floor(B / 10) * 10;
+  const onesB = B % 10;
+  const steps = [];
+  steps.push("Step 1: Ignore the decimal points for now and multiply whole numbers: " + aText + " × " + bText + " → " + A + " × " + B + ".");
+  if (onesB === 0) {
+    steps.push("Step 2: Multiply: " + A + " × " + B + " = " + (A * B) + ".");
+  } else {
+    steps.push("Step 2: Multiply in two easy parts (split " + B + " into " + tensB + " + " + onesB + ").");
+    steps.push("• " + A + " × " + tensB + " = " + (A * tensB));
+    steps.push("• " + A + " × " + onesB + " = " + (A * onesB));
+    steps.push("• Add them: " + (A * tensB) + " + " + (A * onesB) + " = " + (A * B));
+  }
+  steps.push("Step 3: Count the decimal places in the original numbers.");
+  steps.push("• " + aText + " has 1 digit after the point and " + bText + " has 1, so 1 + 1 = 2 decimal places in total.");
+  steps.push("Step 4: Put the decimal point so the answer has 2 digits after it (count from the right).");
+  const withTwoPlaces = product.toFixed(2);
+  if (withTwoPlaces !== decLabel(product)) {
+    steps.push("• " + (A * B) + " → " + withTwoPlaces + " = " + decLabel(product) + " (zeros at the end after the point can be dropped)");
+  } else {
+    steps.push("• " + (A * B) + " → " + decLabel(product));
+  }
+  steps.push("Answer: " + decLabel(product));
+  return makeGenerated("numerical", "Decimals",
+    "What is " + aText + " × " + bText + "?",
+    decLabel(product),
+    [decLabel(A * B / 10), decLabel(A * B / 1000), decLabel(product + 1)],
+    function (step) { return decLabel(product + step / 10); },
+    steps.join("\n"));
+}
+
+function genDiscount() {
+  const price = randInt(5, 60) * 50;
+  const off = pickOne([10, 15, 20, 25, 30, 40]);
+  const discount = price * off / 100;
+  const sale = price - discount;
+  const thing = pickOne(["A bag", "A pair of shoes", "A rice cooker", "An electric fan"]);
+  return makeGenerated("numerical", "Discount",
+    thing + " costs " + pesoLabel(price) + ". It is sold at " + off + "% off. What is the sale price?",
+    pesoLabel(sale),
+    [pesoLabel(discount), pesoLabel(price - off), pesoLabel(price * (100 - off - 5) / 100)],
+    function (step) { return pesoLabel(sale + step * 25); },
+    [
+      "What we know: original price " + pesoLabel(price) + ", discount " + off + "%.",
+      "What we need: the sale price (what the buyer pays).",
+      "Step 1: Change " + off + "% to a decimal: " + off + " ÷ 100 = " + (off / 100) + ".",
+      "Step 2: Find the discount amount (“of” means multiply).",
+      "• " + (off / 100) + " × " + price.toLocaleString("en-US") + " = " + pesoLabel(discount),
+      "Step 3: Subtract the discount from the original price.",
+      "• " + pesoLabel(price) + " − " + pesoLabel(discount) + " = " + pesoLabel(sale),
+      "Shortcut: " + off + "% off means you pay " + (100 - off) + "%: " + price.toLocaleString("en-US") + " × " + ((100 - off) / 100) + " = " + pesoLabel(sale) + ".",
+      "Watch out: " + pesoLabel(discount) + " is only the discount, not the sale price.",
+      "Answer: " + pesoLabel(sale)
+    ].join("\n"));
+}
+
+function genSimpleInterest() {
+  const principal = randInt(2, 20) * 5000;
+  const rate = pickOne([3, 4, 5, 6, 8, 10, 12]);
+  const years = pickOne([2, 3, 4, 5]);
+  const interest = principal * rate * years / 100;
+  return makeGenerated("numerical", "Simple interest",
+    "How much simple interest will " + pesoLabel(principal) + " earn at " + rate + "% per year for " + years + " years?",
+    pesoLabel(interest),
+    [pesoLabel(principal * rate / 100), pesoLabel(principal + interest), pesoLabel(interest * 2)],
+    function (step) { return pesoLabel(interest + step * 500); },
+    [
+      "What we know: principal (the money deposited or borrowed) " + pesoLabel(principal) + ", rate " + rate + "% per year, time " + years + " years.",
+      "What we need: the simple interest.",
+      "Formula: Interest = Principal × Rate × Time (I = P × r × t)",
+      "Step 1: Write the rate as a decimal: " + rate + "% = " + rate + " ÷ 100 = " + (rate / 100) + ".",
+      "Step 2: Interest for ONE year = Principal × Rate.",
+      "• " + principal.toLocaleString("en-US") + " × " + (rate / 100) + " = " + pesoLabel(principal * rate / 100),
+      "Step 3: Multiply by the number of years (simple interest is the same every year).",
+      "• " + pesoLabel(principal * rate / 100) + " × " + years + " = " + pesoLabel(interest),
+      "Watch out: " + pesoLabel(principal + interest) + " (principal + interest) is the total amount, not the interest.",
+      "Answer: " + pesoLabel(interest)
+    ].join("\n"));
+}
+
+function genWork() {
+  const pairs = [[3, 6, 2], [4, 12, 3], [6, 12, 4], [10, 15, 6], [12, 24, 8], [6, 3, 2], [20, 30, 12], [8, 24, 6], [5, 20, 4], [9, 18, 6], [15, 10, 6], [12, 6, 4]];
+  const pair = pickOne(pairs);
+  const a = pair[0];
+  const b = pair[1];
+  const together = pair[2];
+  const names = pickOne([["Ana", "Ben"], ["Rosa", "Carlo"], ["Liza", "Mark"], ["Joy", "Dante"]]);
+  return makeGenerated("numerical", "Work problem",
+    names[0] + " can paint a room in " + a + " hours. " + names[1] + " can paint the same room in " + b + " hours. Working together, how many hours will it take them?",
+    hoursLabel(together),
+    [hoursLabel((a + b) / 2), hoursLabel(a + b), hoursLabel(Math.abs(a - b))],
+    function (step) { return hoursLabel(together + step); },
+    [
+      "Key idea: in work problems, think about how much of the job gets done in ONE hour.",
+      "Step 1: Find each person's rate.",
+      "• " + names[0] + " paints the whole room in " + a + " hours, so each hour " + names[0] + " paints 1/" + a + " of it.",
+      "• " + names[1] + " paints it in " + b + " hours, so each hour " + names[1] + " paints 1/" + b + " of it.",
+      "Step 2: Add the rates to get what they paint together in one hour.",
+      "• Use the common denominator " + (a * b) + " (" + a + " × " + b + "): 1/" + a + " = " + b + "/" + (a * b) + " and 1/" + b + " = " + a + "/" + (a * b) + ".",
+      "• " + b + "/" + (a * b) + " + " + a + "/" + (a * b) + " = " + (a + b) + "/" + (a * b),
+      "• Simplify by dividing the top and bottom by " + (a + b) + ": " + (a + b) + "/" + (a * b) + " = 1/" + together + ".",
+      "Step 3: Turn the rate into time.",
+      "• Together they paint 1/" + together + " of the room each hour, so the whole room takes " + hoursLabel(together) + ".",
+      "Shortcut: (" + a + " × " + b + ") ÷ (" + a + " + " + b + ") = " + (a * b) + " ÷ " + (a + b) + " = " + together + ".",
+      "Answer: " + hoursLabel(together)
+    ].join("\n"));
+}
+
+function genDistance() {
+  const speed = pickOne([40, 45, 50, 60, 75, 80, 90]);
+  const hours = pickOne([1.5, 2, 2.5, 3, 4]);
+  const distance = speed * hours;
+  if (Math.random() < 0.5) {
+    return makeGenerated("numerical", "Distance, rate, time",
+      "A bus travels at " + speed + " km/h for " + hoursLabel(hours) + ". How far does it travel?",
+      numLabel(distance) + " km",
+      [numLabel(speed + hours) + " km", numLabel(distance + speed / 2) + " km", numLabel(speed * (hours + 1)) + " km"],
+      function (step) { return numLabel(distance + step * 10) + " km"; },
+      [
+        "What we know: speed " + speed + " km/h (the bus covers " + speed + " km every hour), time " + hours + " hours.",
+        "What we need: the distance.",
+        "Formula: Distance = Speed × Time",
+        "Step 1: Multiply: " + speed + " × " + hours + " = " + numLabel(distance) + ".",
+        (hours % 1 !== 0 ? "• Tip: × " + hours + " means × " + Math.floor(hours) + " plus half: " + speed + " × " + Math.floor(hours) + " = " + numLabel(speed * Math.floor(hours)) + ", and half of " + speed + " is " + numLabel(speed / 2) + "; together " + numLabel(distance) + ".\n" : "") + "Answer: " + numLabel(distance) + " km"
+      ].join("\n"));
+  }
+  return makeGenerated("numerical", "Distance, rate, time",
+    "A car covers " + numLabel(distance) + " km at an average speed of " + speed + " km/h. How long does the trip take?",
+    hoursLabel(hours),
+    [hoursLabel(hours + 0.5), hoursLabel(hours - 0.5), hoursLabel(hours + 1)],
+    function (step) { return hoursLabel(hours + step * 1.5); },
+    [
+      "What we know: distance " + numLabel(distance) + " km, speed " + speed + " km/h.",
+      "What we need: the time.",
+      "Formula: Time = Distance ÷ Speed",
+      "Step 1: Divide: " + numLabel(distance) + " ÷ " + speed + " = " + hours + ".",
+      (hours % 1 !== 0 ? "• 0.5 hour is half an hour, which is 30 minutes.\n" : "") + "Answer: " + hoursLabel(hours)
+    ].join("\n"));
+}
+
+function genAge() {
+  const young = randInt(5, 20);
+  const times = pickOne([2, 3, 4]);
+  const old = young * times;
+  const sum = old + young;
+  const people = pickOne([["Maria", "her son"], ["Mr. Cruz", "his daughter"], ["Lola Ising", "her grandson"]]);
+  return makeGenerated("numerical", "Age problem",
+    people[0] + " is " + times + " times as old as " + people[1] + ". The sum of their ages is " + sum + ". How old is " + people[0] + "?",
+    String(old),
+    [String(young), numLabel(sum / 2), String(old + times)],
+    function (step) { return String(old + step * 2); },
+    [
+      "What we know: " + people[0] + " is " + times + " times as old as " + people[1] + ", and their ages add up to " + sum + ".",
+      "What we need: " + people[0] + "'s age.",
+      "Step 1: Use a letter for the unknown.",
+      "• Let x = the younger age. Then " + people[0] + "'s age = " + times + "x.",
+      "Step 2: Write the equation from “their ages add up to " + sum + ".”",
+      "• x + " + times + "x = " + sum,
+      "Step 3: Combine like terms: x + " + times + "x is " + (times + 1) + "x, so " + (times + 1) + "x = " + sum + ".",
+      "Step 4: Divide both sides by " + (times + 1) + ": x = " + sum + " ÷ " + (times + 1) + " = " + young + ".",
+      "Step 5: Find " + people[0] + "'s age: " + times + " × " + young + " = " + old + ".",
+      "Check: " + old + " + " + young + " = " + sum + " ✓",
+      "Answer: " + old
+    ].join("\n"));
+}
+
+function genRatio() {
+  const ratio = pickOne([[2, 3], [3, 5], [1, 4], [3, 4], [2, 5], [5, 7]]);
+  const parts = ratio[0] + ratio[1];
+  const unit = randInt(2, 30) * 100;
+  const total = unit * parts;
+  const first = unit * ratio[0];
+  const second = unit * ratio[1];
+  return makeGenerated("numerical", "Ratio",
+    pesoLabel(total) + " is shared between Ana and Ben in the ratio " + ratio[0] + ":" + ratio[1] + ". How much does Ben get?",
+    pesoLabel(second),
+    [pesoLabel(first), pesoLabel(total / 2), pesoLabel(second + unit)],
+    function (step) { return pesoLabel(second + (step + 1) * unit / 2); },
+    [
+      "What we know: " + pesoLabel(total) + " is shared in the ratio " + ratio[0] + " : " + ratio[1] + " (Ana : Ben).",
+      "What we need: Ben's share.",
+      "Step 1: Add the ratio numbers to find how many equal parts there are.",
+      "• " + ratio[0] + " + " + ratio[1] + " = " + parts + " parts",
+      "Step 2: Find the value of one part.",
+      "• " + pesoLabel(total) + " ÷ " + parts + " = " + pesoLabel(unit),
+      "Step 3: Ben gets " + ratio[1] + " parts.",
+      "• " + ratio[1] + " × " + pesoLabel(unit) + " = " + pesoLabel(second),
+      "Check: Ana gets " + ratio[0] + " × " + pesoLabel(unit) + " = " + pesoLabel(first) + ", and " + pesoLabel(first) + " + " + pesoLabel(second) + " = " + pesoLabel(total) + " ✓",
+      "Answer: " + pesoLabel(second)
+    ].join("\n"));
+}
+
+// "9 − 4 = 5, 14 − 9 = 5, …" — the differences between neighbouring terms.
+function differenceList(terms) {
+  const parts = [];
+  for (let i = 1; i < terms.length; i++) {
+    parts.push(terms[i] + " − " + terms[i - 1] + " = " + (terms[i] - terms[i - 1]));
+  }
+  return parts.join(", ");
+}
+
+function genNumberSeries() {
+  const kind = randInt(0, 4);
+  let terms = [];
+  let answer = 0;
+  let steps = [];
+  let candidates = [];
+  if (kind === 0) {
+    const start = randInt(2, 40);
+    const diff = randInt(3, 15);
+    for (let i = 0; i < 5; i++) terms.push(start + i * diff);
+    answer = start + 5 * diff;
+    steps = [
+      "Tip: for a number series, first find the differences (subtract each number from the next).",
+      "Step 1: Find the differences.",
+      "• " + differenceList(terms),
+      "Step 2: The difference is always " + diff + ", so the rule is “add " + diff + ".”",
+      "Step 3: Add " + diff + " to the last number: " + terms[4] + " + " + diff + " = " + answer + "."
+    ];
+    candidates = [answer + diff, answer - 1, answer + 1];
+  } else if (kind === 1) {
+    const start = randInt(2, 6);
+    const ratio = pickOne([2, 3]);
+    let value = start;
+    for (let i = 0; i < 5; i++) {
+      terms.push(value);
+      value = value * ratio;
+    }
+    answer = value;
+    steps = [
+      "Step 1: The numbers grow fast, so try dividing each number by the one before it.",
+      "• " + terms[1] + " ÷ " + terms[0] + " = " + ratio + ", " + terms[2] + " ÷ " + terms[1] + " = " + ratio + ", " + terms[3] + " ÷ " + terms[2] + " = " + ratio,
+      "Step 2: The rule is “multiply by " + ratio + ".”",
+      "Step 3: Multiply the last number: " + terms[4] + " × " + ratio + " = " + answer + "."
+    ];
+    candidates = [answer + start, answer - start, terms[4] + terms[3]];
+  } else if (kind === 2) {
+    const start = randInt(1, 20);
+    const firstDiff = randInt(1, 4);
+    const grow = randInt(1, 3);
+    let diff = firstDiff;
+    let value = start;
+    terms.push(value);
+    for (let i = 1; i < 5; i++) {
+      value = value + diff;
+      terms.push(value);
+      diff = diff + grow;
+    }
+    answer = value + diff;
+    const diffs = [];
+    for (let i = 1; i < terms.length; i++) diffs.push(terms[i] - terms[i - 1]);
+    steps = [
+      "Step 1: Find the differences (subtract each number from the next).",
+      "• " + differenceList(terms),
+      "Step 2: The differences are " + diffs.join(", ") + ". They go up by " + grow + " each time, so the next difference is " + diffs[diffs.length - 1] + " + " + grow + " = " + diff + ".",
+      "Step 3: Add it to the last number: " + terms[4] + " + " + diff + " = " + answer + "."
+    ];
+    candidates = [answer - grow, answer + grow, value + firstDiff];
+  } else if (kind === 3) {
+    const a = randInt(1, 10);
+    const da = randInt(2, 5);
+    const b = randInt(20, 40);
+    const db = randInt(1, 4);
+    terms = [a, b, a + da, b - db, a + 2 * da, b - 2 * db];
+    answer = a + 3 * da;
+    steps = [
+      "Step 1: The numbers jump up and down, so split them by position.",
+      "1st, 3rd, 5th numbers: " + a + ", " + (a + da) + ", " + (a + 2 * da) + " → add " + da + " each time.",
+      "2nd, 4th, 6th numbers: " + b + ", " + (b - db) + ", " + (b - 2 * db) + " → subtract " + db + " each time.",
+      "Step 2: The missing number is the 7th, so it follows the first series: " + (a + 2 * da) + " + " + da + " = " + answer + "."
+    ];
+    candidates = [b - 3 * db, answer + 1, a + 4 * da];
+  } else {
+    const n = randInt(1, 8);
+    for (let i = 0; i < 5; i++) terms.push((n + i) * (n + i));
+    answer = (n + 5) * (n + 5);
+    steps = [
+      "Step 1: Recognize square numbers: " + terms[0] + " = " + n + "², " + terms[1] + " = " + (n + 1) + "², " + terms[2] + " = " + (n + 2) + "², and so on.",
+      "Step 2: The next one is " + (n + 5) + "² = " + (n + 5) + " × " + (n + 5) + " = " + answer + "."
+    ];
+    candidates = [answer - 1, answer + 2 * (n + 5) + 1, answer + 1];
+  }
+  steps.push("Answer: " + answer);
+  const candidateLabels = [];
+  for (const c of candidates) candidateLabels.push(String(c));
+  return makeGenerated("numerical", "Number series",
+    "What number comes next?\n" + terms.join(", ") + ", ___",
+    String(answer),
+    candidateLabels,
+    function (step) { return String(answer + step * 3); },
+    steps.join("\n"));
+}
+
+function genAverage() {
+  const avg4 = randInt(25, 80);
+  const change = pickOne([-4, -3, -2, 2, 3, 4, 5]);
+  const avg5 = avg4 + change;
+  const fifth = 5 * avg5 - 4 * avg4;
+  return makeGenerated("numerical", "Average",
+    "The average of four numbers is " + avg4 + ". When a fifth number is added, the average becomes " + avg5 + ". What is the fifth number?",
+    String(fifth),
+    [String(avg5), String(fifth + 5), String(fifth - 4)],
+    function (step) { return String(fifth + step * 2 + 1); },
+    [
+      "Key idea: total = average × how many numbers.",
+      "Step 1: Total of the first four numbers.",
+      "• 4 × " + avg4 + " = " + (4 * avg4),
+      "Step 2: Total of all five numbers (using the new average).",
+      "• 5 × " + avg5 + " = " + (5 * avg5),
+      "Step 3: The fifth number is the difference between the two totals.",
+      "• " + (5 * avg5) + " − " + (4 * avg4) + " = " + fifth,
+      "Check: (" + (4 * avg4) + " + " + fifth + ") ÷ 5 = " + (5 * avg5) + " ÷ 5 = " + avg5 + " ✓",
+      "Answer: " + fifth
+    ].join("\n"));
+}
+
+function genOrderOfOps() {
+  const a = randInt(5, 30);
+  const b = randInt(2, 9);
+  const c = randInt(2, 9);
+  const e = randInt(2, 6);
+  const d = e * randInt(2, 9);
+  const answer = a + b * c - d / e;
+  const leftToRight = ((a + b) * c - d) / e;
+  return makeGenerated("numerical", "Order of operations",
+    "Evaluate: " + a + " + " + b + " × " + c + " − " + d + " ÷ " + e,
+    String(answer),
+    [leftToRight > 0 ? numLabel(leftToRight) : null, String((a + b) * c - d / e), String(answer + 2 * (d / e))],
+    function (step) { return String(answer + step * 2); },
+    [
+      "Rule (MDAS): Multiply and Divide first, left to right; then Add and Subtract, left to right.",
+      "Step 1: Do the × and ÷ parts first.",
+      "• " + b + " × " + c + " = " + (b * c),
+      "• " + d + " ÷ " + e + " = " + (d / e),
+      "Step 2: Rewrite the problem with those results: " + a + " + " + (b * c) + " − " + (d / e) + ".",
+      "Step 3: Now add and subtract from left to right.",
+      "• " + a + " + " + (b * c) + " = " + (a + b * c),
+      "• " + (a + b * c) + " − " + (d / e) + " = " + answer,
+      "Watch out: adding " + a + " + " + b + " first gives a wrong answer, because × comes before +.",
+      "Answer: " + answer
+    ].join("\n"));
+}
+
+function genProfit() {
+  const cost = randInt(4, 40) * 50;
+  const gain = pickOne([10, 20, 25, 30, 40, 50]);
+  const sell = cost * (100 + gain) / 100;
+  return makeGenerated("numerical", "Profit and loss",
+    "A store buys an item for " + pesoLabel(cost) + " and sells it for " + pesoLabel(sell) + ". What is the percent gain based on cost?",
+    gain + "%",
+    [numLabel((sell - cost) / sell * 100) + "%", (gain + 5) + "%", (gain - 5) + "%"],
+    function (step) { return (gain + step * 10) + "%"; },
+    [
+      "What we know: cost " + pesoLabel(cost) + ", selling price " + pesoLabel(sell) + ".",
+      "What we need: the percent gain, based on cost.",
+      "Step 1: Find the gain (profit).",
+      "• Gain = selling price − cost = " + pesoLabel(sell) + " − " + pesoLabel(cost) + " = " + pesoLabel(sell - cost),
+      "Step 2: Compare the gain to the COST (the starting amount).",
+      "• " + (sell - cost).toLocaleString("en-US") + " ÷ " + cost.toLocaleString("en-US") + " = " + (gain / 100),
+      "Step 3: Change the decimal to a percent by multiplying by 100.",
+      "• " + (gain / 100) + " × 100 = " + gain + "%",
+      "Watch out: divide by the cost, not the selling price.",
+      "Answer: " + gain + "%"
+    ].join("\n"));
+}
+
+function genConsecutive() {
+  const n = randInt(10, 80);
+  const sum = 3 * n + 3;
+  return makeGenerated("numerical", "Consecutive integers",
+    "The sum of three consecutive integers is " + sum + ". What is the largest of the three?",
+    String(n + 2),
+    [String(n), String(n + 1), String(n + 3)],
+    function (step) { return String(n + 3 + step); },
+    [
+      "Key idea: consecutive integers come one after another, like 5, 6, 7.",
+      "Step 1: Use a letter. Call the integers x, x + 1, and x + 2.",
+      "Step 2: Write the equation: x + (x + 1) + (x + 2) = " + sum + ".",
+      "Step 3: Combine like terms: x + x + x is 3x, and 1 + 2 = 3, so 3x + 3 = " + sum + ".",
+      "Step 4: Subtract 3 from both sides: 3x = " + (sum - 3) + ".",
+      "Step 5: Divide both sides by 3: x = " + (sum - 3) + " ÷ 3 = " + n + ".",
+      "Step 6: The integers are " + n + ", " + (n + 1) + ", " + (n + 2) + ". The largest is " + (n + 2) + ".",
+      "Shortcut: the middle integer is the average: " + sum + " ÷ 3 = " + (n + 1) + ".",
+      "Answer: " + (n + 2)
+    ].join("\n"));
+}
+
+const ALPHA = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+function letterAt(index) {
+  if (index < 0 || index > 25) return null;
+  return ALPHA[index];
+}
+
+function pairAt(index) {
+  const first = letterAt(index);
+  const second = letterAt(index + 1);
+  if (first === null || second === null) return null;
+  return first + second;
+}
+
+function genLetterSeries() {
+  const kind = randInt(0, 2);
+  let terms = [];
+  let answer = "";
+  let rule = "";
+  let candidates = [];
+  let fallback = null;
+  if (kind === 0) {
+    const step = randInt(2, 4);
+    const start = randInt(0, 25 - step * 5);
+    for (let i = 0; i < 5; i++) terms.push(letterAt(start + i * step));
+    const answerIndex = start + 5 * step;
+    answer = letterAt(answerIndex);
+    rule = "Each letter moves " + step + " places forward in the alphabet.";
+    candidates = [letterAt(answerIndex - 1), letterAt(answerIndex + 1), letterAt(answerIndex - step + 1)];
+    fallback = function (n) { return ALPHA[(answerIndex + n + 1) % 26]; };
+  } else if (kind === 1) {
+    const a = randInt(0, 6);
+    const z = randInt(19, 25);
+    terms = [letterAt(a), letterAt(z), letterAt(a + 1), letterAt(z - 1), letterAt(a + 2), letterAt(z - 2)];
+    answer = letterAt(a + 3);
+    rule = "Two series alternate: one moves forward from " + letterAt(a) + ", the other moves backward from " + letterAt(z) + ". The next letter belongs to the forward series.";
+    candidates = [letterAt(z - 3), letterAt(a + 4), letterAt(a + 2)];
+    fallback = function (n) { return ALPHA[(a + 3 + n + 1) % 26]; };
+  } else {
+    const step = pickOne([3, 4]);
+    const start = randInt(0, 25 - step * 4 - 1);
+    for (let i = 0; i < 4; i++) terms.push(pairAt(start + i * step));
+    const answerIndex = start + 4 * step;
+    answer = pairAt(answerIndex);
+    rule = "Each pair of consecutive letters starts " + step + " letters after the previous pair.";
+    candidates = [pairAt(answerIndex + 1), pairAt(answerIndex - 1), letterAt(answerIndex) && letterAt(answerIndex + 2) ? letterAt(answerIndex) + letterAt(answerIndex + 2) : null];
+    fallback = function (n) { return ALPHA[(answerIndex + n + 1) % 26] + ALPHA[(answerIndex + n + 2) % 26]; };
+  }
+  return makeGenerated("analytical", "Letter series",
+    "What comes next?\n" + terms.join(", ") + ", ___",
+    answer,
+    candidates,
+    fallback,
+    rule + " The answer is " + answer + ".");
+}
+
+const NUMERICAL_GENERATORS = [
+  genPercentOf, genFractionAdd, genDecimalMultiply, genDiscount, genSimpleInterest,
+  genWork, genDistance, genAge, genRatio, genNumberSeries, genNumberSeries,
+  genAverage, genOrderOfOps, genProfit, genConsecutive
+];
+// === GENERATORS END ===
+
+/* ---------- Question bank ---------- */
+
+function isValidQuestion(q) {
+  if (!q || typeof q !== "object") return false;
+  if (typeof q.id !== "string" || typeof q.q !== "string") return false;
+  if (AREA_KEYS.indexOf(q.area) === -1) return false;
+  if (!Array.isArray(q.choices) || q.choices.length < 2 || q.choices.length > 5) return false;
+  if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= q.choices.length) return false;
+  return true;
+}
+
+async function loadBank() {
+  try {
+    const data = await api("GET", "/api/questions");
+    const questions = [];
+    for (const q of data.questions || []) {
+      if (isValidQuestion(q)) questions.push(q);
+    }
+    app.bank = questions;
+    app.bankSources = data.sources || [];
+    app.bankStatus = "ready";
+  } catch (error) {
+    app.bankStatus = "error";
+  }
+  if (app.view === "dashboard") render();
+}
+
+function bankCount(area) {
+  let count = 0;
+  for (const q of app.bank) {
+    if (q.area === area) count++;
+  }
+  return count;
+}
+
+/* ---------- Building an exam ---------- */
+
+function countsFor(length) {
+  const counts = {};
+  let assigned = 0;
+  for (const area of AREAS) {
+    counts[area.key] = Math.round(area.share * length / 170);
+    assigned += counts[area.key];
+  }
+  counts.numerical += length - assigned;
+  return counts;
+}
+
+function leastSeen(pool, count) {
+  const decorated = [];
+  for (const q of pool) {
+    const timesSeen = app.seen[q.id] || 0;
+    decorated.push({ q: q, key: timesSeen + Math.random() * 0.9 });
+  }
+  decorated.sort(function (x, y) { return x.key - y.key; });
+  const chosen = [];
+  for (let i = 0; i < decorated.length && i < count; i++) chosen.push(decorated[i].q);
+  return chosen;
+}
+
+function toExamItem(q) {
+  const order = [];
+  for (let i = 0; i < q.choices.length; i++) order.push(i);
+  const finalOrder = q.keepOrder ? order : shuffle(order);
+  const choices = [];
+  let answer = 0;
+  for (let slot = 0; slot < finalOrder.length; slot++) {
+    choices.push(String(q.choices[finalOrder[slot]]));
+    if (finalOrder[slot] === q.answer) answer = slot;
+  }
+  const item = { id: q.id, area: q.area, topic: q.topic || "", q: q.q, choices: choices, answer: answer, why: q.why || "" };
+  if (q.passage) item.passage = q.passage;
+  if (q.cite) item.cite = q.cite;
+  return item;
+}
+
+function generateUnique(makeOne, usedTexts) {
+  let item = makeOne();
+  let tries = 0;
+  while (usedTexts[item.q] && tries < 15) {
+    item = makeOne();
+    tries++;
+  }
+  usedTexts[item.q] = true;
+  return item;
+}
+
+function buildExam(size) {
+  const counts = countsFor(size.items);
+  const usedTexts = {};
+  const items = [];
+  let genCounter = 0;
+  for (const area of AREAS) {
+    const need = counts[area.key];
+    const pool = app.bank.filter(function (q) { return q.area === area.key; });
+    let fromBank = Math.min(pool.length, need);
+    if (area.key === "numerical") fromBank = Math.min(pool.length, Math.round(need * 0.6));
+    if (area.key === "analytical") fromBank = Math.min(pool.length, Math.round(need * 0.7));
+    const partItems = [];
+    for (const q of leastSeen(pool, fromBank)) partItems.push(toExamItem(q));
+    while (partItems.length < need) {
+      let generated;
+      if (area.key === "analytical") {
+        generated = generateUnique(genLetterSeries, usedTexts);
+      } else {
+        generated = generateUnique(function () { return pickOne(NUMERICAL_GENERATORS)(); }, usedTexts);
+      }
+      genCounter++;
+      generated.id = "gen-" + genCounter;
+      partItems.push(toExamItem(generated));
+    }
+    for (const item of shuffle(partItems)) items.push(item);
+  }
+  const startedAt = Date.now();
+  return {
+    id: "a" + startedAt,
+    startedAt: startedAt,
+    size: items.length,
+    limitSec: size.seconds,
+    elapsedSec: 0,
+    current: 0,
+    items: items,
+    picks: new Array(items.length).fill(null),
+    flags: new Array(items.length).fill(false)
+  };
+}
+
+/* ---------- Server API ---------- */
+
+function canSave() {
+  return app.dbStatus === "ready";
+}
+
+async function api(method, path, body) {
+  const options = { method: method, headers: {} };
+  if (body !== undefined) {
+    options.headers["Content-Type"] = "application/json";
+    options.body = JSON.stringify(body);
+  }
+  const response = await fetch(path, options);
+  if (!response.ok) {
+    let message = "Request failed (" + response.status + ")";
+    try {
+      const data = await response.json();
+      if (data && data.error) message = data.error;
+    } catch (error) {}
+    const failure = new Error(message);
+    failure.status = response.status;
+    throw failure;
+  }
+  return response.json();
+}
+
+// Writes run one at a time, in order, so an autosave never overtakes a later save.
+function queueWrite(task) {
+  const run = app.writeChain.then(task);
+  app.writeChain = run.catch(function () {});
+  return run;
+}
+
+async function loadState() {
+  try {
+    const state = await api("GET", "/api/state");
+    app.attempts = state.attempts || [];
+    app.progress = state.progress || null;
+    app.seen = state.seen || {};
+    app.dbStatus = "ready";
+  } catch (error) {
+    app.dbStatus = "off";
+  }
+  app.attemptsLoaded = true;
+  if (app.view === "dashboard") render();
+}
+
+function progressDoc(exam) {
+  return {
+    id: exam.id,
+    startedAt: exam.startedAt,
+    size: exam.size,
+    limitSec: exam.limitSec,
+    elapsedSec: Math.round(exam.elapsedSec),
+    current: exam.current,
+    items: exam.items,
+    picks: exam.picks.slice(),
+    flags: exam.flags.slice(),
+    savedAt: Date.now()
+  };
+}
+
+function writeProgress(doc) {
+  return queueWrite(function () { return api("PUT", "/api/progress", doc); });
+}
+
+/* ---------- Exam timer and saving ---------- */
+
+function currentElapsed() {
+  if (!app.exam) return 0;
+  if (app.segmentStart === null) return app.exam.elapsedSec;
+  return app.exam.elapsedSec + (Date.now() - app.segmentStart) / 1000;
+}
+
+function foldElapsed() {
+  if (!app.exam || app.segmentStart === null) return;
+  app.exam.elapsedSec = currentElapsed();
+  app.segmentStart = Date.now();
+}
+
+function beginTimer() {
+  app.segmentStart = Date.now();
+  clearInterval(app.tickId);
+  app.tickId = setInterval(tick, 1000);
+}
+
+function stopTimer() {
+  foldElapsed();
+  app.segmentStart = null;
+  clearInterval(app.tickId);
+  app.tickId = null;
+}
+
+function tick() {
+  if (!app.exam) return;
+  const left = app.exam.limitSec - currentElapsed();
+  const timerEl = el("timer");
+  if (timerEl) {
+    timerEl.textContent = fmtClock(left);
+    timerEl.classList.toggle("low", left <= 600);
+  }
+  if (left <= 0) finishExam(true);
+}
+
+function scheduleAutosave() {
+  clearTimeout(app.autosaveId);
+  if (!canSave()) return;
+  app.autosaveId = setTimeout(function () {
+    if (!app.exam) return;
+    foldElapsed();
+    writeProgress(progressDoc(app.exam)).catch(function () {
+      app.examNote = "Autosave failed. Your answers are still on this screen; press Pause and save to try again.";
+      if (app.view === "exam") render();
+    });
+  }, 5000);
+}
+
+/* ---------- Exam actions ---------- */
+
+// TEMPORARY DEMO: item 1 of every quick test becomes a fraction question, so its
+// step-by-step solution shows right away.
+// Remove this function and its call in startExam when no longer needed.
+function putFractionFirst(exam) {
+  let fraction = null;
+  for (const q of app.bank) {
+    if (q.id === "pc1-055") fraction = toExamItem(q);
+  }
+  if (!fraction) {
+    fraction = toExamItem(genFractionAdd());
+    fraction.id = "gen-demo";
+  }
+  // Keep 40 items and the same area mix: take out one math item first
+  // (the same fraction question if it was already picked), then put it at the front.
+  let removeAt = -1;
+  for (let i = 0; i < exam.items.length; i++) {
+    if (exam.items[i].id === fraction.id) removeAt = i;
+  }
+  if (removeAt === -1) {
+    for (let i = 0; i < exam.items.length; i++) {
+      if (exam.items[i].area === "numerical") {
+        removeAt = i;
+        break;
+      }
+    }
+  }
+  if (removeAt !== -1) exam.items.splice(removeAt, 1);
+  exam.items.unshift(fraction);
+}
+
+function startExam(sizeKey) {
+  if (app.bankStatus !== "ready") return;
+  let size = SIZES[0];
+  for (const s of SIZES) {
+    if (s.key === sizeKey) size = s;
+  }
+  app.exam = buildExam(size);
+  if (sizeKey === "quick") {
+    putFractionFirst(app.exam); // TEMPORARY DEMO, remove when done
+  }
+  app.view = "exam";
+  app.sheetOpen = false;
+  app.confirm = null;
+  app.examNote = "";
+  beginTimer();
+  render();
+  window.scrollTo(0, 0);
+  if (canSave()) {
+    writeProgress(progressDoc(app.exam)).then(function () {
+      app.progress = null;
+    }).catch(function () {});
+  }
+}
+
+function resumeExam() {
+  if (!app.progress) return;
+  const saved = clone(app.progress);
+  app.exam = {
+    id: saved.id,
+    startedAt: saved.startedAt,
+    size: saved.size,
+    limitSec: saved.limitSec,
+    elapsedSec: saved.elapsedSec || 0,
+    current: saved.current || 0,
+    items: saved.items,
+    picks: saved.picks,
+    flags: saved.flags || new Array(saved.items.length).fill(false)
+  };
+  app.progress = null;
+  app.view = "exam";
+  app.sheetOpen = false;
+  app.confirm = null;
+  app.examNote = "";
+  beginTimer();
+  render();
+  window.scrollTo(0, 0);
+}
+
+function pickChoice(index) {
+  if (!app.exam) return;
+  const current = app.exam.current;
+  const item = app.exam.items[current];
+  if (index < 0 || index >= item.choices.length) return;
+  // The first answer is final: once an item is answered, its answer and
+  // explanation are shown and the pick can no longer be changed.
+  const alreadyPicked = app.exam.picks[current] !== null && app.exam.picks[current] !== undefined;
+  if (alreadyPicked) return;
+  app.exam.picks[current] = index;
+  scheduleAutosave();
+  render();
+}
+
+function goTo(position) {
+  if (!app.exam) return;
+  if (position < 0 || position >= app.exam.items.length) return;
+  app.exam.current = position;
+  render();
+  const card = el("exam-card");
+  if (card && card.getBoundingClientRect().top < 0) card.scrollIntoView({ block: "start" });
+}
+
+function toggleFlag() {
+  if (!app.exam) return;
+  const i = app.exam.current;
+  app.exam.flags[i] = !app.exam.flags[i];
+  scheduleAutosave();
+  render();
+}
+
+async function pauseExam() {
+  if (!app.exam) return;
+  clearTimeout(app.autosaveId);
+  stopTimer();
+  const snapshot = progressDoc(app.exam);
+  if (canSave()) {
+    app.examNote = "Saving…";
+    render();
+    try {
+      await writeProgress(snapshot);
+    } catch (error) {
+      app.examNote = "Couldn't save. Check your connection, then press Pause and save again.";
+      beginTimer();
+      render();
+      return;
+    }
+  }
+  app.progress = snapshot;
+  app.exam = null;
+  app.examNote = "";
+  app.confirm = null;
+  app.view = "dashboard";
+  render();
+  window.scrollTo(0, 0);
+}
+
+async function discardProgress() {
+  const saved = app.progress;
+  app.confirm = null;
+  app.progress = null;
+  render();
+  if (!canSave() || !saved) return;
+  try {
+    await queueWrite(function () { return api("DELETE", "/api/progress"); });
+  } catch (error) {
+    app.progress = saved;
+    app.notice = "Couldn't discard the saved test. Check your connection and try again.";
+    render();
+  }
+}
+
+function finishExam(timedOut) {
+  if (!app.exam) return;
+  clearTimeout(app.autosaveId);
+  stopTimer();
+  const exam = app.exam;
+  const items = [];
+  const byArea = {};
+  let correct = 0;
+  let blank = 0;
+  for (let i = 0; i < exam.items.length; i++) {
+    const pick = exam.picks[i] === undefined ? null : exam.picks[i];
+    const item = Object.assign({}, exam.items[i], { pick: pick });
+    items.push(item);
+    if (!byArea[item.area]) byArea[item.area] = { c: 0, t: 0 };
+    byArea[item.area].t++;
+    if (pick === null) {
+      blank++;
+    } else if (pick === item.answer) {
+      correct++;
+      byArea[item.area].c++;
+    }
+  }
+  const finishedAt = Date.now();
+  const total = items.length;
+  const percent = Math.round((correct / total) * 1000) / 10;
+  const summary = {
+    id: exam.id,
+    size: total,
+    startedAt: exam.startedAt,
+    finishedAt: finishedAt,
+    dateKey: dateKey(new Date(finishedAt)),
+    correct: correct,
+    blank: blank,
+    total: total,
+    percent: percent,
+    passed: percent >= PASS_MARK,
+    usedSec: Math.min(Math.round(exam.elapsedSec), exam.limitSec),
+    limitSec: exam.limitSec,
+    timedOut: Boolean(timedOut),
+    byArea: byArea
+  };
+  app.exam = null;
+  app.progress = null;
+  app.confirm = null;
+  app.examNote = "";
+  app.result = { summary: summary, items: items, saveState: canSave() ? "saving" : "off" };
+  app.view = "results";
+  render();
+  window.scrollTo(0, 0);
+  if (canSave()) persistResult();
+}
+
+async function persistResult() {
+  const result = app.result;
+  if (!result || !canSave()) return;
+  result.saveState = "saving";
+  if (app.view === "results") render();
+  try {
+    await queueWrite(function () {
+      return api("POST", "/api/attempts", { summary: result.summary, items: result.items });
+    });
+    let listed = false;
+    for (const attempt of app.attempts) {
+      if (attempt.id === result.summary.id) listed = true;
+    }
+    if (!listed) {
+      app.attempts.push(result.summary);
+      app.attempts.sort(function (x, y) { return x.startedAt - y.startedAt; });
+    }
+    if (!result.seenCounted) {
+      for (const item of result.items) {
+        if (item.id.indexOf("gen-") !== 0) app.seen[item.id] = (app.seen[item.id] || 0) + 1;
+      }
+      result.seenCounted = true;
+    }
+    result.saveState = "saved";
+  } catch (error) {
+    result.saveState = "failed";
+  }
+  if (app.view === "results") render();
+}
+
+/* ---------- Review ---------- */
+
+async function openReview(attemptId, backTo) {
+  app.reviewBack = backTo;
+  if (app.result && app.result.summary.id === attemptId) {
+    app.review = { summary: app.result.summary, items: app.result.items, filter: "wrong", status: "ready" };
+    app.view = "review";
+    render();
+    window.scrollTo(0, 0);
+    return;
+  }
+  let summary = null;
+  for (const attempt of app.attempts) {
+    if (attempt.id === attemptId) summary = attempt;
+  }
+  if (!summary || !canSave()) return;
+  app.review = { summary: summary, items: [], filter: "wrong", status: "loading" };
+  app.view = "review";
+  render();
+  window.scrollTo(0, 0);
+  try {
+    const data = await api("GET", "/api/attempts/" + encodeURIComponent(attemptId) + "/items");
+    app.review.items = data.items || [];
+    app.review.status = app.review.items.length > 0 ? "ready" : "missing";
+  } catch (error) {
+    app.review.status = error.status === 404 ? "missing" : "error";
+  }
+  if (app.view === "review") render();
+}
+
+/* ---------- Statistics ---------- */
+
+function computeStats() {
+  const attempts = app.attempts;
+  const stats = { count: attempts.length, average: null, passedTests: 0, days: {}, dayCount: 0, daysPassed: 0, weekCount: 0, areas: {} };
+  if (attempts.length === 0) return stats;
+
+  let sum = 0;
+  for (const attempt of attempts) {
+    sum += attempt.percent;
+    if (attempt.percent >= PASS_MARK) stats.passedTests++;
+    if (!stats.days[attempt.dateKey]) stats.days[attempt.dateKey] = { count: 0, sum: 0, avg: 0 };
+    stats.days[attempt.dateKey].count++;
+    stats.days[attempt.dateKey].sum += attempt.percent;
+    for (const key of Object.keys(attempt.byArea || {})) {
+      if (!stats.areas[key]) stats.areas[key] = { c: 0, t: 0 };
+      stats.areas[key].c += attempt.byArea[key].c;
+      stats.areas[key].t += attempt.byArea[key].t;
+    }
+  }
+  stats.average = sum / attempts.length;
+
+  for (const key of Object.keys(stats.days)) {
+    const day = stats.days[key];
+    day.avg = day.sum / day.count;
+    stats.dayCount++;
+    if (day.avg >= PASS_MARK) stats.daysPassed++;
+  }
+
+  const today = new Date();
+  const mondayOffset = (today.getDay() + 6) % 7;
+  const weekKeys = {};
+  for (let i = 0; i < 7; i++) {
+    weekKeys[dateKey(new Date(today.getFullYear(), today.getMonth(), today.getDate() - mondayOffset + i))] = true;
+  }
+  for (const attempt of attempts) {
+    if (weekKeys[attempt.dateKey]) stats.weekCount++;
+  }
+  return stats;
+}
+
+function daysToExam() {
+  const today = new Date();
+  const start = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  return Math.round((EXAM_DAY - start) / 86400000);
+}
+
+/* ---------- Rendering: dashboard ---------- */
+
+function renderDashboard() {
+  const stats = computeStats();
+  const days = daysToExam();
+  let html = "";
+
+  html += '<header class="top"><div><p class="eyebrow">Civil Service Exam · Professional level</p><h1>CSE Mock Exams</h1></div>';
+  if (days > 0) {
+    html += '<p class="countdown"><strong>' + days + '</strong> days to exam day · Sunday, March 14, 2027</p>';
+  } else if (days === 0) {
+    html += '<p class="countdown"><strong>Today</strong> is exam day. Good luck.</p>';
+  }
+  html += '</header>';
+
+  if (app.dbStatus === "off") {
+    html += '<p class="banner bad">Can\'t reach the server, so saved results aren\'t showing and new scores won\'t be kept. Check that the app is running, then reload the page.</p>';
+  }
+  if (app.attemptsNote) html += '<p class="banner">' + esc(app.attemptsNote) + '</p>';
+  if (app.notice) html += '<p class="banner bad">' + esc(app.notice) + '</p>';
+
+  html += renderStartPanel();
+  html += renderTiles(stats);
+  html += '<div class="split">' + renderCalendarCard(stats) + renderAreasCard(stats) + '</div>';
+  html += renderTrendCard();
+  html += renderHistoryCard();
+  html += renderBankCard();
+  return html;
+}
+
+function renderStartPanel() {
+  if (app.progress) {
+    const p = app.progress;
+    let answered = 0;
+    for (const pick of p.picks) {
+      if (pick !== null && pick !== undefined) answered++;
+    }
+    const left = p.limitSec - (p.elapsedSec || 0);
+    let html = '<section class="card"><div class="resume"><div class="resume-info">';
+    html += '<p class="card-title">Saved test in progress</p>';
+    html += '<p class="resume-title">' + esc(sizeLabel(p.size)) + ' · ' + answered + ' of ' + p.size + ' answered</p>';
+    html += '<p class="muted small mono">' + fmtClock(left) + ' left · saved ' + esc(fmtShortDate(p.savedAt || p.startedAt)) + ', ' + esc(fmtTime(p.savedAt || p.startedAt)) + (canSave() ? '' : ' (not saved to the server)') + '</p>';
+    html += '</div><div class="btn-row">';
+    html += '<button type="button" class="btn primary" data-action="resume">Resume test</button>';
+    html += '<button type="button" class="btn" data-action="discard-open">Discard</button>';
+    html += '</div></div>';
+    if (app.confirm === "discard") {
+      html += '<div class="confirm"><p>Discard this saved test? Its answers will be lost and it won\'t count in your stats.</p>';
+      html += '<div class="btn-row"><button type="button" class="btn danger" data-action="discard-confirm">Discard test</button><button type="button" class="btn" data-action="confirm-cancel">Keep it</button></div></div>';
+    }
+    html += '</section>';
+    return html;
+  }
+
+  const ready = app.bankStatus === "ready";
+  let html = '<section class="card"><div class="card-head"><p class="card-title">Start a test</p>';
+  if (app.bankStatus === "loading") html += '<p class="muted small">Loading questions…</p>';
+  if (app.bankStatus === "error") html += '<p class="small" style="color:var(--bad)">The question bank didn\'t load. Reload the page.</p>';
+  html += '</div><div class="sizes">';
+  for (let i = 0; i < SIZES.length; i++) {
+    const size = SIZES[i];
+    html += '<button type="button" class="size-btn' + (i === 0 ? ' primary' : '') + '" data-action="start" data-arg="' + size.key + '"' + (ready ? '' : ' disabled') + '>';
+    html += '<span class="size-name">' + esc(size.label) + '</span>';
+    html += '<span class="size-meta">' + size.items + ' items · ' + fmtDuration(size.seconds) + '</span></button>';
+  }
+  html += '</div>';
+  const counts = countsFor(170);
+  const parts = [];
+  for (const area of AREAS) parts.push(esc(area.label) + ' ' + counts[area.key]);
+  html += '<p class="muted small">Full mock mix: ' + parts.join(' · ') + '. The CSC doesn\'t publish its split, so this mix is an estimate. Shorter tests keep the same proportions. Pause and save at any time; the timer stops while paused.</p>';
+  html += '</section>';
+  return html;
+}
+
+function renderTiles(stats) {
+  const none = stats.count === 0;
+  let html = '<section class="tiles" aria-label="Summary">';
+  html += '<div class="tile"><p class="tile-label">General average</p><p class="tile-value">' + (none ? '—' : fmtPct(stats.average)) + '</p><p class="tile-sub">' + (none ? 'Take your first test' : 'across ' + stats.count + (stats.count === 1 ? ' test' : ' tests')) + '</p></div>';
+  html += '<div class="tile"><p class="tile-label">Tests passed</p><p class="tile-value">' + (none ? '—' : stats.passedTests + ' <small>of ' + stats.count + '</small>') + '</p><p class="tile-sub">scored ' + PASS_MARK + '% or higher</p></div>';
+  html += '<div class="tile"><p class="tile-label">Days passed</p><p class="tile-value">' + (none ? '—' : stats.daysPassed + ' <small>of ' + stats.dayCount + '</small>') + '</p><p class="tile-sub">day average ' + PASS_MARK + '% or higher</p></div>';
+  html += '<div class="tile"><p class="tile-label">This week</p><p class="tile-value">' + stats.weekCount + ' <small>of ' + WEEKLY_TARGET + '</small></p><p class="tile-sub">tests, Monday to Sunday</p></div>';
+  html += '</section>';
+  return html;
+}
+
+function renderCalendarCard(stats) {
+  const month = app.calMonth;
+  const year = month.getFullYear();
+  const m = month.getMonth();
+  const firstWeekday = (new Date(year, m, 1).getDay() + 6) % 7;
+  const daysInMonth = new Date(year, m + 1, 0).getDate();
+  const todayKey = dateKey(new Date());
+  const examKey = dateKey(EXAM_DAY);
+  const monthName = month.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+
+  let html = '<section class="card"><div class="card-head"><p class="card-title">Calendar</p>';
+  html += '<div class="cal-nav"><button type="button" class="icon-btn" data-action="cal-prev" aria-label="Previous month">‹</button>';
+  html += '<span class="cal-month">' + esc(monthName) + '</span>';
+  html += '<button type="button" class="icon-btn" data-action="cal-next" aria-label="Next month">›</button></div></div>';
+  html += '<div class="cal">';
+  const dows = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+  for (const dow of dows) html += '<span class="cal-dow">' + dow + '</span>';
+  for (let i = 0; i < firstWeekday; i++) html += '<span class="day blank"></span>';
+  for (let d = 1; d <= daysInMonth; d++) {
+    const key = dateKey(new Date(year, m, d));
+    const day = stats.days[key];
+    let classes = "day";
+    if (key === todayKey) classes += " today";
+    if (day) classes += day.avg >= PASS_MARK ? " pass" : " fail";
+    let inner = '<span class="d-num"><span>' + d + '</span>' + (day && day.count > 1 ? '<span>×' + day.count + '</span>' : '') + '</span>';
+    if (day) inner += '<span class="d-pct">' + Math.round(day.avg) + '%</span>';
+    if (key === examKey) inner += '<span class="d-tag">Exam day</span>';
+    if (day) {
+      const label = fmtShortDate(new Date(year, m, d).getTime()) + ': ' + day.count + (day.count === 1 ? ' test' : ' tests') + ', average ' + fmtPct(day.avg) + (day.avg >= PASS_MARK ? ', passed' : ', below 80');
+      html += '<button type="button" class="' + classes + '" data-action="day" data-arg="' + key + '" aria-label="' + esc(label) + '">' + inner + '</button>';
+    } else {
+      html += '<span class="' + classes + '">' + inner + '</span>';
+    }
+  }
+  const trailing = (7 - ((firstWeekday + daysInMonth) % 7)) % 7;
+  for (let i = 0; i < trailing; i++) html += '<span class="day blank"></span>';
+  html += '</div>';
+  html += '<div class="legend"><span><i class="swatch pass"></i>Passed (day average ' + PASS_MARK + '%+)</span><span><i class="swatch fail"></i>Below ' + PASS_MARK + '%</span><span><i class="swatch today"></i>Today</span><span>Click a colored day to open its report.</span></div>';
+  html += '</section>';
+  return html;
+}
+
+function renderAreasCard(stats) {
+  let html = '<section class="card"><p class="card-title">Score by area · all tests</p>';
+  if (stats.count === 0) {
+    html += '<p class="empty">Your score in each area appears here after your first test, so you can see where to focus.</p></section>';
+    return html;
+  }
+  let weakest = null;
+  let weakestPct = 101;
+  for (const area of AREAS) {
+    const s = stats.areas[area.key];
+    if (s && s.t > 0 && (s.c / s.t) * 100 < weakestPct) {
+      weakestPct = (s.c / s.t) * 100;
+      weakest = area.key;
+    }
+  }
+  html += '<div class="areas">';
+  for (const area of AREAS) {
+    const s = stats.areas[area.key];
+    const pct = s && s.t > 0 ? (s.c / s.t) * 100 : null;
+    html += '<div class="area-row"><span class="area-name">' + esc(area.label) + (area.key === weakest && weakestPct < PASS_MARK ? '<span class="tag">Weakest</span>' : '') + '</span>';
+    html += '<span class="area-val">' + (pct === null ? '—' : fmtPct(pct)) + '</span>';
+    html += '<div class="track" role="img" aria-label="' + esc(area.label) + ' ' + (pct === null ? 'no data' : fmtPct(pct)) + '"><div class="fill" style="width:' + (pct === null ? 0 : pct.toFixed(1)) + '%"></div><span class="pass-mark" title="Pass mark ' + PASS_MARK + '%"></span></div>';
+    html += '</div>';
+  }
+  html += '</div><p class="muted small">The red tick on each bar marks ' + PASS_MARK + '%.</p></section>';
+  return html;
+}
+
+function renderTrendCard() {
+  const recent = app.attempts.slice(-20);
+  let html = '<section class="card"><p class="card-title">Score trend · last ' + Math.max(recent.length, 1) + (recent.length === 1 ? ' test' : ' tests') + '</p>';
+  if (recent.length < 2) {
+    html += '<p class="empty">The trend line appears after your second test.</p></section>';
+    return html;
+  }
+  const W = 720;
+  const H = 220;
+  const left = 40;
+  const right = 16;
+  const top = 14;
+  const bottom = 28;
+  const plotW = W - left - right;
+  const plotH = H - top - bottom;
+  function x(i) { return left + (i * plotW) / (recent.length - 1); }
+  function y(p) { return top + ((100 - p) * plotH) / 100; }
+
+  let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Score trend for the last ' + recent.length + ' tests">';
+  const grid = [0, 25, 50, 75, 100];
+  for (const g of grid) {
+    svg += '<line x1="' + left + '" x2="' + (W - right) + '" y1="' + y(g) + '" y2="' + y(g) + '" stroke="var(--rule)" stroke-width="1"/>';
+    svg += '<text x="' + (left - 8) + '" y="' + (y(g) + 4) + '" text-anchor="end">' + g + '</text>';
+  }
+  svg += '<line x1="' + left + '" x2="' + (W - right) + '" y1="' + y(PASS_MARK) + '" y2="' + y(PASS_MARK) + '" stroke="var(--bad)" stroke-width="1.5" stroke-dasharray="5 4"/>';
+  svg += '<text x="' + (W - right) + '" y="' + (y(PASS_MARK) - 6) + '" text-anchor="end" style="fill:var(--bad)">Pass ' + PASS_MARK + '</text>';
+  let path = "";
+  for (let i = 0; i < recent.length; i++) path += (i === 0 ? "M" : "L") + x(i).toFixed(1) + " " + y(recent[i].percent).toFixed(1);
+  svg += '<path d="' + path + '" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+  for (let i = 0; i < recent.length; i++) {
+    const a = recent[i];
+    svg += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(a.percent).toFixed(1) + '" r="4.5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>';
+    const tipText = fmtShortDate(a.finishedAt) + ' · ' + sizeLabel(a.size) + ' · ' + fmtPct(a.percent) + (a.passed ? ' · Passed' : ' · Below 80');
+    svg += '<circle class="hit" cx="' + x(i).toFixed(1) + '" cy="' + y(a.percent).toFixed(1) + '" r="13" fill="transparent" data-tip="' + esc(tipText) + '"/>';
+  }
+  svg += '<text x="' + left + '" y="' + (H - 6) + '" text-anchor="start">' + esc(fmtShortDate(recent[0].finishedAt)) + '</text>';
+  svg += '<text x="' + (W - right) + '" y="' + (H - 6) + '" text-anchor="end">' + esc(fmtShortDate(recent[recent.length - 1].finishedAt)) + '</text>';
+  svg += '</svg>';
+  html += '<div class="chart-box">' + svg + '</div></section>';
+  return html;
+}
+
+function renderHistoryCard() {
+  const list = app.attempts.slice().reverse();
+  let html = '<section class="card"><div class="card-head"><p class="card-title">History</p></div>';
+  if (!app.attemptsLoaded) {
+    html += '<p class="empty">Loading your results…</p></section>';
+    return html;
+  }
+  if (list.length === 0) {
+    html += '<p class="empty">No tests yet. Each finished test is listed here with its score, and you can open it to review every answer.</p></section>';
+    return html;
+  }
+  html += '<div class="table-wrap"><table><thead><tr><th>Date</th><th>Test</th><th class="num">Score</th><th class="num">Percent</th><th>Result</th><th class="num">Time used</th><th></th></tr></thead><tbody>';
+  for (const a of list) {
+    html += '<tr><td>' + esc(fmtDate(a.finishedAt)) + ' <span class="muted small">' + esc(fmtTime(a.finishedAt)) + '</span></td>';
+    html += '<td>' + esc(sizeLabel(a.size)) + '</td>';
+    html += '<td class="num">' + a.correct + '/' + a.total + '</td>';
+    html += '<td class="num">' + fmtPct(a.percent) + '</td>';
+    html += '<td><span class="pill ' + (a.passed ? 'pass' : 'fail') + '">' + (a.passed ? '✓ Passed' : '✕ Below 80') + '</span></td>';
+    html += '<td class="num">' + fmtDuration(a.usedSec) + (a.timedOut ? ' <span class="muted small">(time up)</span>' : '') + '</td>';
+    html += '<td><button type="button" class="btn small" data-action="review" data-arg="' + esc(a.id) + '">Review</button></td></tr>';
+  }
+  html += '</tbody></table></div></section>';
+  return html;
+}
+
+function renderBankCard() {
+  let html = '<section class="card"><p class="card-title">Question bank</p>';
+  if (app.bankStatus !== "ready") {
+    html += '<p class="empty">' + (app.bankStatus === "loading" ? 'Loading…' : 'The question bank didn\'t load.') + '</p></section>';
+    return html;
+  }
+  html += '<div class="bank-grid">';
+  for (const area of AREAS) {
+    const extra = area.key === "numerical" || area.key === "analytical" ? '<span class="muted small">+ generated</span>' : '<span class="muted small">written</span>';
+    html += '<div class="bank-cell"><span class="small">' + esc(area.label) + '</span><strong>' + bankCount(area.key) + '</strong>' + extra + '</div>';
+  }
+  html += '</div>';
+  const sourceNames = [];
+  for (const source of app.bankSources) sourceNames.push(esc(source.name) + ' (' + source.count + ')');
+  html += '<p class="muted small">Sets: ' + sourceNames.join(' · ') + '. Numerical items and letter series are generated fresh for every test. Written items you have seen least are picked first.</p>';
+  html += '</section>';
+  return html;
+}
+
+/* ---------- Rendering: exam ---------- */
+
+function renderExam() {
+  const exam = app.exam;
+  const item = exam.items[exam.current];
+  let answered = 0;
+  for (const pick of exam.picks) {
+    if (pick !== null && pick !== undefined) answered++;
+  }
+  const blanks = exam.items.length - answered;
+  const left = exam.limitSec - currentElapsed();
+
+  let html = '<div class="exam-bar"><div class="bar-left">';
+  html += '<span id="timer" class="timer' + (left <= 600 ? ' low' : '') + '" aria-label="Time left">' + fmtClock(left) + '</span>';
+  html += '<span class="bar-meta">' + answered + ' of ' + exam.items.length + ' answered</span></div>';
+  html += '<div class="bar-right">';
+  html += '<button type="button" class="btn small" data-action="sheet" aria-expanded="' + (app.sheetOpen ? 'true' : 'false') + '">' + (app.sheetOpen ? 'Hide answer sheet' : 'Answer sheet') + '</button>';
+  html += '<button type="button" class="btn small" data-action="pause">Pause and save</button>';
+  html += '<button type="button" class="btn small primary" data-action="submit-open">Submit</button>';
+  html += '</div></div>';
+  if (app.examNote) html += '<p class="exam-note">' + esc(app.examNote) + '</p>';
+
+  if (app.confirm === "submit") {
+    html += '<div class="confirm"><p>' + (blanks > 0 ? 'Submit now? ' + blanks + (blanks === 1 ? ' item is' : ' items are') + ' blank and will count as wrong.' : 'Submit your test for scoring?') + '</p>';
+    html += '<div class="btn-row"><button type="button" class="btn primary" data-action="submit-confirm">Submit test</button><button type="button" class="btn" data-action="confirm-cancel">Keep answering</button></div></div>';
+  }
+
+  if (app.sheetOpen) {
+    html += '<section class="card"><p class="card-title">Answer sheet · tap a number to go there</p><div class="sheet-grid">';
+    let lastArea = "";
+    for (let i = 0; i < exam.items.length; i++) {
+      if (exam.items[i].area !== lastArea) {
+        lastArea = exam.items[i].area;
+        html += '<span class="sheet-part">' + esc(areaLabel(lastArea)) + '</span>';
+      }
+      let classes = "cell";
+      if (exam.picks[i] !== null && exam.picks[i] !== undefined) classes += " filled";
+      if (exam.flags[i]) classes += " flagged";
+      if (i === exam.current) classes += " is-current";
+      const state = (exam.picks[i] !== null && exam.picks[i] !== undefined ? "answered" : "blank") + (exam.flags[i] ? ", flagged" : "");
+      html += '<button type="button" class="' + classes + '" data-action="jump" data-arg="' + i + '" aria-label="Item ' + (i + 1) + ', ' + state + '"><span class="cell-num">' + pad3(i + 1) + '</span><span class="cell-oval"></span></button>';
+    }
+    html += '</div></section>';
+  }
+
+  const flagged = exam.flags[exam.current];
+  html += '<section id="exam-card" class="card">';
+  html += '<div class="item-top"><span class="num-label">Item ' + pad3(exam.current + 1) + ' / ' + pad3(exam.items.length) + '</span>';
+  html += '<span class="chip">' + esc(areaLabel(item.area)) + (item.topic ? ' · ' + esc(item.topic) : '') + '</span>';
+  html += '<button type="button" class="flag-btn' + (flagged ? ' on' : '') + '" data-action="flag" aria-pressed="' + (flagged ? 'true' : 'false') + '">' + (flagged ? 'Flagged' : 'Flag for review') + '</button></div>';
+  if (item.passage) html += '<div class="passage">' + mathText(item.passage) + '</div>';
+  const pick = exam.picks[exam.current];
+  const locked = pick !== null && pick !== undefined;
+  html += '<p class="question">' + mathText(item.q) + '</p><div class="choices">';
+  for (let slot = 0; slot < item.choices.length; slot++) {
+    const picked = pick === slot;
+    let classes = "choice";
+    if (picked) classes += " is-picked";
+    if (locked && slot === item.answer) classes += " is-correct";
+    else if (picked) classes += " is-wrong";
+    html += '<button type="button" class="' + classes + '" data-action="pick" data-arg="' + slot + '" aria-pressed="' + (picked ? 'true' : 'false') + '"' + (locked ? ' disabled' : '') + '>';
+    html += '<span class="oval">' + LETTERS[slot] + '</span><span class="choice-text">' + mathText(item.choices[slot]) + '</span></button>';
+  }
+  html += '</div>';
+  if (locked) html += renderFeedback(item, pick);
+  html += '<div class="nav">';
+  html += '<button type="button" class="btn" data-action="prev"' + (exam.current === 0 ? ' disabled' : '') + '>← Previous</button>';
+  if (exam.current < exam.items.length - 1) {
+    html += '<button type="button" class="btn primary" data-action="next">Next →</button>';
+  } else {
+    html += '<button type="button" class="btn primary" data-action="submit-open">Finish and submit</button>';
+  }
+  html += '</div></section>';
+  html += '<p class="keys">Your first pick is final · Keyboard: A–' + LETTERS[item.choices.length - 1] + ' or 1–' + item.choices.length + ' to answer · Enter or → next · ← previous · F to flag</p>';
+  return html;
+}
+
+// Shown under the choices right after an item is answered: right or wrong,
+// the correct answer, the explanation, and the source.
+function renderFeedback(item, pick) {
+  const isCorrect = pick === item.answer;
+  let html = '<div class="feedback ' + (isCorrect ? 'good' : 'bad') + '" role="status">';
+  if (isCorrect) {
+    html += '<p class="feedback-head">✓ Correct</p>';
+  } else {
+    html += '<p class="feedback-head">✕ Wrong. The answer is ' + LETTERS[item.answer] + ': ' + mathText(item.choices[item.answer]) + '</p>';
+  }
+  if (item.why) html += '<p class="why">' + mathText(item.why) + '</p>';
+  if (item.cite) html += '<p class="cite">' + esc(item.cite) + '</p>';
+  html += '</div>';
+  return html;
+}
+
+/* ---------- Rendering: results ---------- */
+
+function renderResults() {
+  const result = app.result;
+  const s = result.summary;
+  let html = '<section class="card">';
+  html += '<p class="eyebrow">' + esc(sizeLabel(s.size)) + ' · ' + esc(fmtDate(s.finishedAt)) + '</p>';
+  html += '<div class="score-row"><p class="score">' + s.correct + ' <small>/ ' + s.total + '</small></p><p class="pct">' + fmtPct(s.percent) + '</p>';
+  html += '<span class="stamp ' + (s.passed ? 'pass' : 'fail') + '">' + (s.passed ? '✓ Passed' : '✕ Below 80') + '</span></div>';
+  html += '<p class="muted">Time used ' + fmtClock(s.usedSec) + ' of ' + fmtClock(s.limitSec) + (s.timedOut ? '. Time ran out, so the test was submitted automatically.' : '.') + (s.blank > 0 ? ' ' + s.blank + ' left blank.' : '') + '</p>';
+  if (result.saveState === "saving") html += '<p class="save-line">Saving to your history…</p>';
+  if (result.saveState === "saved") html += '<p class="save-line">Saved to your history and calendar.</p>';
+  if (result.saveState === "off") html += '<p class="save-line bad">Not saved: the server can\'t be reached.</p>';
+  if (result.saveState === "failed") html += '<p class="save-line bad">Couldn\'t save this result. <button type="button" class="btn small" data-action="retry-save">Try again</button></p>';
+  html += '<p class="card-title">By area</p><div class="areas">';
+  for (const area of AREAS) {
+    const a = s.byArea[area.key];
+    if (!a || a.t === 0) continue;
+    const pct = (a.c / a.t) * 100;
+    html += '<div class="area-row"><span class="area-name">' + esc(area.label) + '</span><span class="area-val">' + a.c + '/' + a.t + ' · ' + fmtPct(pct) + '</span>';
+    html += '<div class="track"><div class="fill" style="width:' + pct.toFixed(1) + '%"></div><span class="pass-mark"></span></div></div>';
+  }
+  html += '</div><div class="btn-row"><button type="button" class="btn primary" data-action="review-result">Review answers</button><button type="button" class="btn" data-action="home">Back to dashboard</button></div>';
+  html += '</section>';
+  return html;
+}
+
+/* ---------- Rendering: review ---------- */
+
+function renderReview() {
+  const review = app.review;
+  const s = review.summary;
+  let html = '<div class="card-head"><div><p class="eyebrow">Review</p><h1 style="font-size:clamp(1.5rem,4vw,2rem)">' + esc(sizeLabel(s.size)) + ' · ' + esc(fmtShortDate(s.finishedAt)) + '</h1>';
+  html += '<p class="muted">' + s.correct + '/' + s.total + ' · ' + fmtPct(s.percent) + ' · ' + (s.passed ? 'Passed' : 'Below 80') + '</p></div>';
+  html += '<button type="button" class="btn" data-action="review-back">← Back</button></div>';
+
+  if (review.status === "loading") return html + '<p class="empty">Loading answers…</p>';
+  if (review.status === "missing") return html + '<p class="empty">The answers for this test weren\'t saved, so there is nothing to review.</p>';
+  if (review.status === "error") return html + '<p class="banner bad">Couldn\'t load the answers. Check your connection and open the review again.</p>';
+
+  let wrongCount = 0;
+  for (const item of review.items) {
+    if (item.pick !== item.answer) wrongCount++;
+  }
+  html += '<div class="filters" role="group" aria-label="Which items to show">';
+  html += '<button type="button" data-action="filter" data-arg="wrong" aria-pressed="' + (review.filter === "wrong" ? 'true' : 'false') + '">Wrong or blank (' + wrongCount + ')</button>';
+  html += '<button type="button" data-action="filter" data-arg="all" aria-pressed="' + (review.filter === "all" ? 'true' : 'false') + '">All (' + review.items.length + ')</button></div>';
+
+  html += '<div class="review-list">';
+  let shown = 0;
+  for (let i = 0; i < review.items.length; i++) {
+    const item = review.items[i];
+    const isWrong = item.pick !== item.answer;
+    if (review.filter === "wrong" && !isWrong) continue;
+    shown++;
+    html += '<section class="card review-item">';
+    html += '<div class="item-top"><span class="num-label">Item ' + pad3(i + 1) + '</span><span class="chip">' + esc(areaLabel(item.area)) + (item.topic ? ' · ' + esc(item.topic) : '') + '</span>';
+    html += '<span class="pill ' + (isWrong ? 'fail' : 'pass') + '">' + (item.pick === null || item.pick === undefined ? '— Blank' : (isWrong ? '✕ Wrong' : '✓ Correct')) + '</span></div>';
+    if (item.passage) html += '<details><summary>Show passage</summary><div class="passage" style="margin-top:8px">' + mathText(item.passage) + '</div></details>';
+    html += '<p class="question">' + mathText(item.q) + '</p><ul class="review-choices">';
+    for (let slot = 0; slot < item.choices.length; slot++) {
+      let cls = "";
+      let mark = "";
+      if (slot === item.answer) {
+        cls = "correct";
+        mark = item.pick === slot ? "Your answer · correct" : "Correct answer";
+      } else if (slot === item.pick) {
+        cls = "wrong";
+        mark = "Your answer";
+      }
+      html += '<li class="' + cls + '"><span class="letter">' + LETTERS[slot] + '</span><span>' + mathText(item.choices[slot]) + '</span>' + (mark ? '<span class="mark">' + mark + '</span>' : '') + '</li>';
+    }
+    html += '</ul>';
+    if (item.why) html += '<p class="why">' + mathText(item.why) + '</p>';
+    if (item.cite) html += '<p class="cite">' + esc(item.cite) + '</p>';
+    html += '</section>';
+  }
+  if (shown === 0) html += '<p class="empty">Every item was answered correctly.</p>';
+  html += '</div>';
+  return html;
+}
+
+/* ---------- Rendering: day report ---------- */
+
+function openDay(key) {
+  app.dayKey = key;
+  app.view = "day";
+  render();
+  window.scrollTo(0, 0);
+}
+
+function renderAreaRows(byArea) {
+  let weakest = null;
+  let weakestPct = 101;
+  for (const area of AREAS) {
+    const s = byArea[area.key];
+    if (s && s.t > 0 && (s.c / s.t) * 100 < weakestPct) {
+      weakestPct = (s.c / s.t) * 100;
+      weakest = area.key;
+    }
+  }
+  let html = '<div class="areas">';
+  for (const area of AREAS) {
+    const s = byArea[area.key];
+    if (!s || s.t === 0) continue;
+    const pct = (s.c / s.t) * 100;
+    html += '<div class="area-row"><span class="area-name">' + esc(area.label) + (area.key === weakest && weakestPct < PASS_MARK ? '<span class="tag">Weakest</span>' : '') + '</span>';
+    html += '<span class="area-val">' + s.c + '/' + s.t + ' · ' + fmtPct(pct) + '</span>';
+    html += '<div class="track" role="img" aria-label="' + esc(area.label) + ' ' + fmtPct(pct) + '"><div class="fill" style="width:' + pct.toFixed(1) + '%"></div><span class="pass-mark"></span></div></div>';
+  }
+  html += '</div>';
+  return html;
+}
+
+function renderDay() {
+  const parts = app.dayKey.split("-");
+  const date = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+  const tests = [];
+  for (const attempt of app.attempts) {
+    if (attempt.dateKey === app.dayKey) tests.push(attempt);
+  }
+
+  let html = '<div class="card-head"><div><p class="eyebrow">Day report</p>';
+  html += '<h1 style="font-size:clamp(1.6rem,4.5vw,2.2rem)">' + esc(date.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" })) + '</h1>';
+  if (tests.length === 0) {
+    html += '<p class="muted">No finished tests on this day.</p>';
+  } else {
+    let sum = 0;
+    for (const t of tests) sum += t.percent;
+    const average = sum / tests.length;
+    const dayPassed = average >= PASS_MARK;
+    html += '<p class="muted">' + tests.length + (tests.length === 1 ? ' test' : ' tests') + ' · day average ' + fmtPct(average) + ' <span class="pill ' + (dayPassed ? 'pass' : 'fail') + '">' + (dayPassed ? '✓ Passed' : '✕ Below 80') + '</span></p>';
+  }
+  html += '</div><button type="button" class="btn" data-action="day-back">← Back to dashboard</button></div>';
+
+  if (tests.length > 1) {
+    const combined = {};
+    for (const t of tests) {
+      for (const key of Object.keys(t.byArea || {})) {
+        if (!combined[key]) combined[key] = { c: 0, t: 0 };
+        combined[key].c += t.byArea[key].c;
+        combined[key].t += t.byArea[key].t;
+      }
+    }
+    html += '<section class="card"><p class="card-title">Day total · ' + tests.length + ' tests combined</p>' + renderAreaRows(combined) + '</section>';
+  }
+
+  for (const t of tests) {
+    html += '<section class="card">';
+    html += '<div class="card-head"><p class="card-title">' + esc(sizeLabel(t.size)) + ' · ' + esc(fmtTime(t.finishedAt)) + '</p>';
+    html += '<span class="pill ' + (t.passed ? 'pass' : 'fail') + '">' + (t.passed ? '✓ Passed' : '✕ Below 80') + '</span></div>';
+    html += '<p class="day-score"><span class="test-score">' + t.correct + '/' + t.total + ' · ' + fmtPct(t.percent) + '</span>';
+    html += '<span class="muted small">Time used ' + fmtClock(t.usedSec) + ' of ' + fmtClock(t.limitSec) + (t.timedOut ? ' · time ran out' : '') + (t.blank > 0 ? ' · ' + t.blank + ' blank' : '') + '</span></p>';
+    html += renderAreaRows(t.byArea || {});
+    html += '<div class="btn-row"><button type="button" class="btn primary" data-action="review-day" data-arg="' + esc(t.id) + '">Review answers</button></div>';
+    html += '</section>';
+  }
+  return html;
+}
+
+/* ---------- Render dispatcher ---------- */
+
+function render() {
+  const root = el("app");
+  hideTip();
+  if (app.view === "exam" && app.exam) {
+    root.className = "wrap narrow";
+    root.innerHTML = renderExam();
+  } else if (app.view === "results" && app.result) {
+    root.className = "wrap narrow";
+    root.innerHTML = renderResults();
+  } else if (app.view === "review" && app.review) {
+    root.className = "wrap narrow";
+    root.innerHTML = renderReview();
+  } else if (app.view === "day" && app.dayKey) {
+    root.className = "wrap narrow";
+    root.innerHTML = renderDay();
+  } else {
+    app.view = "dashboard";
+    root.className = "wrap";
+    root.innerHTML = renderDashboard();
+  }
+}
+
+/* ---------- Tooltip ---------- */
+
+function showTip(target) {
+  const tip = el("tip");
+  const rect = target.getBoundingClientRect();
+  tip.textContent = target.getAttribute("data-tip");
+  tip.style.left = (rect.left + rect.width / 2) + "px";
+  tip.style.top = (rect.top + rect.height / 2) + "px";
+  tip.hidden = false;
+}
+
+function hideTip() {
+  const tip = el("tip");
+  if (tip) tip.hidden = true;
+}
+
+/* ---------- Events ---------- */
+
+document.addEventListener("click", function (event) {
+  const target = event.target.closest("[data-action]");
+  if (!target) return;
+  const action = target.getAttribute("data-action");
+  const arg = target.getAttribute("data-arg");
+
+  if (action === "start") startExam(arg);
+  else if (action === "resume") resumeExam();
+  else if (action === "discard-open") { app.confirm = "discard"; render(); }
+  else if (action === "discard-confirm") discardProgress();
+  else if (action === "confirm-cancel") { app.confirm = null; render(); }
+  else if (action === "cal-prev") { app.calMonth = new Date(app.calMonth.getFullYear(), app.calMonth.getMonth() - 1, 1); render(); }
+  else if (action === "cal-next") { app.calMonth = new Date(app.calMonth.getFullYear(), app.calMonth.getMonth() + 1, 1); render(); }
+  else if (action === "day") openDay(arg);
+  else if (action === "day-back") { app.view = "dashboard"; render(); window.scrollTo(0, 0); }
+  else if (action === "review-day") openReview(arg, "day");
+  else if (action === "review") openReview(arg, "dashboard");
+  else if (action === "pick") pickChoice(Number(arg));
+  else if (action === "prev") goTo(app.exam.current - 1);
+  else if (action === "next") goTo(app.exam.current + 1);
+  else if (action === "jump") goTo(Number(arg));
+  else if (action === "flag") toggleFlag();
+  else if (action === "sheet") { app.sheetOpen = !app.sheetOpen; render(); }
+  else if (action === "pause") pauseExam();
+  else if (action === "submit-open") { app.confirm = "submit"; render(); window.scrollTo(0, 0); }
+  else if (action === "submit-confirm") finishExam(false);
+  else if (action === "retry-save") persistResult();
+  else if (action === "review-result") openReview(app.result.summary.id, "results");
+  else if (action === "home") { app.view = "dashboard"; app.notice = ""; render(); window.scrollTo(0, 0); }
+  else if (action === "filter") { app.review.filter = arg; render(); }
+  else if (action === "review-back") {
+    if (app.reviewBack === "results" && app.result) app.view = "results";
+    else if (app.reviewBack === "day" && app.dayKey) app.view = "day";
+    else app.view = "dashboard";
+    render();
+    window.scrollTo(0, 0);
+  }
+});
+
+document.addEventListener("keydown", function (event) {
+  if (app.view !== "exam" || !app.exam) return;
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  const key = event.key.toLowerCase();
+  const onButton = event.target.closest && event.target.closest("button");
+  if (key === "enter" && onButton) return;
+
+  let slot = ["a", "b", "c", "d", "e"].indexOf(key);
+  if (slot === -1) slot = ["1", "2", "3", "4", "5"].indexOf(key);
+  if (slot !== -1) {
+    pickChoice(slot);
+    event.preventDefault();
+    return;
+  }
+  if (key === "arrowright" || key === "enter") {
+    goTo(app.exam.current + 1);
+    event.preventDefault();
+  } else if (key === "arrowleft") {
+    goTo(app.exam.current - 1);
+    event.preventDefault();
+  } else if (key === "f") {
+    toggleFlag();
+    event.preventDefault();
+  }
+});
+
+document.addEventListener("mouseover", function (event) {
+  const target = event.target.closest && event.target.closest("[data-tip]");
+  if (target) showTip(target);
+});
+document.addEventListener("mouseout", function (event) {
+  const target = event.target.closest && event.target.closest("[data-tip]");
+  if (target) hideTip();
+});
+window.addEventListener("scroll", hideTip, { passive: true });
+
+document.addEventListener("visibilitychange", function () {
+  if (document.visibilityState === "hidden" && app.exam && canSave()) {
+    clearTimeout(app.autosaveId);
+    foldElapsed();
+    writeProgress(progressDoc(app.exam)).catch(function () {});
+  }
+});
+
+/* ---------- Boot ---------- */
+
+function start() {
+  render();
+  loadBank();
+  loadState();
+}
+
+start();
+</script>
+</body>
+</html>

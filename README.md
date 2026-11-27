@@ -1,0 +1,104 @@
+# CSE Mock Exams
+
+Timed CSE Professional mock exams (170 items, 3h 10m, pause and resume) with a
+pass/fail calendar, general average, and score by area.
+
+Runs on **Cloudflare Workers + D1**. The page is one static file; a small API
+saves results to D1.
+
+```
+public/index.html          the app (HTML + CSS + JS, no build step)
+src/worker.ts              the API, /api/*
+migrations/                D1 schema (like Laravel migrations)
+seeds/*.json               question sets (like seeders); one file = one set
+seeds/private/*.json       third-party reviewer sets; git-ignored, never committed
+scripts/seed.mjs           loads seeds/ into D1 (validates first)
+scripts/reset-local.mjs    wipes and rebuilds the LOCAL database only
+wrangler.jsonc             Worker + D1 config
+```
+
+## Run locally
+
+```bash
+npm install
+npm run db:migrate:local     # create tables in the local database
+npm run db:seed:local        # load the question bank
+npm run dev                  # http://localhost:8787
+```
+
+The local database lives in `.wrangler/state/` (git-ignored). It is separate
+from the real one; nothing you do locally touches production.
+
+`npm run db:reset:local` wipes local results and re-seeds (stop `npm run dev` first).
+
+## Add questions (e.g. from a reviewer PDF)
+
+1. Add a new file in `seeds/`, e.g. `seeds/consti-01.json`:
+
+   ```json
+   {
+     "source": "1987 Constitution · Article III",
+     "questions": [
+       {
+         "id": "c1-001",
+         "area": "geninfo",
+         "topic": "Constitution",
+         "q": "Question text",
+         "choices": ["Correct answer", "Wrong", "Wrong", "Wrong"],
+         "answer": 0,
+         "why": "Explanation shown in review.",
+         "cite": "Art. III, Sec. 2"
+       }
+     ]
+   }
+   ```
+
+   - `area`: `verbal_en`, `verbal_fil`, `analytical`, `numerical`, `geninfo`
+   - `answer`: 0-based index into `choices` (choices are shuffled in the test)
+   - optional: `passage` (reading text), `cite`, `keepOrder: true` (never shuffle,
+     for "No error" / "None of these" items)
+   - ids must be unique across all files; never start with `gen-`
+   - questions copied from someone else's reviewer (e.g. PasaCivil) go in
+     `seeds/private/` instead. That folder is git-ignored, so it never reaches
+     GitHub, but the seed script still loads it. Back it up yourself; it is not
+     in git. Your own and public-law sets (Constitution, RA text) stay in `seeds/`.
+
+2. `npm run check:seeds` to validate.
+3. `npm run db:seed:local`, test, then `npm run db:seed:remote`.
+
+Re-seeding is safe: changed questions update in place, removed ones are hidden
+(not deleted), and saved results are never touched.
+
+## Deploy (first time)
+
+```bash
+npx wrangler login
+npx wrangler d1 create cse-review        # copy the database_id it prints
+```
+
+Paste the id into `wrangler.jsonc` under `d1_databases` as `"database_id"`, then:
+
+```bash
+npm run db:migrate:remote
+npm run db:seed:remote
+npm run deploy                           # prints your https://cse-review.<you>.workers.dev URL
+```
+
+**Lock it before using it for real.** The app has no login of its own. In the
+Cloudflare dashboard, protect the Worker's URL with **Cloudflare Access**
+(Zero Trust, free) and allow only your email. Paid reviewer content must stay
+behind that login.
+
+## Auto-deploy from GitHub
+
+Push this folder to a GitHub repo, then in the Cloudflare dashboard open
+**Workers & Pages → cse-review → Settings → Build** and connect the repo.
+Each push to the main branch then deploys. Database changes still go through
+`npm run db:migrate:remote` and `npm run db:seed:remote`.
+
+## Checks
+
+```bash
+npm run types      # regenerate worker-configuration.d.ts after editing wrangler.jsonc
+npm run check      # TypeScript type check of src/
+```
