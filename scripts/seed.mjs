@@ -4,6 +4,10 @@
 //   node scripts/seed.mjs --local    validate, then write to the local dev database
 //   node scripts/seed.mjs --remote   validate, then write to the real D1 database
 //
+// Add --public-only to load only the sets that are in git (skips seeds/private/), e.g.
+//   node scripts/seed.mjs --remote --public-only
+// Skipped sets are left exactly as they are in the database (not hidden, not deleted).
+//
 // One file = one question set. The file name (without .json) is the set id.
 // Re-running is safe: existing questions are updated in place, new ones added,
 // and questions removed from a file are hidden (active = 0), never deleted,
@@ -20,9 +24,10 @@ const seedsDir = path.join(root, "seeds");
 
 const mode = process.argv[2];
 if (mode !== "--check" && mode !== "--local" && mode !== "--remote") {
-  console.log("Usage: node scripts/seed.mjs --check | --local | --remote");
+  console.log("Usage: node scripts/seed.mjs --check | --local | --remote  [--public-only]");
   process.exit(1);
 }
+const publicOnly = process.argv.indexOf("--public-only") !== -1;
 
 // ---------- Load and validate ----------
 
@@ -33,7 +38,9 @@ for (const name of fs.readdirSync(seedsDir).filter((n) => n.endsWith(".json")).s
   filePaths.push(path.join(seedsDir, name));
 }
 const privateDir = path.join(seedsDir, "private");
-if (fs.existsSync(privateDir)) {
+if (publicOnly) {
+  console.log("--public-only: skipping seeds/private/.");
+} else if (fs.existsSync(privateDir)) {
   for (const name of fs.readdirSync(privateDir).filter((n) => n.endsWith(".json")).sort()) {
     filePaths.push(path.join(privateDir, name));
   }

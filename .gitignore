@@ -1,6 +1,6 @@
 node_modules/
 .wrangler/
 .dev.vars*
-# Third-party reviewer content (e.g. PasaCivil). Private study use only; never publish.
+# Reviewer sets kept out of the repo (e.g. PasaCivil). `npm run db:seed:remote` still loads them.
 seeds/private/
 *.log

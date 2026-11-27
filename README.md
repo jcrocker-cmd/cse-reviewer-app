@@ -69,32 +69,30 @@ from the real one; nothing you do locally touches production.
 Re-seeding is safe: changed questions update in place, removed ones are hidden
 (not deleted), and saved results are never touched.
 
-## Deploy (first time)
+## Deploy
+
+The real D1 database already exists (`cse-review`, region APAC); its id is in
+`wrangler.jsonc`. Deploys run from GitHub Actions (`.github/workflows/deploy.yml`),
+the same setup as worship-note: every push to `main` type-checks, validates the
+seed files, applies new migrations, and deploys the Worker.
+
+The GitHub repo needs two Actions secrets (Settings → Secrets and variables →
+Actions): `CLOUDFLARE_API_TOKEN` (a token with Workers Scripts: Edit and D1: Edit)
+and `CLOUDFLARE_ACCOUNT_ID`.
+
+Questions are NOT loaded by GitHub (`seeds/private/` is not in git). Load them
+from your own PC after `npx wrangler login`:
 
 ```bash
-npx wrangler login
-npx wrangler d1 create cse-review        # copy the database_id it prints
+npm run db:seed:remote                        # all sets, including seeds/private/
+node scripts/seed.mjs --remote --public-only  # only the sets that are in git
 ```
 
-Paste the id into `wrangler.jsonc` under `d1_databases` as `"database_id"`, then:
+The app has no login of its own, so anyone with the link can open it. Cloudflare
+Access can put an email login in front of it if that is ever needed.
 
-```bash
-npm run db:migrate:remote
-npm run db:seed:remote
-npm run deploy                           # prints your https://cse-review.<you>.workers.dev URL
-```
-
-**Lock it before using it for real.** The app has no login of its own. In the
-Cloudflare dashboard, protect the Worker's URL with **Cloudflare Access**
-(Zero Trust, free) and allow only your email. Paid reviewer content must stay
-behind that login.
-
-## Auto-deploy from GitHub
-
-Push this folder to a GitHub repo, then in the Cloudflare dashboard open
-**Workers & Pages → cse-review → Settings → Build** and connect the repo.
-Each push to the main branch then deploys. Database changes still go through
-`npm run db:migrate:remote` and `npm run db:seed:remote`.
+Note: local dev keeps its own SQLite file under `.wrangler/`. It never touches
+the real database unless a command says `--remote`.
 
 ## Checks
 

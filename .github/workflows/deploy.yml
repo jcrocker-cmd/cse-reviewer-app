@@ -1,0 +1,50 @@
+name: Deploy to Cloudflare
+
+on:
+  push:
+    branches: [main]
+  # Lets you re-deploy the current commit from the Actions tab without pushing.
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      # Gate the deploy on the checks. A red build must never reach the live site.
+      - name: Typecheck
+        run: npm run check
+
+      # Validates the committed seed files only. seeds/private/ is git-ignored,
+      # so it is never here; questions are loaded from your own PC with
+      # `npm run db:seed:remote`, not by this workflow.
+      - name: Check seed files
+        run: npm run check:seeds
+
+      # Runs before the deploy so the tables always exist by the time the new
+      # code goes live. Wrangler skips migrations it has already applied, so
+      # pushes with no schema change do nothing here.
+      - name: Apply database migrations
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: d1 migrations apply cse-review --remote
+
+      - name: Deploy
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy

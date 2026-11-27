@@ -219,6 +219,7 @@ tr:last-child td { border-bottom: 0; }
 .feedback.good .feedback-head { color: var(--good); }
 .feedback.bad .feedback-head { color: var(--bad); }
 .nav { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; }
+.source-badge { justify-self: start; margin: 0; padding: 3px 9px; border: 1px solid var(--rule); border-radius: 3px; font: 700 0.74rem var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .keys { font-size: 0.82rem; color: var(--muted); }
 
 /* Results */
@@ -516,6 +517,83 @@ function fractionLabel(num, den) {
     return whole + " " + rest + "/" + den;
   }
   return num + "/" + den;
+}
+
+// A whole number with a real minus sign (−7), the way the questions show it.
+function signedLabel(n) {
+  if (n < 0) return "−" + Math.abs(n);
+  return String(n);
+}
+
+// Like signedLabel, but allows one decimal place (0.8, −3.5). Returns null for
+// longer decimals, so they are never used as a wrong choice.
+function shortNumberLabel(n) {
+  const tenths = Math.round(n * 10);
+  if (Math.abs(n * 10 - tenths) > 0.000001) return null;
+  const value = tenths / 10;
+  if (value < 0) return "−" + numLabel(Math.abs(value));
+  return numLabel(value);
+}
+
+// Puts a negative number in parentheses so "× (−7)" reads clearly.
+function wrapIfNegative(n) {
+  if (n < 0) return "(" + signedLabel(n) + ")";
+  return signedLabel(n);
+}
+
+// The x term of an equation: 4x, −6x, x, −x.
+function xTerm(a) {
+  if (a === 1) return "x";
+  if (a === -1) return "−x";
+  return signedLabel(a) + "x";
+}
+
+function signWord(n) {
+  return n < 0 ? "negative" : "positive";
+}
+
+function divisionSignRule(top, bottom) {
+  const result = (top < 0) === (bottom < 0) ? "positive" : "negative";
+  return "Sign rule: " + signWord(top) + " ÷ " + signWord(bottom) + " = " + result;
+}
+
+function multiplicationSignRule(first, second) {
+  const result = (first < 0) === (second < 0) ? "positive" : "negative";
+  return "Sign rule: " + signWord(first) + " × " + signWord(second) + " = " + result;
+}
+
+// Works out part ÷ whole × 100 the way reviewers teach it: cross out the zeros
+// that the bottom number shares with the 100, then divide (and multiply).
+// Returns the explanation bullets and the percent.
+function percentWithZerosCancelled(part, whole) {
+  let bottom = whole;
+  let hundred = 100;
+  let zerosCut = 0;
+  while (bottom % 10 === 0 && hundred > 1) {
+    bottom = bottom / 10;
+    hundred = hundred / 10;
+    zerosCut++;
+  }
+  const percent = part / whole * 100;
+  const partText = part.toLocaleString("en-US");
+  const wholeText = whole.toLocaleString("en-US");
+  const bottomText = bottom.toLocaleString("en-US");
+  const lines = ["• " + partText + "/" + wholeText + " × 100"];
+  if (zerosCut === 0) {
+    const value = part / whole;
+    lines.push("• " + partText + " ÷ " + wholeText + " = " + numLabel(value) + ", and " + numLabel(value) + " × 100 = " + numLabel(percent));
+    return { lines: lines, percent: percent };
+  }
+  const zerosWord = zerosCut === 1 ? "one zero" : "two zeros";
+  lines.push("• Cross out " + zerosWord + " from " + wholeText + " and from 100: ~~" + wholeText + "~~ → " + bottomText + ", ~~100~~ → " + hundred);
+  const value = part / bottom;
+  if (hundred === 1) {
+    lines.push("• " + partText + "/" + bottomText + " → " + partText + " ÷ " + bottomText + " = " + numLabel(value));
+  } else {
+    lines.push("• " + partText + "/" + bottomText + " × " + hundred);
+    lines.push("• " + partText + " ÷ " + bottomText + " = " + numLabel(value) + ", and " + numLabel(value) + " × " + hundred + " = " + numLabel(percent));
+  }
+  return { lines: lines, percent: percent };
 }
 
 function finishChoices(correct, candidates, fallback) {
@@ -999,26 +1077,36 @@ function genOrderOfOps() {
 }
 
 function genProfit() {
-  const cost = randInt(4, 40) * 50;
   const gain = pickOne([10, 20, 25, 30, 40, 50]);
+  // Keep every price in whole pesos: a 25% gain needs a cost in hundreds.
+  let cost = randInt(4, 40) * 50;
+  if (gain === 25) cost = randInt(2, 20) * 100;
   const sell = cost * (100 + gain) / 100;
-  return makeGenerated("numerical", "Profit and loss",
+  const profit = sell - cost;
+  const work = percentWithZerosCancelled(profit, cost);
+  const wording = pickOne([
     "A store buys an item for " + pesoLabel(cost) + " and sells it for " + pesoLabel(sell) + ". What is the percent gain based on cost?",
+    "A shopkeeper bought a product for " + pesoLabel(cost) + " and sold it for " + pesoLabel(sell) + ". What is the profit percentage?"
+  ]);
+  const lines = [
+    "What we know: cost " + pesoLabel(cost) + ", selling price " + pesoLabel(sell) + ".",
+    "What we need: the profit percentage (always based on the COST).",
+    "Formula: profit % = profit ÷ cost × 100.",
+    "Step 1: Find the profit:",
+    "• " + sell.toLocaleString("en-US") + " − " + cost.toLocaleString("en-US") + " = " + profit.toLocaleString("en-US"),
+    "Step 2: Put the profit over the COST, times 100, and cross out the zeros the cost shares with 100:"
+  ];
+  for (const line of work.lines) lines.push(line);
+  lines.push("→ " + gain + "%");
+  lines.push("Check: " + gain + "% of " + cost.toLocaleString("en-US") + " = " + profit.toLocaleString("en-US") + ", and " + cost.toLocaleString("en-US") + " + " + profit.toLocaleString("en-US") + " = " + sell.toLocaleString("en-US") + " ✓");
+  lines.push("Watch out: divide by the cost, not the selling price (" + profit.toLocaleString("en-US") + " ÷ " + sell.toLocaleString("en-US") + " is only about " + numLabel(profit / sell * 100) + "%).");
+  lines.push("Answer: " + gain + "%");
+  return makeGenerated("numerical", "Profit and loss",
+    wording,
     gain + "%",
-    [numLabel((sell - cost) / sell * 100) + "%", (gain + 5) + "%", (gain - 5) + "%"],
+    [numLabel(profit / sell * 100) + "%", (gain + 5) + "%", (gain - 5) + "%"],
     function (step) { return (gain + step * 10) + "%"; },
-    [
-      "What we know: cost " + pesoLabel(cost) + ", selling price " + pesoLabel(sell) + ".",
-      "What we need: the percent gain, based on cost.",
-      "Step 1: Find the gain (profit).",
-      "• Gain = selling price − cost = " + pesoLabel(sell) + " − " + pesoLabel(cost) + " = " + pesoLabel(sell - cost),
-      "Step 2: Compare the gain to the COST (the starting amount).",
-      "• " + (sell - cost).toLocaleString("en-US") + " ÷ " + cost.toLocaleString("en-US") + " = " + (gain / 100),
-      "Step 3: Change the decimal to a percent by multiplying by 100.",
-      "• " + (gain / 100) + " × 100 = " + gain + "%",
-      "Watch out: divide by the cost, not the selling price.",
-      "Answer: " + gain + "%"
-    ].join("\n"));
+    lines.join("\n"));
 }
 
 function genConsecutive() {
@@ -1098,10 +1186,150 @@ function genLetterSeries() {
     rule + " The answer is " + answer + ".");
 }
 
+// "Originally ₱X, marked down to ₱Y. What is the percentage of the discount?"
+// Prices are in whole tens or hundreds, so the zeros cancel the reviewer way.
+function genDiscountPercent() {
+  let original;
+  let pct;
+  if (Math.random() < 0.5) {
+    original = randInt(2, 30) * 100;
+    pct = pickOne([10, 15, 20, 25, 30, 40, 50]);
+  } else {
+    original = randInt(12, 99) * 10;
+    pct = pickOne([10, 20, 30, 40, 50]);
+  }
+  const discount = original * pct / 100;
+  const sale = original - discount;
+  const thing = pickOne(["An electric fan", "A pair of shoes", "A school bag", "A rice cooker", "A cellphone", "A wall clock"]);
+  const smallThing = thing.charAt(0).toLowerCase() + thing.slice(1);
+  const wording = pickOne([
+    thing + " originally priced at " + pesoLabel(original) + " is marked down to " + pesoLabel(sale) + ". What is the percentage of the discount?",
+    thing + " regularly sold for " + pesoLabel(original) + " is on sale for " + pesoLabel(sale) + ". What is the percent discount?",
+    "The price of " + smallThing + " dropped from " + pesoLabel(original) + " to " + pesoLabel(sale) + ". What is the discount rate?"
+  ]);
+  const work = percentWithZerosCancelled(discount, original);
+  const wrongBase = discount / sale * 100;
+  const candidates = [numLabel(wrongBase) + "%", (100 - pct) + "%", (pct + 5) + "%"];
+  if (discount < 100 && discount !== pct) candidates.push(discount + "%");
+  if (pct > 5) candidates.push((pct - 5) + "%");
+  const lines = [
+    "What we know: original price " + pesoLabel(original) + "; sale price " + pesoLabel(sale) + ".",
+    "What we need: the percentage of the discount.",
+    "Formula: percent discount = discount ÷ ORIGINAL price × 100.",
+    "Step 1: Find the discount (how much the price went down):",
+    "• " + original.toLocaleString("en-US") + " − " + sale.toLocaleString("en-US") + " = " + discount.toLocaleString("en-US"),
+    "Step 2: Put the discount over the ORIGINAL price, times 100, and cross out the zeros it shares with 100:"
+  ];
+  for (const line of work.lines) lines.push(line);
+  lines.push("→ " + pct + "%");
+  lines.push("Check: " + pct + "% of " + original.toLocaleString("en-US") + " = " + discount.toLocaleString("en-US") + ", and " + original.toLocaleString("en-US") + " − " + discount.toLocaleString("en-US") + " = " + sale.toLocaleString("en-US") + " ✓");
+  lines.push("Watch out: dividing by the sale price (" + discount.toLocaleString("en-US") + " ÷ " + sale.toLocaleString("en-US") + ", about " + numLabel(wrongBase) + "%) is wrong. The discount is always compared with the ORIGINAL price. And " + (100 - pct) + "% is the part you still pay.");
+  lines.push("Answer: " + pct + "%");
+  return makeGenerated("numerical", "Discount",
+    wording,
+    pct + "%",
+    candidates,
+    function (step) { return (pct + step * 5) + "%"; },
+    lines.join("\n"));
+}
+
+// "Solve for x" drills: one-step (4x = −28, x/3 = −6) and two-step (2x + 7 = 29),
+// with negative numbers mixed in. Solved the reviewer way: move the number
+// across the = (its sign flips), then divide or multiply both sides.
+function genSolveForX() {
+  const kind = pickOne(["multiply", "multiply", "divide", "twoStep", "twoStep", "twoStep"]);
+  const lines = [];
+  let x;
+  let question;
+  let candidates;
+  if (kind === "multiply") {
+    let a = randInt(2, 9);
+    if (Math.random() < 0.4) a = -a;
+    x = randInt(2, 12);
+    if (Math.random() < 0.6) x = -x;
+    const b = a * x;
+    question = "Solve for x: " + xTerm(a) + " = " + signedLabel(b);
+    candidates = [signedLabel(-x), signedLabel(b - a), signedLabel(b + a), signedLabel(b * a)];
+    lines.push("Goal: get x alone on one side of the equal sign.");
+    lines.push("Step 1: x is multiplied by " + signedLabel(a) + ". Undo it by dividing BOTH sides by " + signedLabel(a) + ":");
+    lines.push("• (" + xTerm(a) + ")/" + wrapIfNegative(a) + " = (" + signedLabel(b) + ")/" + wrapIfNegative(a));
+    lines.push("Step 2: On the left, the " + signedLabel(a) + " on top and the " + signedLabel(a) + " on the bottom cancel (~~" + signedLabel(a) + "~~ and ~~" + signedLabel(a) + "~~), leaving just x.");
+    lines.push("Step 3: On the right, divide:");
+    lines.push("• " + signedLabel(b) + " ÷ " + wrapIfNegative(a) + " = " + signedLabel(x));
+    lines.push("• " + divisionSignRule(b, a));
+    lines.push("→ x = " + signedLabel(x));
+    lines.push("Check: " + signedLabel(a) + " × " + wrapIfNegative(x) + " = " + signedLabel(b) + " ✓");
+    lines.push("Watch out: " + signedLabel(-x) + " has the wrong sign, and adding or subtracting " + Math.abs(a) + " instead of dividing gives a wrong answer.");
+  } else if (kind === "divide") {
+    const a = randInt(2, 9);
+    let b = randInt(2, 12);
+    if (Math.random() < 0.6) b = -b;
+    x = a * b;
+    question = "Solve for x: x/" + a + " = " + signedLabel(b);
+    const dividedInstead = shortNumberLabel(b / a);
+    candidates = [signedLabel(-x), dividedInstead, signedLabel(b - a), signedLabel(b + a)];
+    lines.push("Goal: get x alone on one side of the equal sign.");
+    lines.push("Step 1: x is DIVIDED by " + a + ". Undo it by multiplying BOTH sides by " + a + ":");
+    lines.push("• x/" + a + " × " + a + " = " + signedLabel(b) + " × " + a);
+    lines.push("Step 2: On the left, ÷ " + a + " and × " + a + " cancel (~~" + a + "~~ and ~~" + a + "~~), leaving just x.");
+    lines.push("Step 3: On the right, multiply:");
+    lines.push("• " + signedLabel(b) + " × " + a + " = " + signedLabel(x));
+    lines.push("• " + multiplicationSignRule(b, a));
+    lines.push("→ x = " + signedLabel(x));
+    lines.push("Check: " + signedLabel(x) + " ÷ " + a + " = " + signedLabel(b) + " ✓");
+    if (dividedInstead !== null) {
+      lines.push("Watch out: " + dividedInstead + " divides by " + a + " instead of multiplying. To undo a division, MULTIPLY.");
+    } else {
+      lines.push("Watch out: to undo a division, MULTIPLY. Dividing again by " + a + " gives a wrong answer.");
+    }
+  } else {
+    let a = randInt(2, 9);
+    if (Math.random() < 0.25) a = -a;
+    x = randInt(1, 12);
+    if (Math.random() < 0.4) x = -x;
+    let c = randInt(1, 20);
+    if (Math.random() < 0.5) c = -c;
+    const d = a * x + c;
+    const moved = d - c;
+    const cText = c < 0 ? "−" + Math.abs(c) : "+" + c;
+    const flippedText = c < 0 ? "+" + Math.abs(c) : "−" + c;
+    const leftSide = xTerm(a) + (c < 0 ? " − " + Math.abs(c) : " + " + c);
+    const rightAfterMove = signedLabel(d) + (c < 0 ? " + " + Math.abs(c) : " − " + c);
+    question = "Solve for x: " + leftSide + " = " + signedLabel(d);
+    const wrongMove = shortNumberLabel((d + c) / a);
+    candidates = [signedLabel(-x), signedLabel(moved), wrongMove, signedLabel(x + 1)];
+    lines.push("Goal: get x alone. Undo the " + cText + " first, then the × " + wrapIfNegative(a) + ".");
+    lines.push("Step 1: Move the " + cText + " to the other side of the equal sign. When it crosses the =, its sign flips (" + cText + " becomes " + flippedText + "):");
+    lines.push("• " + xTerm(a) + " = " + rightAfterMove);
+    lines.push("• " + rightAfterMove + " = " + signedLabel(moved) + ", so " + xTerm(a) + " = " + signedLabel(moved));
+    lines.push("Step 2: x is multiplied by " + signedLabel(a) + ", so divide BOTH sides by " + signedLabel(a) + ":");
+    lines.push("• (" + xTerm(a) + ")/" + wrapIfNegative(a) + " = (" + signedLabel(moved) + ")/" + wrapIfNegative(a));
+    lines.push("• On the left, the " + signedLabel(a) + "s cancel (~~" + signedLabel(a) + "~~ and ~~" + signedLabel(a) + "~~), leaving just x.");
+    lines.push("• " + signedLabel(moved) + " ÷ " + wrapIfNegative(a) + " = " + signedLabel(x));
+    if (a < 0 || moved < 0) lines.push("• " + divisionSignRule(moved, a));
+    lines.push("→ x = " + signedLabel(x));
+    lines.push("Check: " + signedLabel(a) + " × " + wrapIfNegative(x) + (c < 0 ? " − " : " + ") + Math.abs(c) + " = " + signedLabel(a * x) + (c < 0 ? " − " : " + ") + Math.abs(c) + " = " + signedLabel(d) + " ✓");
+    let watchOut = "Watch out: " + signedLabel(moved) + " stops before dividing by " + signedLabel(a);
+    if (wrongMove !== null) watchOut += ", and " + wrongMove + " forgets to flip the sign of the " + Math.abs(c) + " when moving it";
+    lines.push(watchOut + ".");
+  }
+  lines.push("Answer: " + signedLabel(x));
+  return makeGenerated("numerical", "Algebra",
+    question,
+    signedLabel(x),
+    candidates,
+    function (step) {
+      if (step % 2 === 1) return signedLabel(x + (step + 1) / 2);
+      return signedLabel(x - step / 2);
+    },
+    lines.join("\n"));
+}
+
 const NUMERICAL_GENERATORS = [
   genPercentOf, genFractionAdd, genDecimalMultiply, genDiscount, genSimpleInterest,
   genWork, genDistance, genAge, genRatio, genNumberSeries, genNumberSeries,
-  genAverage, genOrderOfOps, genProfit, genConsecutive
+  genAverage, genOrderOfOps, genProfit, genConsecutive,
+  genDiscountPercent, genSolveForX
 ];
 // === GENERATORS END ===
 
@@ -1351,36 +1579,6 @@ function scheduleAutosave() {
 
 /* ---------- Exam actions ---------- */
 
-// TEMPORARY DEMO: item 1 of every quick test becomes a fraction question, so its
-// step-by-step solution shows right away.
-// Remove this function and its call in startExam when no longer needed.
-function putFractionFirst(exam) {
-  let fraction = null;
-  for (const q of app.bank) {
-    if (q.id === "pc1-055") fraction = toExamItem(q);
-  }
-  if (!fraction) {
-    fraction = toExamItem(genFractionAdd());
-    fraction.id = "gen-demo";
-  }
-  // Keep 40 items and the same area mix: take out one math item first
-  // (the same fraction question if it was already picked), then put it at the front.
-  let removeAt = -1;
-  for (let i = 0; i < exam.items.length; i++) {
-    if (exam.items[i].id === fraction.id) removeAt = i;
-  }
-  if (removeAt === -1) {
-    for (let i = 0; i < exam.items.length; i++) {
-      if (exam.items[i].area === "numerical") {
-        removeAt = i;
-        break;
-      }
-    }
-  }
-  if (removeAt !== -1) exam.items.splice(removeAt, 1);
-  exam.items.unshift(fraction);
-}
-
 function startExam(sizeKey) {
   if (app.bankStatus !== "ready") return;
   let size = SIZES[0];
@@ -1388,9 +1586,6 @@ function startExam(sizeKey) {
     if (s.key === sizeKey) size = s;
   }
   app.exam = buildExam(size);
-  if (sizeKey === "quick") {
-    putFractionFirst(app.exam); // TEMPORARY DEMO, remove when done
-  }
   app.view = "exam";
   app.sheetOpen = false;
   app.confirm = null;
@@ -1903,6 +2098,17 @@ function renderBankCard() {
 
 /* ---------- Rendering: exam ---------- */
 
+// PasaCivil mock exam sets use ids pc1-…, pc2-… (one prefix per set).
+function isPasaCivil(id) {
+  return /^pc\d+-/.test(String(id || ""));
+}
+
+// The small "Source · PasaCivil mock exam" label at the bottom of a question card.
+function sourceBadge(item) {
+  if (!isPasaCivil(item.id)) return "";
+  return '<p class="source-badge">Source · PasaCivil mock exam</p>';
+}
+
 function renderExam() {
   const exam = app.exam;
   const item = exam.items[exam.current];
@@ -1973,7 +2179,9 @@ function renderExam() {
   } else {
     html += '<button type="button" class="btn primary" data-action="submit-open">Finish and submit</button>';
   }
-  html += '</div></section>';
+  html += '</div>';
+  html += sourceBadge(item);
+  html += '</section>';
   html += '<p class="keys">Your first pick is final · Keyboard: A–' + LETTERS[item.choices.length - 1] + ' or 1–' + item.choices.length + ' to answer · Enter or → next · ← previous · F to flag</p>';
   return html;
 }
@@ -2069,6 +2277,7 @@ function renderReview() {
     html += '</ul>';
     if (item.why) html += '<p class="why">' + mathText(item.why) + '</p>';
     if (item.cite) html += '<p class="cite">' + esc(item.cite) + '</p>';
+    html += sourceBadge(item);
     html += '</section>';
   }
   if (shown === 0) html += '<p class="empty">Every item was answered correctly.</p>';

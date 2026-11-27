@@ -12,12 +12,13 @@
     "run_worker_first": ["/api/*"]
   },
 
-  // No database_id needed: local dev uses a local SQLite file under .wrangler/,
-  // and `wrangler deploy` creates the real D1 database on first deploy.
+  // The real D1 database (created with `wrangler d1 create cse-review`, region APAC).
+  // Local dev still uses its own SQLite file under .wrangler/, never this one.
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "cse-review",
+      "database_id": "7ad4c872-b9d5-4446-aeb9-0e21f08f4525",
       "migrations_dir": "./migrations"
     }
   ],
