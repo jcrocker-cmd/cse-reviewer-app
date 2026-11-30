@@ -45,6 +45,21 @@ if (publicOnly) {
     filePaths.push(path.join(privateDir, name));
   }
 }
+
+// Inactive (retired) sets: a set file moved into seeds/archive/ (sets that are in git) or
+// seeds/private/archive/ (git-ignored sets) is not used for now. Its questions are hidden
+// (active = 0), never deleted, so old test reviews keep working; moving the file back to
+// seeds/ or seeds/private/ makes them active again. (A set that is simply missing is left
+// as it is in the database.)
+const retiredSetIds = [];
+const archiveDirs = [path.join(seedsDir, "archive")];
+if (!publicOnly) archiveDirs.push(path.join(privateDir, "archive"));
+for (const archiveDir of archiveDirs) {
+  if (!fs.existsSync(archiveDir)) continue;
+  for (const name of fs.readdirSync(archiveDir).filter((n) => n.endsWith(".json")).sort()) {
+    retiredSetIds.push(name.replace(/\.json$/, ""));
+  }
+}
 const sets = [];
 const errors = [];
 const seenIds = new Map();
@@ -102,10 +117,18 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
+for (const retiredId of retiredSetIds) {
+  if (seenSetIds.has(retiredId)) {
+    console.log("Set " + retiredId + " is both in use and in seeds/private/archive/. Keep only one copy.");
+    process.exit(1);
+  }
+}
+
 let total = 0;
 for (const set of sets) total += set.questions.length;
 console.log("Seed files OK: " + sets.length + " sets, " + total + " questions.");
 console.log("By area: " + JSON.stringify(countsByArea));
+if (retiredSetIds.length > 0) console.log("Inactive sets (questions hidden): " + retiredSetIds.join(", "));
 if (mode === "--check") process.exit(0);
 
 // ---------- Build SQL ----------
@@ -139,6 +162,9 @@ for (const set of sets) {
   }
   // Hide questions that were removed from this file.
   lines.push("UPDATE questions SET active = 0 WHERE set_id = " + sql(set.id) + " AND id NOT IN (" + ids.join(", ") + ");");
+}
+for (const retiredId of retiredSetIds) {
+  lines.push("UPDATE questions SET active = 0 WHERE set_id = " + sql(retiredId) + ";");
 }
 
 const tmpDir = path.join(root, ".wrangler");

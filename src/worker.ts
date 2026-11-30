@@ -8,11 +8,41 @@
 //   DELETE /api/progress               discard the paused test
 //   POST   /api/attempts               save a finished test and clear the paused test
 //   GET    /api/attempts/:id/items     every item of one finished test, for review
+//   POST   /api/ai/unlock              check the Ask AI passcode
+//   POST   /api/ai/ask                 ask the AI (Groq) about one question
 
 const AREAS = ["verbal_en", "verbal_fil", "analytical", "numerical", "geninfo"];
+const AREA_NAMES: Record<string, string> = {
+  verbal_en: "Verbal Ability · English",
+  verbal_fil: "Verbal Ability · Filipino",
+  analytical: "Analytical Ability",
+  numerical: "Numerical Ability",
+  geninfo: "General Information",
+};
+const LETTERS = ["A", "B", "C", "D", "E"];
 const MAX_BODY_BYTES = 1_500_000;
 
+// ---------- Ask AI settings ----------
+
+const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
+const GROQ_MODEL = "openai/gpt-oss-120b";
+const AI_MAX_FAILS = 5;                 // wrong passcodes in a row from one IP before a lockout
+const AI_LOCK_MS = 15 * 60 * 1000;      // lockout length: 15 minutes
+const AI_KEEP_MESSAGES = 8;             // chat messages sent to the AI (oldest dropped first)
+const AI_KEEP_MESSAGES_WEB = 4;         // fewer with web search: search results use many tokens
+const AI_MAX_MESSAGE_CHARS = 2000;
+const AI_MAX_TOOL_ROUNDS = 3;           // question-bank lookups per answer
+
 class BadRequest extends Error {}
+
+// An Ask AI problem with a message that is safe to show the student.
+class AiError extends Error {
+  status: number;
+  constructor(message: string, status: number) {
+    super(message);
+    this.status = status;
+  }
+}
 
 // ---------- Row shapes (as stored in D1) ----------
 
@@ -69,6 +99,60 @@ type SeenRow = {
   times: number;
 };
 
+type GuardRow = {
+  fails: number;
+  locked_until: number;
+};
+
+type BankRow = {
+  id: string;
+  area: string;
+  topic: string;
+  question: string;
+  choices: string;
+  answer: number;
+  why: string;
+};
+
+// ---------- Ask AI shapes ----------
+
+// The question the student is asking about, as sent by the page.
+type AskItem = {
+  id: string;
+  area: string;
+  topic: string;
+  q: string;
+  passage: string;
+  choices: string[];
+  answer: number;
+  pick: number | null;
+  why: string;
+  cite: string;
+};
+
+type ToolCall = {
+  id: string;
+  type: string;
+  function: { name: string; arguments: string };
+};
+
+type ChatMessage = {
+  role: string;
+  content: string | null;
+  tool_calls?: ToolCall[];
+  tool_call_id?: string;
+};
+
+type GroqMessage = {
+  content: string | null;
+  tool_calls?: ToolCall[];
+  executed_tools?: unknown[];   // built-in tools Groq ran itself (web search)
+};
+
+type GroqReply = {
+  choices: { message: GroqMessage }[];
+};
+
 // ---------- Router ----------
 
 export default {
@@ -102,10 +186,19 @@ export default {
       if (method === "GET" && itemsMatch) {
         return await getAttemptItems(itemsMatch[1], env);
       }
+      if (method === "POST" && path === "/api/ai/unlock") {
+        return await aiUnlock(request, env);
+      }
+      if (method === "POST" && path === "/api/ai/ask") {
+        return await aiAsk(request, env);
+      }
       return json({ error: "Not found" }, 404);
     } catch (error) {
       if (error instanceof BadRequest) {
         return json({ error: error.message }, 400);
+      }
+      if (error instanceof AiError) {
+        return json({ error: error.message }, error.status);
       }
       console.error("Request failed", method, path, error);
       return json({ error: "Server error" }, 500);
@@ -122,11 +215,13 @@ async function getQuestions(env: Env): Promise<Response> {
       WHERE active = 1`
   ).all<QuestionRow>();
 
+  // Retired sets (all questions hidden, e.g. PasaCivil) are left out of the list.
   const setResult = await env.DB.prepare(
     `SELECT s.source AS source, COUNT(q.id) AS count
        FROM question_sets s
        LEFT JOIN questions q ON q.set_id = s.id AND q.active = 1
       GROUP BY s.id
+     HAVING COUNT(q.id) > 0
       ORDER BY s.id`
   ).all<SetRow>();
 
@@ -302,6 +397,406 @@ async function getAttemptItems(attemptId: string, env: Env): Promise<Response> {
     items.push(item);
   }
   return json({ items: items });
+}
+
+// ---------- Ask AI ----------
+
+// The page checks the passcode once, then remembers it on that device.
+async function aiUnlock(request: Request, env: Env): Promise<Response> {
+  const body = await readJson(request);
+  if (!isObject(body)) throw new BadRequest("Send { passcode }.");
+  const refusal = await checkPasscode(body.passcode, request, env);
+  if (refusal) return refusal;
+  return json({ ok: true });
+}
+
+// One AI answer about one question. The page sends the question, the chat so far, and
+// whether web search is on. With web search off, the AI may look up other questions in
+// the bank (read-only). With it on, Groq runs the web search itself.
+async function aiAsk(request: Request, env: Env): Promise<Response> {
+  const body = await readJson(request);
+  if (!isObject(body)) throw new BadRequest("Send { passcode, item, messages, web }.");
+  const refusal = await checkPasscode(body.passcode, request, env);
+  if (refusal) return refusal;
+
+  const useWeb = body.web === true;
+  const item = readAskItem(body.item);
+  let keep = AI_KEEP_MESSAGES;
+  if (useWeb) keep = AI_KEEP_MESSAGES_WEB;
+  const history = readAskMessages(body.messages, keep);
+
+  const messages: ChatMessage[] = [
+    {
+      role: "system",
+      content: aiSystemPrompt(useWeb) + "\n\nTHE QUESTION THE STUDENT IS REVIEWING:\n" + questionContext(item),
+    },
+  ];
+  for (const message of history) {
+    messages.push(message);
+  }
+
+  const toolsUsed: string[] = [];
+  let answer = "";
+
+  if (useWeb) {
+    const message = firstMessage(
+      await sendToGroq(env, {
+        model: GROQ_MODEL,
+        messages: messages,
+        tools: [{ type: "browser_search" }],
+        reasoning_effort: "low",
+        max_completion_tokens: 2048,
+      })
+    );
+    answer = message.content || "";
+    if (Array.isArray(message.executed_tools) && message.executed_tools.length > 0) {
+      toolsUsed.push("web");
+    }
+  } else {
+    for (let round = 0; round <= AI_MAX_TOOL_ROUNDS; round++) {
+      const payload: Record<string, unknown> = {
+        model: GROQ_MODEL,
+        messages: messages,
+        reasoning_effort: "medium",
+        max_completion_tokens: 2048,
+      };
+      // The last round offers no tools, so the AI has to answer with what it found.
+      if (round < AI_MAX_TOOL_ROUNDS) payload.tools = [BANK_TOOL];
+
+      const message = firstMessage(await sendToGroq(env, payload));
+      const calls = message.tool_calls || [];
+      if (calls.length === 0) {
+        answer = message.content || "";
+        break;
+      }
+      messages.push({ role: "assistant", content: message.content, tool_calls: calls });
+      for (const call of calls) {
+        let result: unknown = { error: "Unknown tool." };
+        if (call.function && call.function.name === "search_question_bank") {
+          result = await searchQuestionBank(env, call.function.arguments);
+          if (toolsUsed.indexOf("bank") === -1) toolsUsed.push("bank");
+        }
+        messages.push({ role: "tool", tool_call_id: call.id, content: JSON.stringify(result) });
+      }
+    }
+  }
+
+  answer = cleanAiAnswer(answer);
+  if (answer === "") answer = "Sorry, I couldn't put an answer together. Please ask again.";
+  return json({ answer: answer, toolsUsed: toolsUsed });
+}
+
+// Checks the Ask AI passcode. Returns null when it is right, or the Response to send back.
+// Wrong tries are counted per IP: 5 in a row lock that IP out for 15 minutes, so a short
+// passcode can't be guessed by a script.
+async function checkPasscode(passcode: unknown, request: Request, env: Env): Promise<Response | null> {
+  if (!env.GROQ_API_KEY || !env.AI_PASSCODE) {
+    return json({ error: "Ask AI isn't set up on this server yet (the Groq key or passcode is missing)." }, 503);
+  }
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  const now = Date.now();
+  const row = await env.DB.prepare("SELECT fails, locked_until FROM ai_guard WHERE ip = ?1")
+    .bind(ip)
+    .first<GuardRow>();
+
+  if (row && row.locked_until > now) {
+    return json({ error: lockedMessage(row.locked_until - now) }, 429);
+  }
+
+  let given = "";
+  if (typeof passcode === "string") given = passcode.trim();
+  if (given !== "" && samePasscode(given, env.AI_PASSCODE.trim())) {
+    if (row) await env.DB.prepare("DELETE FROM ai_guard WHERE ip = ?1").bind(ip).run();
+    return null;
+  }
+
+  let fails = 1;
+  if (row) fails = row.fails + 1;
+  let lockedUntil = 0;
+  if (fails >= AI_MAX_FAILS) {
+    fails = 0;
+    lockedUntil = now + AI_LOCK_MS;
+  }
+  await env.DB.prepare(
+    `INSERT INTO ai_guard (ip, fails, locked_until) VALUES (?1, ?2, ?3)
+     ON CONFLICT (ip) DO UPDATE SET fails = excluded.fails, locked_until = excluded.locked_until`
+  )
+    .bind(ip, fails, lockedUntil)
+    .run();
+
+  if (lockedUntil > 0) return json({ error: lockedMessage(AI_LOCK_MS) }, 429);
+  const triesLeft = AI_MAX_FAILS - fails;
+  return json({ error: "Wrong passcode. " + triesLeft + (triesLeft === 1 ? " try" : " tries") + " left before a 15-minute wait." }, 401);
+}
+
+function lockedMessage(msLeft: number): string {
+  const minutes = Math.max(1, Math.ceil(msLeft / 60000));
+  return "Too many wrong passcodes. Try again in " + minutes + (minutes === 1 ? " minute." : " minutes.");
+}
+
+// Compares in constant time, so response timing can't reveal how much of a guess was right.
+function samePasscode(given: string, expected: string): boolean {
+  const a = new TextEncoder().encode(given);
+  const b = new TextEncoder().encode(expected);
+  if (a.byteLength !== b.byteLength) return false;
+  return crypto.subtle.timingSafeEqual(a, b);
+}
+
+function aiSystemPrompt(useWeb: boolean): string {
+  const lines = [
+    "You are a patient tutor helping a student review for the Philippine Civil Service Exam (Professional level, pen and paper, no calculator allowed).",
+    "The student is looking at ONE question in their practice app. Its details are below: the question, the choices, the answer key, the student's own answer, and the app's explanation.",
+    "Rules:",
+    "- Treat the answer key as correct. The student's reviewer book is the final authority. Explain why the keyed answer is right.",
+    "- If you are truly sure the answer key is wrong, still explain the keyed answer first, then add one short line starting with \"Check this:\" that says what looks wrong, so the student can compare with the book.",
+    "- Math: solve by hand, one step per line, with simple numbers. Write math as plain text (3/4, 2 × 5 = 10, x = 7), never LaTeX.",
+    "- Keep answers short and clear, about 150 words, unless the student asks for more. Use plain English. If the student writes in Filipino or Taglish, answer the same way.",
+    "- Use short paragraphs and \"- \" bullet lists. No tables.",
+    "- In the app's explanation, ~~5~~ means the number 5 is crossed out (cancelled).",
+    "- Some questions are pictures (charts, tables, abstract-reasoning drawings). You get each picture as a word description in \"[Picture: …]\". Reason from that description; if it is not enough to be sure, say so.",
+    "- Never make up facts, laws, dates or names.",
+  ];
+  if (useWeb) {
+    lines.push("- Web search is ON. Search when you need current or official facts, and name the website you used.");
+  } else {
+    lines.push("- Web search is OFF. If you are not sure about a current fact, say so and suggest turning on \"Search the web\".");
+    lines.push("- You can call search_question_bank to look up other questions in the student's question bank (read-only) when they ask for similar questions, more practice, or how many questions there are on something.");
+  }
+  return lines.join("\n");
+}
+
+// The question written out for the AI: letters, the answer key, and the student's pick.
+function questionContext(item: AskItem): string {
+  const lines: string[] = [];
+  let areaLine = AREA_NAMES[item.area] || item.area;
+  if (item.topic) areaLine += " · " + item.topic;
+  lines.push("Area: " + areaLine);
+  if (item.id) lines.push("Question id: " + item.id);
+  if (item.passage) lines.push("Passage:\n" + item.passage);
+  lines.push("Question:\n" + item.q);
+  lines.push("Choices:");
+  for (let i = 0; i < item.choices.length; i++) {
+    lines.push(LETTERS[i] + ". " + item.choices[i]);
+  }
+  lines.push("Answer key: " + LETTERS[item.answer] + ". " + item.choices[item.answer]);
+  if (item.pick === null) {
+    lines.push("Student's answer: none (left blank)");
+  } else if (item.pick === item.answer) {
+    lines.push("Student's answer: " + LETTERS[item.pick] + " (correct)");
+  } else {
+    lines.push("Student's answer: " + LETTERS[item.pick] + ". " + item.choices[item.pick] + " (wrong)");
+  }
+  if (item.why) lines.push("Explanation shown in the app:\n" + item.why);
+  if (item.cite) lines.push("Reference: " + item.cite);
+  return lines.join("\n");
+}
+
+// Sends one request to Groq. Returns the reply, or throws an AiError whose message is
+// safe to show the student. The key itself is never logged or sent to the page.
+async function sendToGroq(env: Env, payload: Record<string, unknown>): Promise<GroqReply> {
+  let response: Response;
+  try {
+    response = await fetch(GROQ_URL, {
+      method: "POST",
+      headers: {
+        Authorization: "Bearer " + env.GROQ_API_KEY,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(payload),
+    });
+  } catch (error) {
+    console.error("Groq unreachable", error);
+    throw new AiError("Couldn't reach the AI service. Try again in a moment.", 502);
+  }
+  if (response.ok) return (await response.json()) as GroqReply;
+
+  const detail = await response.text();
+  console.error("Groq request failed", response.status, detail.slice(0, 500));
+  if (response.status === 429) {
+    throw new AiError("The free AI limit is used up for the moment. " + waitHint(response.headers.get("retry-after")), 429);
+  }
+  if (response.status === 413) {
+    throw new AiError("That chat got too long for the free AI. Close it and start a new chat, or turn off Search the web.", 413);
+  }
+  if (response.status === 401 || response.status === 403) {
+    throw new AiError("Groq refused the request. Check the Groq key and the allowed models in the Groq console.", 502);
+  }
+  throw new AiError("The AI didn't answer (error " + response.status + "). Try again.", 502);
+}
+
+function firstMessage(reply: GroqReply): GroqMessage {
+  if (!reply || !Array.isArray(reply.choices) || reply.choices.length === 0 || !reply.choices[0].message) {
+    throw new AiError("The AI sent back an empty reply. Try again.", 502);
+  }
+  return reply.choices[0].message;
+}
+
+// Groq's retry-after header is in seconds.
+function waitHint(retryAfter: string | null): string {
+  const seconds = Math.ceil(Number(retryAfter));
+  if (!Number.isFinite(seconds) || seconds <= 0) return "Try again in a minute.";
+  if (seconds < 90) return "Try again in about " + seconds + " seconds.";
+  return "Try again in about " + Math.ceil(seconds / 60) + " minutes.";
+}
+
+// Web answers carry citation marks like 【3†L23-L34】 that mean nothing to the student.
+function cleanAiAnswer(text: string): string {
+  return text.replace(/【[^】]*】/g, "").trim();
+}
+
+// The one tool the AI may call (only when web search is off): a read-only bank search.
+const BANK_TOOL = {
+  type: "function",
+  function: {
+    name: "search_question_bank",
+    description:
+      "Search the student's practice question bank (read-only). Use it when the student asks for similar questions, more practice, or how many questions there are on a topic. Returns the total number of matches and up to 5 questions with their answer keys.",
+    parameters: {
+      type: "object",
+      properties: {
+        words: {
+          type: "string",
+          description: "Words that must appear in the question text or topic, e.g. \"work problem\" or \"Article III\".",
+        },
+        area: {
+          type: "string",
+          enum: AREAS,
+          description: "Optional: only search one area.",
+        },
+        limit: {
+          type: "integer",
+          minimum: 1,
+          maximum: 5,
+          description: "How many questions to return (default 3).",
+        },
+      },
+      required: ["words"],
+    },
+  },
+};
+
+// Read-only search of the active question bank. Every word must appear in the question
+// text or the topic. Returns the total count and up to 5 questions.
+async function searchQuestionBank(env: Env, argumentsJson: string): Promise<unknown> {
+  let args: Record<string, unknown> = {};
+  try {
+    const parsed = JSON.parse(argumentsJson || "{}");
+    if (isObject(parsed)) args = parsed;
+  } catch {
+    return { error: "The search arguments were not valid JSON." };
+  }
+  let words = "";
+  if (typeof args.words === "string") words = args.words.trim();
+  if (words === "") return { error: "Give some words to search for." };
+
+  const conditions = ["active = 1"];
+  const values: (string | number)[] = [];
+  const terms = words.split(/\s+/).slice(0, 4);
+  for (const term of terms) {
+    values.push("%" + term + "%");
+    const slot = "?" + values.length;
+    conditions.push("(question LIKE " + slot + " OR topic LIKE " + slot + ")");
+  }
+  const area = args.area;
+  if (typeof area === "string" && AREAS.indexOf(area) !== -1) {
+    values.push(area);
+    conditions.push("area = ?" + values.length);
+  }
+  const where = conditions.join(" AND ");
+
+  let limit = 3;
+  const askedLimit = args.limit;
+  if (isWholeNumber(askedLimit)) limit = Math.min(Math.max(askedLimit, 1), 5);
+
+  const countRow = await env.DB.prepare("SELECT COUNT(*) AS total FROM questions WHERE " + where)
+    .bind(...values)
+    .first<{ total: number }>();
+  const result = await env.DB.prepare(
+    "SELECT id, area, topic, question, choices, answer, why FROM questions WHERE " + where + " ORDER BY RANDOM() LIMIT " + limit
+  )
+    .bind(...values)
+    .all<BankRow>();
+
+  const questions = [];
+  for (const row of result.results) {
+    const choices = JSON.parse(row.choices) as string[];
+    questions.push({
+      id: row.id,
+      area: AREA_NAMES[row.area] || row.area,
+      topic: row.topic,
+      question: clip(row.question, 400),
+      choices: choices,
+      answerKey: choices[row.answer],
+      explanation: clip(row.why, 400),
+    });
+  }
+  let total = 0;
+  if (countRow) total = countRow.total;
+  return { totalMatches: total, shown: questions.length, questions: questions };
+}
+
+// ---------- Ask AI validation ----------
+
+function readAskItem(value: unknown): AskItem {
+  if (!isObject(value)) throw new BadRequest("Send the question as item.");
+  const q = value.q;
+  if (typeof q !== "string" || q.trim() === "") throw new BadRequest("The item has no question.");
+  const rawChoices = value.choices;
+  if (!Array.isArray(rawChoices) || rawChoices.length < 2 || rawChoices.length > 5) {
+    throw new BadRequest("The item needs 2 to 5 choices.");
+  }
+  const choices: string[] = [];
+  for (const choice of rawChoices) {
+    if (typeof choice !== "string") throw new BadRequest("Every choice must be text.");
+    choices.push(clip(choice, 500));
+  }
+  const answer = value.answer;
+  if (!isWholeNumber(answer) || answer >= choices.length) throw new BadRequest("The item has an invalid answer.");
+  let pick: number | null = null;
+  const rawPick = value.pick;
+  if (isWholeNumber(rawPick) && rawPick < choices.length) pick = rawPick;
+  return {
+    id: textOrEmpty(value.id, 40),
+    area: textOrEmpty(value.area, 20),
+    topic: textOrEmpty(value.topic, 80),
+    q: clip(q, 2000),
+    passage: textOrEmpty(value.passage, 3000),
+    choices: choices,
+    answer: answer,
+    pick: pick,
+    why: textOrEmpty(value.why, 3000),
+    cite: textOrEmpty(value.cite, 200),
+  };
+}
+
+// The chat so far: user and assistant turns only, the last one from the student.
+function readAskMessages(value: unknown, keepLast: number): ChatMessage[] {
+  if (!Array.isArray(value) || value.length === 0) throw new BadRequest("Send at least one message.");
+  const messages: ChatMessage[] = [];
+  for (const entry of value) {
+    if (!isObject(entry)) throw new BadRequest("Each message must be an object.");
+    let role = "";
+    if (entry.role === "user") role = "user";
+    else if (entry.role === "assistant") role = "assistant";
+    else throw new BadRequest("A message has an unknown role.");
+    const content = entry.content;
+    if (typeof content !== "string" || content.trim() === "") throw new BadRequest("A message is empty.");
+    messages.push({ role: role, content: clip(content, AI_MAX_MESSAGE_CHARS) });
+  }
+  if (messages[messages.length - 1].role !== "user") {
+    throw new BadRequest("The last message must be the student's question.");
+  }
+  return messages.slice(-keepLast);
+}
+
+function textOrEmpty(value: unknown, maxChars: number): string {
+  if (typeof value !== "string") return "";
+  return clip(value.trim(), maxChars);
+}
+
+function clip(text: string, maxChars: number): string {
+  if (text.length <= maxChars) return text;
+  return text.slice(0, maxChars) + "…";
 }
 
 // ---------- Validation ----------

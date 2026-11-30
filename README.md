@@ -69,6 +69,13 @@ from the real one; nothing you do locally touches production.
 Re-seeding is safe: changed questions update in place, removed ones are hidden
 (not deleted), and saved results are never touched.
 
+**Turn a whole set off for now:** move its file into `seeds/archive/` (for sets in
+`seeds/`) or `seeds/private/archive/` (for sets in `seeds/private/`), then re-seed.
+All its questions become inactive (hidden, not deleted). Move the file back and
+re-seed to make them active again. Currently inactive: `consti-full` (the 1987
+Constitution set, while studying the book's Constitution questions) and
+`pasacivil-mock-01`.
+
 ## Deploy
 
 The real D1 database already exists (`cse-review`, region APAC); its id is in
@@ -93,6 +100,35 @@ Access can put an email login in front of it if that is ever needed.
 
 Note: local dev keeps its own SQLite file under `.wrangler/`. It never touches
 the real database unless a command says `--remote`.
+
+## Ask AI
+
+After an item is answered (and on every item in the answer review), an **Ask AI**
+button opens a chat about that question. It uses Groq's free plan with the model
+`openai/gpt-oss-120b`:
+
+- normal questions: the AI sees the question, choices, answer key, your answer and
+  the explanation, and may search the question bank read-only;
+- **Search the web** on: the same model runs Groq's built-in `browser_search` tool.
+
+It needs two secrets. They are never in git.
+
+```bash
+npx wrangler secret put GROQ_API_KEY   # the gsk_… key from console.groq.com
+npx wrangler secret put AI_PASSCODE    # the passcode the Ask AI button asks for
+```
+
+For local dev, put the same two lines in `.dev.vars` (git-ignored):
+
+```
+GROQ_API_KEY=gsk_…
+AI_PASSCODE=…
+```
+
+The passcode is asked once per device. Five wrong tries from one IP lock Ask AI
+for 15 minutes (table `ai_guard`, migration `0002`). Free-plan limits seen on
+2026-11-29: 1,000 requests a day, 8,000 tokens a minute (one web search uses about
+7,600, so about one web search a minute).
 
 ## Checks
 

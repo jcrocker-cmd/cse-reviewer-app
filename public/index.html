@@ -213,6 +213,15 @@ tr:last-child td { border-bottom: 0; }
 .choice:hover:not(:disabled) { border-color: var(--ink); }
 .choice:disabled { cursor: default; }
 .choice-text { min-width: 0; }
+/* Drawings (charts, tables, abstract-reasoning pictures). Drawn black on white like the book,
+   so they sit on a white "paper" card in dark mode too. */
+.figure-box { background: #fff; border: 1px solid var(--rule); border-radius: 3px; padding: 10px; max-width: 100%; overflow-x: auto; justify-self: start; }
+.figure { display: block; max-width: 100%; height: auto; }
+.choice-figure { display: block; height: 76px; width: auto; max-width: 100%; background: #fff; border-radius: 3px; padding: 2px; }
+.feedback-head .choice-figure, .review-choices .choice-figure { height: 60px; display: inline-block; vertical-align: middle; }
+/* After answering, unpicked text choices fade; a faded drawing would turn its white grey and
+   hide the grey slices the explanation talks about, so picture choices stay clear. */
+.choice.has-figure:disabled:not(.is-correct):not(.is-wrong) { opacity: 1; }
 .oval { flex: none; display: grid; place-items: center; width: 34px; height: 22px; border: 1.5px solid var(--dropout); border-radius: 50%; font: 700 0.8rem var(--font-mono); color: var(--dropout); }
 .choice.is-picked { border-color: var(--graphite); }
 .choice.is-picked .oval { background: var(--graphite); border-color: var(--graphite); color: var(--surface); }
@@ -269,6 +278,44 @@ tr:last-child td { border-bottom: 0; }
 .frac-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 details summary { cursor: pointer; color: var(--ink); font-weight: 600; font-size: 0.88rem; text-decoration: underline; text-decoration-color: var(--mark); text-decoration-thickness: 3px; }
 
+/* Ask AI: a chat drawer on the right (a bottom sheet on phones). It sits outside #app,
+   so re-rendering the exam or review never wipes the chat or what is being typed. */
+.ai-btn { justify-self: start; }
+.ai-panel { position: fixed; z-index: 20; top: 0; right: 0; bottom: 0; width: min(440px, 100%); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: var(--surface); color: var(--ink); border-left: 2px solid var(--ink); box-shadow: -10px 0 30px rgba(0, 0, 0, 0.14); padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); padding-right: env(safe-area-inset-right, 0px); }
+.ai-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--rule); }
+.ai-head-text { display: grid; gap: 2px; min-width: 0; }
+.ai-title { font-weight: 800; font-size: 1.15rem; }
+.ai-sub { font: 400 0.8rem var(--font-mono); color: var(--muted); overflow-wrap: anywhere; }
+.ai-body { overflow-y: auto; overscroll-behavior: contain; padding: 14px 16px; display: grid; gap: 12px; align-content: start; }
+.ai-intro { font-family: var(--font-body); color: var(--muted); }
+.ai-suggest { display: flex; flex-wrap: wrap; gap: 8px; }
+.ai-suggest button { border: 1px solid var(--rule); border-radius: 3px; background: var(--surface); color: var(--ink); padding: 7px 11px; font: 600 0.84rem var(--font-display); cursor: pointer; text-align: left; }
+.ai-suggest button:hover { border-color: var(--ink); }
+.ai-msg { display: grid; gap: 8px; max-width: 94%; padding: 10px 12px; border-radius: 4px; border: 1px solid var(--rule); font-family: var(--font-body); line-height: 1.55; overflow-wrap: anywhere; }
+.ai-msg.user { justify-self: end; background: var(--paper); white-space: pre-line; }
+.ai-msg.bot { justify-self: start; border-left: 3px solid var(--mark); }
+.ai-msg ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+.ai-msg code { font: 400 0.9em var(--font-mono); background: var(--paper); padding: 0 3px; }
+.ai-h { font-family: var(--font-display); font-weight: 700; }
+.ai-num { font: 700 0.92em var(--font-mono); }
+.ai-tools { font: 700 0.72rem var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.ai-thinking { font: 400 0.88rem var(--font-mono); color: var(--muted); }
+.ai-error { font-size: 0.9rem; color: var(--bad); }
+.ai-pass { display: grid; gap: 10px; font-family: var(--font-body); }
+.ai-pass-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.ai-pass input { width: 9em; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 3px; background: var(--surface); color: var(--ink); font: 700 1.1rem var(--font-mono); letter-spacing: 0.2em; }
+.ai-foot { display: grid; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--rule); background: var(--surface); }
+.ai-foot textarea { width: 100%; min-height: 64px; max-height: 35vh; resize: vertical; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 3px; background: var(--surface); color: var(--ink); font: 400 1rem/1.45 var(--font-body); }
+.ai-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.ai-web { display: inline-flex; align-items: center; gap: 8px; font-size: 0.88rem; cursor: pointer; }
+.ai-web input { width: 18px; height: 18px; accent-color: var(--ink); }
+.ai-note { font-size: 0.76rem; color: var(--muted); }
+.ai-panel input:focus-visible, .ai-panel textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+/* Wide screens: the page moves left so the question and the chat sit side by side. */
+@media (min-width: 1100px) {
+  body.ai-open { padding-right: calc(440px + env(safe-area-inset-right, 0px)); }
+}
+
 @media (max-width: 860px) {
   .split { grid-template-columns: minmax(0, 1fr); }
   .bank-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -280,6 +327,7 @@ details summary { cursor: pointer; color: var(--ink); font-weight: 600; font-siz
   .day { min-height: 50px; padding: 4px; }
   .d-pct { font-size: 0.8rem; }
   .timer { font-size: 1.35rem; }
+  .ai-panel { top: auto; left: 0; width: 100%; height: 85vh; height: 85dvh; border-left: 0; border-top: 2px solid var(--ink); box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.18); padding-right: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
@@ -290,6 +338,7 @@ details summary { cursor: pointer; color: var(--ink); font-weight: 600; font-siz
 <body>
 <div id="app" class="wrap"></div>
 <div id="tip" class="tip" hidden></div>
+<aside id="ai-panel" class="ai-panel" role="dialog" aria-labelledby="ai-title" hidden></aside>
 
 <script>
 "use strict";
@@ -366,7 +415,9 @@ const app = {
   dayKey: null,
   notice: "",
   focusArea: "numerical",       // the area picked on the Focus test card
-  focusCount: 20                // items picked or typed (NaN while the box is empty)
+  focusCount: 20,               // items picked or typed (NaN while the box is empty)
+  ai: null,                     // the Ask AI chat: { item, pick, label, messages, web, busy, error, passError, draft, open, focus }
+  aiPasscode: ""                // the Ask AI passcode for this visit (also kept in localStorage)
 };
 
 /* ---------- Small helpers ---------- */
@@ -398,6 +449,8 @@ const PAREN_OVER_NUMBER = new RegExp("\\(([^()]{1,40})\\)\\/(" + FRACTION_NUMBER
 const SIMPLE_FRACTION = new RegExp("(^|[^\\w/.,])(" + FRACTION_NUMBER + "|[a-z])\\/(" + FRACTION_NUMBER + ")" + FRACTION_END, "g");
 // In explanations, ~~3~~ marks a cancelled number: it is shown crossed out.
 const CANCELLED_NUMBER = /~~([^~\n]{1,12})~~/g;
+// **word** marks the bold word of a book question (e.g. "the bold and italicized word").
+const BOLD_TEXT = /\*\*([^*\n]{1,80})\*\*/g;
 
 function fractionHtml(top, bottom, topHadParens, bottomHadParens) {
   const open = '<span class="frac-hidden">(</span>';
@@ -407,6 +460,36 @@ function fractionHtml(top, bottom, topHadParens, bottomHadParens) {
   let bottomHtml = bottom;
   if (bottomHadParens) bottomHtml = open + bottom + close;
   return '<span class="frac"><span class="frac-top">' + topHtml + '</span><span class="frac-hidden">/</span><span class="frac-bottom">' + bottomHtml + '</span></span>';
+}
+
+// A passage or choice can be a drawing: SVG markup (book charts, tables and abstract-reasoning
+// pictures). It is shown through an <img> (an SVG inside an image can't run anything), and its
+// aria-label is the alt text and what Ask AI is told the picture shows.
+function isFigure(value) {
+  return typeof value === "string" && value.slice(0, 4) === "<svg";
+}
+
+function figureLabel(svg) {
+  const match = String(svg).match(/aria-label="([^"]*)"/);
+  if (!match) return "Picture";
+  return match[1].replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&amp;/g, "&");
+}
+
+function figureImg(svg, className) {
+  const src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  return '<img class="' + className + '" src="' + src + '" alt="' + esc(figureLabel(svg)) + '">';
+}
+
+// A passage: a drawing in a white card, or reading text.
+function passageHtml(passage) {
+  if (isFigure(passage)) return '<div class="figure-box">' + figureImg(passage, "figure") + '</div>';
+  return '<div class="passage">' + mathText(passage) + '</div>';
+}
+
+// A choice: a drawing, or text.
+function choiceHtml(choice) {
+  if (isFigure(choice)) return figureImg(choice, "choice-figure");
+  return mathText(choice);
 }
 
 // Same as esc(), plus stacked fractions. Used for question text, passages,
@@ -424,6 +507,9 @@ function mathText(value) {
   });
   html = html.replace(CANCELLED_NUMBER, function (match, number) {
     return '<span class="cancel">' + number + '</span>';
+  });
+  html = html.replace(BOLD_TEXT, function (match, words) {
+    return '<strong>' + words + '</strong>';
   });
   return html;
 }
@@ -770,20 +856,6 @@ function genPercentOf() {
     ].join("\n"));
 }
 
-// "4, 8, 12" — the multiples of n up to limit, for finding an LCD by listing.
-function multiplesUpTo(n, limit) {
-  const list = [];
-  for (let m = n; m <= limit; m = m + n) list.push(m);
-  return list.join(", ");
-}
-
-// One line explaining how a fraction is rewritten over the LCD.
-function rewriteOverLcd(top, bottom, lcd) {
-  const factor = lcd / bottom;
-  if (factor === 1) return top + "/" + bottom + " already has " + lcd + " at the bottom, so it stays " + top + "/" + bottom + ".";
-  return top + "/" + bottom + ": multiply top and bottom by " + factor + " (because " + bottom + " × " + factor + " = " + lcd + ") → " + top + "/" + bottom + " = " + (top * factor) + "/" + lcd + ".";
-}
-
 // A numerator that makes a proper fraction already in lowest terms (e.g. 3/4, never 3/12).
 function pickNumerator(den) {
   const options = [];
@@ -807,6 +879,9 @@ function genFractionAdd() {
   const correct = fractionLabel(num, den);
   const steps = [];
   let stepNumber = 1;
+  // The fraction before simplifying: same-denominator sum, or the butterfly result.
+  let rawNum = num;
+  let rawDen = den;
   if (b === d) {
     steps.push("Step " + stepNumber + ": Check the denominators (bottom numbers).");
     steps.push("• Both are " + b + ", so the fractions already have the same denominator.");
@@ -814,26 +889,22 @@ function genFractionAdd() {
     steps.push("→ " + num + "/" + den);
     stepNumber = stepNumber + 1;
   } else {
-    steps.push("Step " + stepNumber + ": Find the LCD (least common denominator) of " + b + " and " + d + ".");
-    steps.push("• Multiples of " + b + ": " + multiplesUpTo(b, lcd) + ".");
-    steps.push("• Multiples of " + d + ": " + multiplesUpTo(d, lcd) + ".");
-    steps.push("• The smallest number in both lists is " + lcd + ", so the LCD is " + lcd + ".");
+    // Butterfly (criss-cross) method, as taught in CSE reviewers.
+    rawNum = a * d + b * c;
+    rawDen = b * d;
+    steps.push("Method: the butterfly (criss-cross) method.");
+    steps.push("Step " + stepNumber + ": Criss-cross multiply for the TOP: " + a + " × " + d + " = " + (a * d) + " and " + b + " × " + c + " = " + (b * c) + ".");
+    steps.push("• Add them: " + (a * d) + " + " + (b * c) + " = " + rawNum);
     stepNumber = stepNumber + 1;
-    steps.push("Step " + stepNumber + ": Rewrite each fraction with " + lcd + " at the bottom.");
-    steps.push("• " + rewriteOverLcd(a, b, lcd));
-    steps.push("• " + rewriteOverLcd(c, d, lcd));
-    steps.push("• Multiplying the top and bottom by the same number doesn't change the value (it's like multiplying by 1).");
-    stepNumber = stepNumber + 1;
-    steps.push("Step " + stepNumber + ": Add the numerators. The denominator stays " + lcd + ".");
-    steps.push("• " + aUp + "/" + lcd + " + " + cUp + "/" + lcd + " = " + num + "/" + lcd);
+    steps.push("Step " + stepNumber + ": Multiply the two bottoms for the BOTTOM: " + b + " × " + d + " = " + rawDen);
+    steps.push("→ " + rawNum + "/" + rawDen);
     stepNumber = stepNumber + 1;
   }
-  const g = gcd(num, den);
-  const simpleNum = num / g;
-  const simpleDen = den / g;
+  const g = gcd(rawNum, rawDen);
+  const simpleNum = rawNum / g;
+  const simpleDen = rawDen / g;
   if (g > 1) {
-    steps.push("Step " + stepNumber + ": Simplify. The GCF (greatest common factor) of " + num + " and " + den + " is " + g + ".");
-    steps.push("• Divide the top and the bottom by " + g + ": " + num + " ÷ " + g + " = " + simpleNum + ", and " + den + " ÷ " + g + " = " + simpleDen + ".");
+    steps.push("Step " + stepNumber + ": Simplify. " + rawNum + " and " + rawDen + " both divide by " + g + ": ~~" + rawNum + "~~ → " + simpleNum + ", ~~" + rawDen + "~~ → " + simpleDen);
     steps.push("→ " + simpleNum + "/" + simpleDen);
     stepNumber = stepNumber + 1;
   }
@@ -846,6 +917,9 @@ function genFractionAdd() {
     steps.push("• " + simpleNum + " ÷ " + simpleDen + " = " + whole + " remainder " + rest + ".");
     steps.push("• " + whole + " is the whole number, and the remainder " + rest + " stays over " + simpleDen + ".");
     steps.push("→ " + correct);
+  }
+  if (b !== d) {
+    steps.push("Another way (LCD): the LCD of " + b + " and " + d + " is " + lcd + ": " + a + "/" + b + " = " + aUp + "/" + lcd + " and " + c + "/" + d + " = " + cUp + "/" + lcd + ", so " + aUp + "/" + lcd + " + " + cUp + "/" + lcd + " = " + num + "/" + lcd + ".");
   }
   steps.push("Watch out: never add the denominators (" + a + "/" + b + " + " + c + "/" + d + " is not " + (a + c) + "/" + (b + d) + ").");
   steps.push("Answer: " + correct);
@@ -922,27 +996,37 @@ function genDiscount() {
     ].join("\n"));
 }
 
+// Worded like the TikTok reviewer questions; solved the video way: SI = Prt, cross out the
+// two zeros the principal shares with the 100, then multiply left to right.
 function genSimpleInterest() {
-  const principal = randInt(2, 20) * 5000;
-  const rate = pickOne([3, 4, 5, 6, 8, 10, 12]);
+  const principal = randInt(2, 20) * 1000;
+  const rate = pickOne([3, 4, 5, 6, 7, 8, 10, 12]);
   const years = pickOne([2, 3, 4, 5]);
-  const interest = principal * rate * years / 100;
+  const person = pickOne([["Lexi", "she"], ["Marco", "he"], ["Nina", "she"], ["Rico", "he"]]);
+  const hundredths = principal / 100;
+  const oneYear = hundredths * rate;
+  const interest = oneYear * years;
+  const principalText = principal.toLocaleString("en-US");
+  // 5,000 → "5,0~~00~~": the last two zeros are shown crossed out.
+  const crossedText = principalText.slice(0, -2) + "~~00~~";
   return makeGenerated("numerical", "Simple interest",
-    "How much simple interest will " + pesoLabel(principal) + " earn at " + rate + "% per year for " + years + " years?",
-    pesoLabel(interest),
-    [pesoLabel(principal * rate / 100), pesoLabel(principal + interest), pesoLabel(interest * 2)],
-    function (step) { return pesoLabel(interest + step * 500); },
+    person[0] + " borrowed " + principalText + " at " + rate + "% annual interest. How much will " + person[1] + " pay in interest after " + years + " years?",
+    numLabel(interest),
+    [numLabel(oneYear), numLabel(principal + interest), numLabel(interest * 2)],
+    function (step) { return numLabel(interest + step * 50); },
     [
-      "What we know: principal (the money deposited or borrowed) " + pesoLabel(principal) + ", rate " + rate + "% per year, time " + years + " years.",
-      "What we need: the simple interest.",
-      "Formula: Interest = Principal × Rate × Time (I = P × r × t)",
-      "Step 1: Write the rate as a decimal: " + rate + "% = " + rate + " ÷ 100 = " + (rate / 100) + ".",
-      "Step 2: Interest for ONE year = Principal × Rate.",
-      "• " + principal.toLocaleString("en-US") + " × " + (rate / 100) + " = " + pesoLabel(principal * rate / 100),
-      "Step 3: Multiply by the number of years (simple interest is the same every year).",
-      "• " + pesoLabel(principal * rate / 100) + " × " + years + " = " + pesoLabel(interest),
-      "Watch out: " + pesoLabel(principal + interest) + " (principal + interest) is the total amount, not the interest.",
-      "Answer: " + pesoLabel(interest)
+      "What we know: principal P = " + principalText + " (the money borrowed), rate r = " + rate + "% a year = " + rate + "/100, time t = " + years + " years.",
+      "What we need: the interest only.",
+      "Formula: SI = Prt (Simple Interest = Principal × rate × time)",
+      "Step 1: Put in the numbers: SI = " + principalText + " × " + rate + "/100 × " + years,
+      "Step 2: Cross out two zeros from " + principalText + " and from 100: " + crossedText + " → " + numLabel(hundredths) + " and 1~~00~~ → 1",
+      "• SI = " + numLabel(hundredths) + " × " + rate + " × " + years,
+      "Step 3: Multiply left to right:",
+      "• " + numLabel(hundredths) + " × " + rate + " = " + numLabel(oneYear),
+      "• " + numLabel(oneYear) + " × " + years + " = " + numLabel(interest),
+      "→ SI = " + numLabel(interest),
+      "Watch out: the question asks for the INTEREST only, so stop here. " + numLabel(principal + interest) + " (" + principalText + " + " + numLabel(interest) + ") is the total to be repaid, not the interest.",
+      "Answer: " + numLabel(interest)
     ].join("\n"));
 }
 
@@ -959,17 +1043,15 @@ function genWork() {
     [hoursLabel((a + b) / 2), hoursLabel(a + b), hoursLabel(Math.abs(a - b))],
     function (step) { return hoursLabel(together + step); },
     [
-      "Key idea: in work problems, think about how much of the job gets done in ONE hour.",
-      "Step 1: Find each person's rate.",
-      "• " + names[0] + " paints the whole room in " + a + " hours, so each hour " + names[0] + " paints 1/" + a + " of it.",
-      "• " + names[1] + " paints it in " + b + " hours, so each hour " + names[1] + " paints 1/" + b + " of it.",
-      "Step 2: Add the rates to get what they paint together in one hour.",
-      "• Use the common denominator " + (a * b) + " (" + a + " × " + b + "): 1/" + a + " = " + b + "/" + (a * b) + " and 1/" + b + " = " + a + "/" + (a * b) + ".",
-      "• " + b + "/" + (a * b) + " + " + a + "/" + (a * b) + " = " + (a + b) + "/" + (a * b),
-      "• Simplify by dividing the top and bottom by " + (a + b) + ": " + (a + b) + "/" + (a * b) + " = 1/" + together + ".",
-      "Step 3: Turn the rate into time.",
-      "• Together they paint 1/" + together + " of the room each hour, so the whole room takes " + hoursLabel(together) + ".",
-      "Shortcut: (" + a + " × " + b + ") ÷ (" + a + " + " + b + ") = " + (a * b) + " ÷ " + (a + b) + " = " + together + ".",
+      "What we know: " + names[0] + " alone takes " + hoursLabel(a) + "; " + names[1] + " alone takes " + hoursLabel(b) + ".",
+      "What we need: the time if they work TOGETHER.",
+      "Formula (work together): Product ÷ Sum → (" + a + " × " + b + ")/(" + a + " + " + b + ")",
+      "Step 1: Product: " + a + " × " + b + " = " + (a * b),
+      "Step 2: Sum: " + a + " + " + b + " = " + (a + b),
+      "Step 3: Divide: " + (a * b) + " ÷ " + (a + b) + " = " + together,
+      "→ " + hoursLabel(together),
+      "Why it works: each hour " + names[0] + " paints 1/" + a + " of the room and " + names[1] + " paints 1/" + b + ". Together: " + b + "/" + (a * b) + " + " + a + "/" + (a * b) + " = " + (a + b) + "/" + (a * b) + " = 1/" + together + " of the room per hour, so the whole room takes " + hoursLabel(together) + ".",
+      "Watch out: adding the times (" + hoursLabel(a + b) + ") or averaging them is wrong. Working together is always FASTER than the faster one alone (" + hoursLabel(Math.min(a, b)) + ").",
       "Answer: " + hoursLabel(together)
     ].join("\n"));
 }
@@ -1514,16 +1596,59 @@ function countsFor(length) {
   return counts;
 }
 
-function leastSeen(pool, count) {
-  const decorated = [];
-  for (const q of pool) {
+// Picks written questions for one area: least-seen first (so nothing repeats while a
+// fresher question is waiting), and spread evenly over the area's topics. Within each
+// "times seen" level, every topic's questions are spaced out evenly, so a test takes a
+// fair slice of every topic instead of a random clump of one topic.
+// The same question text never goes into one test twice, even when two sets hold it
+// (e.g. a book copy and our TikTok copy of the same question). usedTexts collects the
+// texts already in the test. Only if the pool runs out are the skipped repeats used.
+function pickSpreadByTopic(pool, count, usedTexts) {
+  const groups = {};
+  for (const q of shuffle(pool)) {
     const timesSeen = app.seen[q.id] || 0;
-    decorated.push({ q: q, key: timesSeen + Math.random() * 0.9 });
+    const key = timesSeen + "|" + (q.topic || "");
+    if (!groups[key]) groups[key] = { timesSeen: timesSeen, questions: [] };
+    groups[key].questions.push(q);
   }
-  decorated.sort(function (x, y) { return x.key - y.key; });
+  const ranked = [];
+  for (const key of Object.keys(groups)) {
+    const group = groups[key];
+    const offset = Math.random();
+    for (let j = 0; j < group.questions.length; j++) {
+      ranked.push({ q: group.questions[j], timesSeen: group.timesSeen, spot: (j + offset) / group.questions.length });
+    }
+  }
+  ranked.sort(function (x, y) {
+    if (x.timesSeen !== y.timesSeen) return x.timesSeen - y.timesSeen;
+    return x.spot - y.spot;
+  });
   const chosen = [];
-  for (let i = 0; i < decorated.length && i < count; i++) chosen.push(decorated[i].q);
+  const repeats = [];
+  for (let i = 0; i < ranked.length && chosen.length < count; i++) {
+    const key = questionTextKey(ranked[i].q);
+    if (usedTexts[key]) {
+      repeats.push(ranked[i].q);
+      continue;
+    }
+    usedTexts[key] = true;
+    chosen.push(ranked[i].q);
+  }
+  for (let i = 0; i < repeats.length && chosen.length < count; i++) chosen.push(repeats[i]);
   return chosen;
+}
+
+// A question's identity: its text, its choices (in any order) and its passage, each reduced
+// to plain lowercase words so spacing, punctuation or bold marks don't matter. Two items with
+// the same stem but different choices ("Which word is the odd one out?") are different questions.
+function questionTextKey(item) {
+  const plain = function (text) {
+    return String(text || "").toLowerCase().replace(/\*\*/g, "").replace(/[^a-z0-9ñ]+/g, " ").trim();
+  };
+  const choices = [];
+  for (const choice of item.choices || []) choices.push(plain(choice));
+  choices.sort();
+  return plain(item.q) + "|" + choices.join("|") + "|" + plain(item.passage);
 }
 
 function toExamItem(q) {
@@ -1542,15 +1667,32 @@ function toExamItem(q) {
   return item;
 }
 
+// usedTexts also holds the written questions already picked, so a generated item never
+// repeats a written one (e.g. "−6x = 42" from genSolveForX and the same written item).
+// Returns null when 15 tries only gave repeats (the generator has run out of new items).
 function generateUnique(makeOne, usedTexts) {
   let item = makeOne();
   let tries = 0;
-  while (usedTexts[item.q] && tries < 15) {
+  while (usedTexts[questionTextKey(item)] && tries < 15) {
     item = makeOne();
     tries++;
   }
-  usedTexts[item.q] = true;
+  if (usedTexts[questionTextKey(item)]) return null;
+  usedTexts[questionTextKey(item)] = true;
   return item;
+}
+
+// Takes the next written question from spare that is not already in the test.
+function takeSpare(spare, usedTexts) {
+  while (spare.length > 0) {
+    const q = spare.shift();
+    const key = questionTextKey(q);
+    if (!usedTexts[key]) {
+      usedTexts[key] = true;
+      return q;
+    }
+  }
+  return null;
 }
 
 function buildExam(size) {
@@ -1563,6 +1705,10 @@ function buildExam(size) {
   const usedTexts = {};
   const items = [];
   let genCounter = 0;
+  // Auto-made questions take the generators in turn (shuffled order), so every
+  // kind shows up evenly instead of at random.
+  const generatorTurns = shuffle(NUMERICAL_GENERATORS.slice());
+  let generatorTurn = 0;
   for (const area of AREAS) {
     const need = counts[area.key];
     const pool = app.bank.filter(function (q) { return q.area === area.key; });
@@ -1570,13 +1716,30 @@ function buildExam(size) {
     if (area.key === "numerical") fromBank = Math.min(pool.length, Math.round(need * 0.6));
     if (area.key === "analytical") fromBank = Math.min(pool.length, Math.round(need * 0.7));
     const partItems = [];
-    for (const q of leastSeen(pool, fromBank)) partItems.push(toExamItem(q));
+    const picked = pickSpreadByTopic(pool, fromBank, usedTexts);
+    for (const q of picked) partItems.push(toExamItem(q));
+    // Written questions not picked: used when a generator runs out of new items, so a long
+    // Focus test never shows the same auto-made question twice.
+    const spare = [];
+    for (const q of shuffle(pool)) {
+      if (picked.indexOf(q) === -1) spare.push(q);
+    }
     while (partItems.length < need) {
-      let generated;
+      let makeOne;
       if (area.key === "analytical") {
-        generated = generateUnique(genLetterSeries, usedTexts);
+        makeOne = genLetterSeries;
       } else {
-        generated = generateUnique(function () { return pickOne(NUMERICAL_GENERATORS)(); }, usedTexts);
+        makeOne = generatorTurns[generatorTurn % generatorTurns.length];
+        generatorTurn++;
+      }
+      let generated = generateUnique(makeOne, usedTexts);
+      if (generated === null) {
+        const written = takeSpare(spare, usedTexts);
+        if (written) {
+          partItems.push(toExamItem(written));
+          continue;
+        }
+        generated = makeOne();   // nothing new left at all: a repeat is the only option
       }
       genCounter++;
       generated.id = "gen-" + genCounter;
@@ -2321,10 +2484,16 @@ function isPasaCivil(id) {
   return /^pc\d+-/.test(String(id || ""));
 }
 
-// The small "Source · PasaCivil mock exam" label at the bottom of a question card.
+// Questions copied from the iPassed reviewer book use ids ip-gi-…, ip-ve-…, ip-nu-…, ip-an-….
+function isIPassed(id) {
+  return /^ip-/.test(String(id || ""));
+}
+
+// The small source label at the bottom of a question card.
 function sourceBadge(item) {
-  if (!isPasaCivil(item.id)) return "";
-  return '<p class="source-badge">Source · PasaCivil mock exam</p>';
+  if (isIPassed(item.id)) return '<p class="source-badge">Source · iPassed reviewer</p>';
+  if (isPasaCivil(item.id)) return '<p class="source-badge">Source · PasaCivil mock exam</p>';
+  return "";
 }
 
 function renderExam() {
@@ -2375,18 +2544,19 @@ function renderExam() {
   html += '<div class="item-top"><span class="num-label">Item ' + pad3(exam.current + 1) + ' / ' + pad3(exam.items.length) + '</span>';
   html += '<span class="chip">' + esc(areaLabel(item.area)) + (item.topic ? ' · ' + esc(item.topic) : '') + '</span>';
   html += '<button type="button" class="flag-btn' + (flagged ? ' on' : '') + '" data-action="flag" aria-pressed="' + (flagged ? 'true' : 'false') + '">' + (flagged ? 'Flagged' : 'Flag for review') + '</button></div>';
-  if (item.passage) html += '<div class="passage">' + mathText(item.passage) + '</div>';
+  if (item.passage) html += passageHtml(item.passage);
   const pick = exam.picks[exam.current];
   const locked = pick !== null && pick !== undefined;
   html += '<p class="question">' + mathText(item.q) + '</p><div class="choices">';
   for (let slot = 0; slot < item.choices.length; slot++) {
     const picked = pick === slot;
     let classes = "choice";
+    if (isFigure(item.choices[slot])) classes += " has-figure";
     if (picked) classes += " is-picked";
     if (locked && slot === item.answer) classes += " is-correct";
     else if (picked) classes += " is-wrong";
     html += '<button type="button" class="' + classes + '" data-action="pick" data-arg="' + slot + '" aria-pressed="' + (picked ? 'true' : 'false') + '"' + (locked ? ' disabled' : '') + '>';
-    html += '<span class="oval">' + LETTERS[slot] + '</span><span class="choice-text">' + mathText(item.choices[slot]) + '</span></button>';
+    html += '<span class="oval">' + LETTERS[slot] + '</span><span class="choice-text">' + choiceHtml(item.choices[slot]) + '</span></button>';
   }
   html += '</div>';
   if (locked) html += renderFeedback(item, pick);
@@ -2412,10 +2582,12 @@ function renderFeedback(item, pick) {
   if (isCorrect) {
     html += '<p class="feedback-head">✓ Correct</p>';
   } else {
-    html += '<p class="feedback-head">✕ Wrong. The answer is ' + LETTERS[item.answer] + ': ' + mathText(item.choices[item.answer]) + '</p>';
+    html += '<p class="feedback-head">✕ Wrong. The answer is ' + LETTERS[item.answer] + ': ' + choiceHtml(item.choices[item.answer]) + '</p>';
   }
   if (item.why) html += '<p class="why">' + mathText(item.why) + '</p>';
   if (item.cite) html += '<p class="cite">' + esc(item.cite) + '</p>';
+  // Only shown once the item is answered, so the AI can't give away an answer mid-test.
+  html += '<button type="button" class="btn small ai-btn" data-action="ai-open-exam">Ask AI about this question</button>';
   html += '</div>';
   return html;
 }
@@ -2478,7 +2650,8 @@ function renderReview() {
     html += '<section class="card review-item">';
     html += '<div class="item-top"><span class="num-label">Item ' + pad3(i + 1) + '</span><span class="chip">' + esc(areaLabel(item.area)) + (item.topic ? ' · ' + esc(item.topic) : '') + '</span>';
     html += '<span class="pill ' + (isWrong ? 'fail' : 'pass') + '">' + (item.pick === null || item.pick === undefined ? '— Blank' : (isWrong ? '✕ Wrong' : '✓ Correct')) + '</span></div>';
-    if (item.passage) html += '<details><summary>Show passage</summary><div class="passage" style="margin-top:8px">' + mathText(item.passage) + '</div></details>';
+    if (item.passage && isFigure(item.passage)) html += passageHtml(item.passage);
+    else if (item.passage) html += '<details><summary>Show passage</summary><div class="passage" style="margin-top:8px">' + mathText(item.passage) + '</div></details>';
     html += '<p class="question">' + mathText(item.q) + '</p><ul class="review-choices">';
     for (let slot = 0; slot < item.choices.length; slot++) {
       let cls = "";
@@ -2490,11 +2663,12 @@ function renderReview() {
         cls = "wrong";
         mark = "Your answer";
       }
-      html += '<li class="' + cls + '"><span class="letter">' + LETTERS[slot] + '</span><span>' + mathText(item.choices[slot]) + '</span>' + (mark ? '<span class="mark">' + mark + '</span>' : '') + '</li>';
+      html += '<li class="' + cls + '"><span class="letter">' + LETTERS[slot] + '</span><span>' + choiceHtml(item.choices[slot]) + '</span>' + (mark ? '<span class="mark">' + mark + '</span>' : '') + '</li>';
     }
     html += '</ul>';
     if (item.why) html += '<p class="why">' + mathText(item.why) + '</p>';
     if (item.cite) html += '<p class="cite">' + esc(item.cite) + '</p>';
+    html += '<button type="button" class="btn small ai-btn" data-action="ai-open-review" data-arg="' + i + '">Ask AI about this question</button>';
     html += sourceBadge(item);
     html += '</section>';
   }
@@ -2581,6 +2755,327 @@ function renderDay() {
   return html;
 }
 
+/* ---------- Ask AI ---------- */
+
+// A chat with the AI (Groq, through /api/ai/ask) about one question. It opens from an
+// answered exam item or from the answer review. The passcode is checked once, then
+// remembered on this device.
+const AI_PASS_KEY = "cse-ai-passcode";
+
+function savedPasscode() {
+  if (app.aiPasscode) return app.aiPasscode;
+  try {
+    return localStorage.getItem(AI_PASS_KEY) || "";
+  } catch (error) {
+    return "";
+  }
+}
+
+function rememberPasscode(code) {
+  app.aiPasscode = code;
+  try {
+    localStorage.setItem(AI_PASS_KEY, code);
+  } catch (error) {}
+}
+
+function forgetPasscode() {
+  app.aiPasscode = "";
+  try {
+    localStorage.removeItem(AI_PASS_KEY);
+  } catch (error) {}
+}
+
+function itemLabel(index, item) {
+  let label = "Item " + pad3(index + 1) + " · " + areaLabel(item.area);
+  if (item.topic) label += " · " + item.topic;
+  return label;
+}
+
+// The same question keeps its chat when reopened; a different question starts a new one.
+function openAi(item, pick, label) {
+  if (!app.ai || app.ai.item !== item) {
+    app.ai = {
+      item: item,
+      pick: pick,
+      label: label,
+      messages: [],
+      web: false,
+      busy: false,
+      error: "",
+      passError: "",
+      draft: "",
+      open: true,
+      focus: false
+    };
+  }
+  app.ai.open = true;
+  app.ai.focus = true;
+  renderAiPanel();
+}
+
+function openAiFromExam() {
+  const exam = app.exam;
+  if (!exam) return;
+  const index = exam.current;
+  const pick = exam.picks[index];
+  if (pick === null || pick === undefined) return;
+  openAi(exam.items[index], pick, itemLabel(index, exam.items[index]));
+}
+
+function openAiFromReview(index) {
+  const review = app.review;
+  if (!review || !review.items || !review.items[index]) return;
+  const item = review.items[index];
+  let pick = null;
+  if (item.pick !== null && item.pick !== undefined) pick = item.pick;
+  openAi(item, pick, itemLabel(index, item));
+}
+
+function closeAi() {
+  if (!app.ai || !app.ai.open) return;
+  app.ai.open = false;
+  renderAiPanel();
+}
+
+function aiSuggestions(chat) {
+  const list = ["Explain it step by step"];
+  if (chat.pick !== null && chat.pick !== chat.item.answer) list.push("Why is my answer wrong?");
+  list.push("Explain it in simpler words");
+  list.push("Find similar questions in my bank");
+  return list;
+}
+
+// What the server needs to know about the question. Drawings are sent as their word
+// description ("[Picture: …]"), since the AI reads text.
+function aiItemPayload(chat) {
+  const item = chat.item;
+  const asText = function (value) {
+    if (isFigure(value)) return "[Picture: " + figureLabel(value) + "]";
+    return value;
+  };
+  const choices = [];
+  for (const choice of item.choices) choices.push(asText(choice));
+  return {
+    id: item.id || "",
+    area: item.area,
+    topic: item.topic || "",
+    q: item.q,
+    passage: asText(item.passage || ""),
+    choices: choices,
+    answer: item.answer,
+    pick: chat.pick,
+    why: item.why || "",
+    cite: item.cite || ""
+  };
+}
+
+// A failed fetch (no connection) has no status; give it a plain message.
+function aiErrorText(error) {
+  if (!error || error.status === undefined) return "Can't reach the server. Check your connection and try again.";
+  return error.message;
+}
+
+async function unlockAi() {
+  const chat = app.ai;
+  if (!chat || chat.busy) return;
+  const box = el("ai-pass");
+  let code = "";
+  if (box) code = box.value.trim();
+  if (code === "") return;
+  chat.busy = true;
+  chat.passError = "";
+  renderAiPanel();
+  try {
+    await api("POST", "/api/ai/unlock", { passcode: code });
+    rememberPasscode(code);
+  } catch (error) {
+    chat.passError = aiErrorText(error);
+  }
+  chat.busy = false;
+  chat.focus = true;
+  if (app.ai === chat) renderAiPanel();
+}
+
+async function sendAi(text) {
+  const chat = app.ai;
+  if (!chat || chat.busy) return;
+  const question = String(text || "").trim();
+  if (question === "") return;
+  const passcode = savedPasscode();
+  if (passcode === "") {
+    renderAiPanel();
+    return;
+  }
+
+  chat.messages.push({ role: "user", content: question });
+  chat.busy = true;
+  chat.error = "";
+  const box = el("ai-input");
+  if (box) box.value = "";
+  renderAiPanel();
+
+  const history = [];
+  for (const message of chat.messages) {
+    history.push({ role: message.role, content: message.content });
+  }
+  try {
+    const reply = await api("POST", "/api/ai/ask", {
+      passcode: passcode,
+      item: aiItemPayload(chat),
+      messages: history,
+      web: chat.web
+    });
+    chat.messages.push({ role: "assistant", content: reply.answer, tools: reply.toolsUsed || [] });
+  } catch (error) {
+    // Take the question back out of the chat and put it in the box to send again,
+    // unless something new was typed while waiting.
+    chat.messages.pop();
+    const typedBox = el("ai-input");
+    if (typedBox && typedBox.value.trim() === "") typedBox.value = question;
+    if (error.status === 401) {
+      forgetPasscode();
+      chat.passError = error.message;
+    } else {
+      chat.error = aiErrorText(error);
+    }
+  }
+  chat.busy = false;
+  if (app.ai === chat) renderAiPanel();
+}
+
+// The AI's reply as safe HTML. Everything is escaped first (mathText), then only
+// **bold**, `code`, "- " bullet lists, "1. " numbered steps and "### " headings are allowed.
+function aiReplyHtml(text) {
+  let html = "";
+  let inList = false;
+  for (const rawLine of String(text).split("\n")) {
+    const line = rawLine.replace(/\s+$/, "");
+    const bullet = line.match(/^\s*[-*•]\s+(.*)$/);
+    if (bullet) {
+      if (!inList) {
+        html += "<ul>";
+        inList = true;
+      }
+      html += "<li>" + aiInline(bullet[1]) + "</li>";
+      continue;
+    }
+    if (inList) {
+      html += "</ul>";
+      inList = false;
+    }
+    if (line.trim() === "") continue;
+    if (/^\s*[-*_]{3,}\s*$/.test(line)) continue;
+    const heading = line.match(/^\s*#{1,6}\s+(.*)$/);
+    if (heading) {
+      html += '<p class="ai-h">' + aiInline(heading[1]) + '</p>';
+      continue;
+    }
+    const step = line.match(/^\s*(\d{1,2})[.)]\s+(.*)$/);
+    if (step) {
+      html += '<p><span class="ai-num">' + step[1] + '.</span> ' + aiInline(step[2]) + '</p>';
+      continue;
+    }
+    html += '<p>' + aiInline(line) + '</p>';
+  }
+  if (inList) html += "</ul>";
+  return html;
+}
+
+function aiInline(text) {
+  let html = mathText(text);
+  html = html.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  html = html.replace(/`([^`]+)`/g, "<code>$1</code>");
+  return html;
+}
+
+// Opening the panel puts the cursor in the box on computers only; on phones that would
+// pop the keyboard over the chat.
+function canAutoFocus() {
+  return Boolean(window.matchMedia && window.matchMedia("(pointer: fine)").matches);
+}
+
+function renderAiPanel() {
+  const panel = el("ai-panel");
+  if (!panel) return;
+  const chat = app.ai;
+  // The panel's HTML is rebuilt below, so keep what was typed and whether the box had focus.
+  const oldBox = el("ai-input");
+  const boxHadFocus = oldBox !== null && document.activeElement === oldBox;
+  if (chat && oldBox) chat.draft = oldBox.value;
+
+  if (!chat || !chat.open) {
+    panel.hidden = true;
+    panel.innerHTML = "";
+    document.body.classList.remove("ai-open");
+    return;
+  }
+  document.body.classList.add("ai-open");
+
+  let html = '<div class="ai-head"><div class="ai-head-text"><p id="ai-title" class="ai-title">Ask AI</p>';
+  html += '<p class="ai-sub">' + esc(chat.label) + '</p></div>';
+  html += '<button type="button" class="icon-btn" data-action="ai-close" aria-label="Close Ask AI">✕</button></div>';
+  html += '<div id="ai-body" class="ai-body" aria-live="polite">';
+
+  if (savedPasscode() === "") {
+    html += '<div class="ai-pass"><p>Enter your Ask AI passcode. You only need to do this once on this device.</p>';
+    html += '<div class="ai-pass-row"><input id="ai-pass" type="password" inputmode="numeric" autocomplete="off" aria-label="Ask AI passcode">';
+    html += '<button type="button" class="btn primary" data-action="ai-unlock"' + (chat.busy ? ' disabled' : '') + '>' + (chat.busy ? 'Checking…' : 'Unlock') + '</button></div>';
+    if (chat.passError) html += '<p class="ai-error">' + esc(chat.passError) + '</p>';
+    html += '</div></div>';
+    panel.innerHTML = html;
+    panel.hidden = false;
+    const passBox = el("ai-pass");
+    if (passBox && chat.focus && canAutoFocus()) passBox.focus();
+    chat.focus = false;
+    return;
+  }
+
+  if (chat.messages.length === 0) {
+    html += '<p class="ai-intro">Ask anything about this question: the steps, a word you don\'t know, or why an answer is wrong.</p>';
+    html += '<div class="ai-suggest">';
+    for (const suggestion of aiSuggestions(chat)) {
+      html += '<button type="button" data-action="ai-suggest" data-arg="' + esc(suggestion) + '"' + (chat.busy ? ' disabled' : '') + '>' + esc(suggestion) + '</button>';
+    }
+    html += '</div>';
+  }
+  for (const message of chat.messages) {
+    if (message.role === "user") {
+      html += '<div class="ai-msg user">' + esc(message.content) + '</div>';
+      continue;
+    }
+    html += '<div class="ai-msg bot">' + aiReplyHtml(message.content);
+    const tags = [];
+    if (message.tools && message.tools.indexOf("bank") !== -1) tags.push("Looked in your question bank");
+    if (message.tools && message.tools.indexOf("web") !== -1) tags.push("Searched the web");
+    if (tags.length > 0) html += '<p class="ai-tools">' + esc(tags.join(" · ")) + '</p>';
+    html += '</div>';
+  }
+  if (chat.busy) {
+    html += '<p class="ai-thinking">' + (chat.web ? 'Searching the web… this can take 10 to 20 seconds.' : 'Thinking…') + '</p>';
+  }
+  if (chat.error) html += '<p class="ai-error">' + esc(chat.error) + '</p>';
+  html += '</div>';
+
+  html += '<div class="ai-foot">';
+  html += '<textarea id="ai-input" rows="2" placeholder="Ask about this question…" aria-label="Your question for the AI">' + esc(chat.draft) + '</textarea>';
+  html += '<div class="ai-row"><label class="ai-web"><input type="checkbox" id="ai-web"' + (chat.web ? ' checked' : '') + '> Search the web</label>';
+  html += '<button type="button" class="btn primary" data-action="ai-send"' + (chat.busy ? ' disabled' : '') + '>' + (chat.busy ? 'Waiting…' : 'Send') + '</button></div>';
+  html += '<p class="ai-note">AI answers can be wrong. Your book\'s answer key wins. Enter sends · Shift+Enter makes a new line.</p>';
+  html += '</div>';
+
+  panel.innerHTML = html;
+  panel.hidden = false;
+  const body = el("ai-body");
+  if (body) body.scrollTop = body.scrollHeight;
+  const newBox = el("ai-input");
+  if (newBox && (boxHadFocus || (chat.focus && canAutoFocus()))) {
+    newBox.focus();
+    newBox.selectionStart = newBox.value.length;
+    newBox.selectionEnd = newBox.value.length;
+  }
+  chat.focus = false;
+}
+
 /* ---------- Render dispatcher ---------- */
 
 function render() {
@@ -2603,6 +3098,8 @@ function render() {
     root.className = "wrap";
     root.innerHTML = renderDashboard();
   }
+  // Ask AI only belongs to a question on screen: leaving the exam or review closes it.
+  if (app.view !== "exam" && app.view !== "review") closeAi();
 }
 
 /* ---------- Tooltip ---------- */
@@ -2656,6 +3153,15 @@ document.addEventListener("click", function (event) {
   else if (action === "review-result") openReview(app.result.summary.id, "results");
   else if (action === "home") { app.view = "dashboard"; app.notice = ""; render(); window.scrollTo(0, 0); }
   else if (action === "filter") { app.review.filter = arg; render(); }
+  else if (action === "ai-open-exam") openAiFromExam();
+  else if (action === "ai-open-review") openAiFromReview(Number(arg));
+  else if (action === "ai-close") closeAi();
+  else if (action === "ai-unlock") unlockAi();
+  else if (action === "ai-suggest") sendAi(arg);
+  else if (action === "ai-send") {
+    const box = el("ai-input");
+    sendAi(box ? box.value : "");
+  }
   else if (action === "review-back") {
     if (app.reviewBack === "results" && app.result) app.view = "results";
     else if (app.reviewBack === "day" && app.dayKey) app.view = "day";
@@ -2673,9 +3179,38 @@ document.addEventListener("input", function (event) {
   updateFocusCard();
 });
 
+// The Ask AI "Search the web" switch.
+document.addEventListener("change", function (event) {
+  if (event.target.id === "ai-web" && app.ai) app.ai.web = event.target.checked;
+});
+
+// Ask AI keys: Enter sends (Shift+Enter makes a new line), Enter in the passcode box
+// unlocks, and Escape closes the panel.
+document.addEventListener("keydown", function (event) {
+  if (!app.ai || !app.ai.open) return;
+  if (event.key === "Escape") {
+    closeAi();
+    event.preventDefault();
+    return;
+  }
+  if (event.key !== "Enter" || event.shiftKey || event.isComposing) return;
+  if (event.target.id === "ai-input") {
+    event.preventDefault();
+    sendAi(event.target.value);
+  } else if (event.target.id === "ai-pass") {
+    event.preventDefault();
+    unlockAi();
+  }
+});
+
 document.addEventListener("keydown", function (event) {
   if (app.view !== "exam" || !app.exam) return;
   if (event.altKey || event.ctrlKey || event.metaKey) return;
+  // Typing in a text box (the Ask AI question or passcode) must never answer, flag or
+  // move exam items, and neither must any key pressed inside the Ask AI panel.
+  const tag = event.target.tagName;
+  if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+  if (event.target.closest && event.target.closest("#ai-panel")) return;
   const key = event.key.toLowerCase();
   const onButton = event.target.closest && event.target.closest("button");
   if (key === "enter" && onButton) return;
