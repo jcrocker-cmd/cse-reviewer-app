@@ -1,6 +1,6 @@
 # CSE Mock Exams
 
-Timed CSE Professional mock exams (170 items, 3h 10m, pause and resume) with a
+Timed CSE Professional mock exams (150 items, 3h 10m, pause and resume) with a
 pass/fail calendar, general average, and score by area.
 
 Runs on **Cloudflare Workers + D1**. The page is one static file; a small API
@@ -136,3 +136,28 @@ for 15 minutes (table `ai_guard`, migration `0002`). Free-plan limits seen on
 npm run types      # regenerate worker-configuration.d.ts after editing wrangler.jsonc
 npm run check      # TypeScript type check of src/
 ```
+
+## Mock sizes and scoring
+
+| Area | Full | Half | Quick | Weight |
+|---|---:|---:|---:|---:|
+| Verbal English | 29 | 15 | 8 | Combined Verbal 30% |
+| Verbal Filipino | 16 | 8 | 4 | Combined Verbal 30% |
+| Analytical | 45 | 22 | 12 | 35% |
+| Numerical | 40 | 20 | 11 | 30% |
+| General Information | 20 | 10 | 5 | 5% |
+| Total | 150 | 75 | 40 | 100% |
+| Time | 3h 10m | 1h 35m | 51m | |
+
+Counts are practice estimates. Weights follow the chosen iPassed example.
+Each area's correct-answer fraction is multiplied by its weight. English and
+Filipino are pooled before applying the Verbal weight. The overall score must
+reach 80 to pass. Passing uses the full score precision. Displayed percentages
+are truncated to two decimal places to avoid showing 80 for a failing score.
+
+Focus tests use selected-area accuracy, with timers based on 76 seconds per
+question rounded up to whole minutes. Existing saved attempts retain their
+original scores. In-progress attempts keep their questions and timers, and
+use the new scoring when completed. No question bank or saved data is migrated.
+
+Run the scoring and distribution checks with `node --test scripts/exam-rules.test.mjs`.

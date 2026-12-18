@@ -1,3 +1,4 @@
+import "../public/exam-rules.js";
 // SAMPLE DATA for testing the page. LOCAL database only, never remote.
 //
 //   node scripts/sample-local.mjs          add sample tests (Nov 1 to today) + one paused test
@@ -88,17 +89,10 @@ const AREAS = [
   { key: "numerical", share: 45 },
   { key: "geninfo", share: 30 },
 ];
-const LIMITS = { 170: 11400, 85: 5700, 40: 2700 };
+const LIMITS = Object.fromEntries(CSE_RULES.sizes.map(size => [size.items, size.seconds]));
 
 function countsFor(length) {
-  const counts = {};
-  let assigned = 0;
-  for (const area of AREAS) {
-    counts[area.key] = Math.round((area.share * length) / 170);
-    assigned += counts[area.key];
-  }
-  counts.numerical += length - assigned;
-  return counts;
+  return CSE_RULES.countsFor(length);
 }
 
 // ---------- Question bank from seeds/ ----------
@@ -176,18 +170,18 @@ function buildItems(size) {
 // Scores climb from the 50s to the 80s; numerical stays the weakest area.
 
 const plan = [
-  [1, 19, 170, 58, false],
+  [1, 19, 150, 58, false],
   [3, 20, 40, 62, false],
-  [5, 19, 170, 63, false],
-  [8, 9, 85, 66, false],
-  [10, 19, 170, 65, true],
-  [12, 20, 170, 69, false],
-  [15, 9, 170, 72, false],
+  [5, 19, 150, 63, false],
+  [8, 9, 75, 66, false],
+  [10, 19, 150, 65, true],
+  [12, 20, 150, 69, false],
+  [15, 9, 150, 72, false],
   [15, 16, 40, 80, false],
-  [17, 19, 85, 74, false],
-  [19, 19, 170, 77, false],
-  [22, 9, 170, 82, false],
-  [24, 19, 170, 79, false],
+  [17, 19, 75, 74, false],
+  [19, 19, 150, 77, false],
+  [22, 9, 150, 82, false],
+  [24, 19, 150, 79, false],
   [25, 20, 40, 86, false],
   [26, 7, 40, 84, false],
 ];
@@ -238,7 +232,7 @@ for (const [day, hour, size, target, timedOut] of plan) {
   const usedSec = timedOut ? limitSec : Math.round(limitSec * (0.72 + random() * 0.24));
   const startedAt = start.getTime();
   const finishedAt = startedAt + usedSec * 1000;
-  const percent = Math.round((correct / size) * 1000) / 10;
+  const percent = CSE_RULES.score(byArea);
   const id = "a" + startedAt;
   ids.push(id);
   report.push(dateKey(new Date(finishedAt)) + "  " + String(size).padStart(3) + " items  " + percent.toFixed(1) + "%" + (percent >= 80 ? "  PASSED" : "") + (timedOut ? "  (time up)" : ""));
@@ -260,7 +254,7 @@ for (const [day, hour, size, target, timedOut] of plan) {
 
 // ---------- One paused full mock (for Resume / Discard) ----------
 
-const pausedItems = buildItems(170);
+const pausedItems = buildItems(150);
 const picks = [];
 const flags = [];
 for (let i = 0; i < pausedItems.length; i++) {
@@ -275,7 +269,7 @@ const pausedStart = now.getTime() - 3 * 3600 * 1000;
 const progress = {
   id: "a" + pausedStart,
   startedAt: pausedStart,
-  size: 170,
+  size: 150,
   limitSec: 11400,
   elapsedSec: 4320,
   current: 63,
@@ -292,5 +286,5 @@ fs.writeFileSync(idsFile, JSON.stringify(ids));
 
 console.log("Sample data added to the LOCAL database:");
 for (const line of report) console.log("  " + line);
-console.log("  + 1 paused full mock (63 of 170 answered, 3 flagged, 1:58:00 left)");
+console.log("  + 1 paused full mock (63 of 150 answered, 3 flagged, 1:58:00 left)");
 console.log("Reload the page. Remove it any time with: npm run db:sample:clear");

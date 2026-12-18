@@ -340,6 +340,7 @@ details summary { cursor: pointer; color: var(--ink); font-weight: 600; font-siz
 <div id="tip" class="tip" hidden></div>
 <aside id="ai-panel" class="ai-panel" role="dialog" aria-labelledby="ai-title" hidden></aside>
 
+<script src="/exam-rules.js"></script>
 <script>
 "use strict";
 
@@ -367,11 +368,7 @@ const AREAS = [
 ];
 const AREA_KEYS = AREAS.map(function (a) { return a.key; });
 
-const SIZES = [
-  { key: "full", label: "Full mock", items: 170, seconds: 11400 },
-  { key: "half", label: "Half test", items: 85, seconds: 5700 },
-  { key: "quick", label: "Quick test", items: 40, seconds: 2700 }
-];
+const SIZES = CSE_RULES.sizes;
 
 // Focus test: one area only, any number of items, timed at the real exam pace.
 const FOCUS_MIN_ITEMS = 5;
@@ -557,13 +554,15 @@ function fmtTime(ms) {
 }
 
 function fmtPct(value) {
-  return (Math.round(value * 10) / 10).toFixed(1) + "%";
+  return (Math.floor((value + 1e-10) * 100) / 100).toFixed(2) + "%";
 }
 
 function sizeLabel(count) {
   for (const size of SIZES) {
     if (size.items === count) return size.label;
   }
+  if (count === 170) return "Full mock (legacy)";
+  if (count === 85) return "Half test (legacy)";
   return count + " items";
 }
 
@@ -586,7 +585,7 @@ function areaKeysOfItems(items) {
   return keys;
 }
 
-// Same pace as the real exam (170 items in 3 h 10 min, about 67 seconds per item),
+// Same pace as the real exam (150 items in 3 h 10 min, 76 seconds per item),
 // rounded up to whole minutes.
 function focusSeconds(count) {
   const full = SIZES[0];
@@ -628,7 +627,7 @@ function areaShare(key) {
 }
 
 // How many items each area gets in a focus test. Verbal Ability splits English and
-// Filipino like the real exam (35 : 20), staying within what the bank has.
+// Filipino using our existing practice ratio (35 : 20), staying within what the bank has.
 function focusCountsFor(key, total) {
   const parts = focusChoice(key).parts;
   const counts = {};
@@ -1586,14 +1585,7 @@ function bankCount(area) {
 /* ---------- Building an exam ---------- */
 
 function countsFor(length) {
-  const counts = {};
-  let assigned = 0;
-  for (const area of AREAS) {
-    counts[area.key] = Math.round(area.share * length / 170);
-    assigned += counts[area.key];
-  }
-  counts.numerical += length - assigned;
-  return counts;
+  return CSE_RULES.countsFor(length);
 }
 
 // Picks written questions for one area: least-seen first (so nothing repeats while a
@@ -1696,7 +1688,7 @@ function takeSpare(spare, usedTexts) {
 }
 
 function buildExam(size) {
-  let counts = countsFor(size.items);
+  let counts = size.focusCounts ? {} : countsFor(size.items);
   if (size.focusCounts) {
     // Focus test: only the chosen area (Verbal Ability = English and Filipino).
     counts = {};
@@ -2037,7 +2029,7 @@ function finishExam(timedOut) {
   }
   const finishedAt = Date.now();
   const total = items.length;
-  const percent = Math.round((correct / total) * 1000) / 10;
+  const percent = CSE_RULES.score(byArea);
   const summary = {
     id: exam.id,
     size: total,
@@ -2238,10 +2230,10 @@ function renderStartPanel() {
     html += '<span class="size-meta">' + size.items + ' items · ' + fmtDuration(size.seconds) + '</span></button>';
   }
   html += '</div>';
-  const counts = countsFor(170);
+  const counts = countsFor(150);
   const parts = [];
   for (const area of AREAS) parts.push(esc(area.label) + ' ' + counts[area.key]);
-  html += '<p class="muted small">Full mock mix: ' + parts.join(' · ') + '. The CSC doesn\'t publish its split, so this mix is an estimate. Shorter tests keep the same proportions. Pause and save at any time; the timer stops while paused.</p>';
+  html += '<p class="muted small">Full mock mix: ' + parts.join(' · ') + '. The CSC doesn\'t publish its split, so this mix is an estimate. Shorter tests use rounded practice counts. Scores use iPassed weights: Verbal 30%, Analytical 35%, Numerical 30%, General Information 5%. An overall 80% passes. Earlier saved scores are retained. Pause and save at any time; the timer stops while paused.</p>';
   html += '</section>';
   html += renderFocusCard();
   return html;
@@ -2277,7 +2269,7 @@ function renderFocusCard() {
 
   html += '<p id="focus-time" class="focus-time' + (ready && problem ? ' bad' : '') + '">' + esc(focusTimeText()) + '</p>';
   html += '<div class="btn-row"><button type="button" id="focus-start" class="btn primary" data-action="start-focus"' + (ready && !problem ? '' : ' disabled') + '>Start focus test</button></div>';
-  let note = 'Timed at the real exam pace: 170 items in 3h 10m, about 1 min 7 s per item.';
+  let note = 'Timed at the real exam pace: 150 items in 3h 10m, 1 min 16 s per item.';
   if (ready) {
     note += ' ' + chosen.label + ' has ' + max + ' written questions';
     if (chosen.key === VERBAL_FOCUS.key) {
@@ -2601,6 +2593,7 @@ function renderResults() {
   html += '<p class="eyebrow">' + esc(testLabel(s.size, Object.keys(s.byArea || {}))) + ' · ' + esc(fmtDate(s.finishedAt)) + '</p>';
   html += '<div class="score-row"><p class="score">' + s.correct + ' <small>/ ' + s.total + '</small></p><p class="pct">' + fmtPct(s.percent) + '</p>';
   html += '<span class="stamp ' + (s.passed ? 'pass' : 'fail') + '">' + (s.passed ? '✓ Passed' : '✕ Below 80') + '</span></div>';
+  html += '<p class="muted small">' + (Object.keys(s.byArea).length <= 2 ? 'Focus score uses accuracy in the selected area.' : 'Weighted score: Verbal 30% · Analytical 35% · Numerical 30% · General Information 5%. English and Filipino are combined. Correct-answer count is shown separately.') + '</p>';
   html += '<p class="muted">Time used ' + fmtClock(s.usedSec) + ' of ' + fmtClock(s.limitSec) + (s.timedOut ? '. Time ran out, so the test was submitted automatically.' : '.') + (s.blank > 0 ? ' ' + s.blank + ' left blank.' : '') + '</p>';
   if (result.saveState === "saving") html += '<p class="save-line">Saving to your history…</p>';
   if (result.saveState === "saved") html += '<p class="save-line">Saved to your history and calendar.</p>';
