@@ -162,6 +162,16 @@ export default {
     const method = request.method;
 
     try {
+      if (path === "/api/practice" && method === "GET") {
+        const rows = await env.DB.prepare("SELECT json_remove(data, '$.items') AS data FROM practice_attempts ORDER BY finished_at DESC").all<{data:string}>();
+        return json({attempts: rows.results.map(row => JSON.parse(row.data))});
+      }
+      if (path === "/api/practice" && method === "POST") return await savePractice(request, env);
+      const practiceMatch = path.match(/^\/api\/practice\/(p\d{10,16})$/);
+      if (practiceMatch && method === "GET") {
+        const row = await env.DB.prepare("SELECT data FROM practice_attempts WHERE id = ?1").bind(practiceMatch[1]).first<{data:string}>();
+        return row ? json(JSON.parse(row.data)) : json({error:"Practice session not found"},404);
+      }
       if (method === "GET" && path === "/api/health") {
         await env.DB.prepare("SELECT 1").first();
         return json({ ok: true });
@@ -875,4 +885,29 @@ function json(data: unknown, status = 200): Response {
       "Cache-Control": "no-store",
     },
   });
+}
+
+
+async function savePractice(request: Request, env: Env): Promise<Response> {
+  const body = await readJson(request);
+  if (!isObject(body) || typeof body.id !== "string" || !/^p\d{10,16}$/.test(body.id)) throw new BadRequest("Invalid practice id.");
+  if (typeof body.area !== "string" || !AREAS.includes(body.area)) throw new BadRequest("Invalid practice subject.");
+  if (!Array.isArray(body.topics) || !body.topics.length || body.topics.length > 50 || !body.topics.every(t => typeof t === "string" && t.length <= 120)) throw new BadRequest("Invalid practice topics.");
+  if (!Array.isArray(body.items) || !body.items.length || body.items.length > 2000) throw new BadRequest("Invalid practice questions.");
+  if (!isWholeNumber(body.finishedAt)) throw new BadRequest("Invalid completion time.");
+  let correct = 0;
+  const ids = new Set<string>();
+  for (let i=0;i<body.items.length;i++) {
+    const item = body.items[i];
+    validateItem(item,i);
+    if (!isObject(item) || item.area !== body.area || typeof item.practiceTopic !== "string" || !body.topics.includes(item.practiceTopic)) throw new BadRequest("Question does not match selected topics.");
+    if (ids.has(item.id as string)) throw new BadRequest("Duplicate practice question.");
+    ids.add(item.id as string);
+    if (item.pick === item.answer) correct++;
+  }
+  const data = {id:body.id, area:body.area, topics:body.topics, items:body.items,
+    finishedAt:body.finishedAt, correct, total:body.items.length, percent:correct/body.items.length*100};
+  await env.DB.prepare("INSERT INTO practice_attempts (id, data, finished_at) VALUES (?1, ?2, ?3) ON CONFLICT(id) DO NOTHING")
+    .bind(body.id,JSON.stringify(data),body.finishedAt).run();
+  return json({ok:true});
 }

@@ -161,3 +161,55 @@ original scores. In-progress attempts keep their questions and timers, and
 use the new scoring when completed. No question bank or saved data is migrated.
 
 Run the scoring and distribution checks with `node --test scripts/exam-rules.test.mjs`.
+
+## Topic practice
+
+The dashboard's Practice by topic button opens untimed practice. Choose one
+subject and one or more topic checkboxes, then a question count. Questions
+alternate across selected topics and use the existing active written bank.
+Answers lock on first selection and show the existing explanation.
+Accuracy counts correct answers divided by all questions, including blanks.
+
+Completed practice sessions sync to the separate practice_attempts table through
+GET/POST /api/practice and GET /api/practice/:id. They never enter mock attempts,
+mock progress, times-seen counts, calendar results, or weighted averages.
+Unfinished practice and unsynced results stay in this browser's localStorage
+under cse-topic-practice-v1. They do not resume on another device. Failed saves
+offer retry and retain the result on the device.
+
+Migration 0003_topic_practice.sql creates only the new table. The existing
+GitHub deployment workflow applies it before deploying. For local development,
+apply local migrations with the dev server stopped, following the existing
+database precautions. Implementation did not change any live or existing local
+database.
+
+Grouping lives in public/topic-practice.js. public/practice-topics.js contains
+English book IDs and subcategory labels. Update this map when adding English
+book questions whose subcategory differs from their generic topic.
+Additional analytical topics remain individually selectable.
+No new questions were added.
+
+Checks (Node 22.18+ or Node 24):
+node --test scripts/exam-rules.test.mjs scripts/topic-practice.test.mjs
+
+The practice API test applies migrations to an isolated in-memory SQLite
+database and verifies that mock history and progress remain unchanged.
+
+## December 18 screenshot question batch
+
+Added 50 written questions, including nine exact screenshot copies and 41
+same-method variations. Numerical 8 contains num-342 through num-383 (42).
+Analytical 4 contains an4-001 through an4-008 (8). New active bank total is 1,593:
+English 312, Filipino 160, Analytical 331, Numerical 536, General Information 254.
+
+The four exponent/factoring types each add eight. Value-after-percentage-increase
+adds four (four existing). Distributive equations add the screenshot only
+(ten existing). Percentage-increase adds five (three existing). Calendar-month
+analogies add eight. Screenshot filenames are retained in seed metadata/citations.
+Four visible choices are preserved and a fifth is added. Explanations follow
+visible teacher methods. The factoring screenshot has no worked solution,
+so its explanation uses the product-and-sum method with expansion as a check.
+
+Content verification: node --test scripts/screenshot-batch.test.mjs
+This independently solves all 50 questions, checks distractors, checks the nine
+transcriptions, and verifies stacked algebraic fractions.

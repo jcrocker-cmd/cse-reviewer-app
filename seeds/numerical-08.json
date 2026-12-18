@@ -1,0 +1,785 @@
+{
+  "source": "Teacher screenshots supplied by John · nine exact copies and original same-method practice (December 18 batch)",
+  "questions": [
+    {
+      "id": "num-342",
+      "area": "numerical",
+      "topic": "Exponents",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "multiply-powers",
+      "q": "5. Simplify:\n2³ × 2⁴",
+      "choices": [
+        "64",
+        "128",
+        "256",
+        "512",
+        "32"
+      ],
+      "answer": 1,
+      "why": "Key idea — When multiplying powers with the same base, keep the base and add the exponents.\nStep 1 — 2³ × 2⁴ = 2^(3 + 4) = 2⁷.\nStep 2 — 2 × 2 × 2 × 2 × 2 × 2 × 2 = 128.\nWatch out — Add the exponents; do not multiply them.\nAnswer: 128",
+      "cite": "User-provided teacher screenshot Screenshot_20261218_191314.jpg · exact question copy",
+      "screenshot": "Screenshot_20261218_191314.jpg"
+    },
+    {
+      "id": "num-343",
+      "area": "numerical",
+      "topic": "Exponents",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "multiply-powers",
+      "q": "Simplify:\n3² × 3³",
+      "choices": [
+        "243",
+        "27",
+        "81",
+        "729",
+        "15"
+      ],
+      "answer": 0,
+      "why": "Key idea — When multiplying powers with the same base, keep the base and add the exponents.\nStep 1 — 3² × 3³ = 3^(2 + 3) = 3⁵.\nStep 2 — 3 × 3 × 3 × 3 × 3 = 243.\nWatch out — Add the exponents; do not multiply them.\nAnswer: 243",
+      "cite": "Original practice variation of the user-provided teacher screenshots"
+    },
+    {
+      "id": "num-344",
+      "area": "numerical",
+      "topic": "Exponents",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "multiply-powers",
+      "q": "Simplify:\n5² × 5²",
+      "choices": [
+        "625",
+        "25",
+        "125",
+        "3125",
+        "20"
+      ],
+      "answer": 0,
+      "why": "Key idea — When multiplying powers with the same base, keep the base and add the exponents.\nStep 1 — 5² × 5² = 5^(2 + 2) = 5⁴.\nStep 2 — 5 × 5 × 5 × 5 = 625.\nWatch out — Add the exponents; do not multiply them.\nAnswer: 625",
+      "cite": "Original practice variation of the user-provided teacher screenshots"
+    },
+    {
+      "id": "num-345",
+      "area": "numerical",
+      "topic": "Exponents",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "multiply-powers",
+      "q": "Simplify:\n2⁴ × 2⁵",
+      "choices": [
+        "512",
+        "32",
+        "256",
+        "1024",
+        "18"
+      ],
+      "answer": 0,
+      "why": "Key idea — When multiplying powers with the same base, keep the base and add the exponents.\nStep 1 — 2⁴ × 2⁵ = 2^(4 + 5) = 2⁹.\nStep 2 — 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 = 512.\nWatch out — Add the exponents; do not multiply them.\nAnswer: 512",
+      "cite": "Original practice variation of the user-provided teacher screenshots"
+    },
+    {
+      "id": "num-346",
+      "area": "numerical",
+      "topic": "Exponents",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "multiply-powers",
+      "q": "Simplify:\n4² × 4³",
+      "choices": [
+        "1024",
+        "64",
+        "256",
+        "4096",
+        "20"
+      ],
+      "answer": 0,
+      "why": "Key idea — When multiplying powers with the same base, keep the base and add the exponents.\nStep 1 — 4² × 4³ = 4^(2 + 3) = 4⁵.\nStep 2 — 4 × 4 × 4 × 4 × 4 = 1024.\nWatch out — Add the exponents; do not multiply them.\nAnswer: 1024",
+      "cite": "Original practice variation of the user-provided teacher screenshots"
+    },
+    {
+      "id": "num-347",
+      "area": "numerical",
+      "topic": "Exponents",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "multiply-powers",
+      "q": "Simplify:\n3³ × 3³",
+      "choices": [
+        "729",
+        "27",
+        "243",
+        "2187",
+        "18"
+      ],
+      "answer": 0,
+      "why": "Key idea — When multiplying powers with the same base, keep the base and add the exponents.\nStep 1 — 3³ × 3³ = 3^(3 + 3) = 3⁶.\nStep 2 — 3 × 3 × 3 × 3 × 3 × 3 = 729.\nWatch out — Add the exponents; do not multiply them.\nAnswer: 729",
+      "cite": "Original practice variation of the user-provided teacher screenshots"
+    },
+    {
+      "id": "num-348",
+      "area": "numerical",
+      "topic": "Exponents",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "multiply-powers",
+      "q": "Simplify:\n2⁵ × 2³",
+      "choices": [
+        "256",
+        "32",
+        "128",
+        "512",
+        "16"
+      ],
+      "answer": 0,
+      "why": "Key idea — When multiplying powers with the same base, keep the base and add the exponents.\nStep 1 — 2⁵ × 2³ = 2^(5 + 3) = 2⁸.\nStep 2 — 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 = 256.\nWatch out — Add the exponents; do not multiply them.\nAnswer: 256",
+      "cite": "Original practice variation of the user-provided teacher screenshots"
+    },
+    {
+      "id": "num-349",
+      "area": "numerical",
+      "topic": "Exponents",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "multiply-powers",
+      "q": "Simplify:\n6² × 6²",
+      "choices": [
+        "1296",
+        "36",
+        "216",
+        "7776",
+        "24"
+      ],
+      "answer": 0,
+      "why": "Key idea — When multiplying powers with the same base, keep the base and add the exponents.\nStep 1 — 6² × 6² = 6^(2 + 2) = 6⁴.\nStep 2 — 6 × 6 × 6 × 6 = 1296.\nWatch out — Add the exponents; do not multiply them.\nAnswer: 1296",
+      "cite": "Original practice variation of the user-provided teacher screenshots"
+    },
+    {
+      "id": "num-350",
+      "area": "numerical",
+      "topic": "Exponents",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "algebra-fraction",
+      "q": "9. Simplify the expression “Law of Exponent”:\n(6x²y)/(3xy²)",
+      "choices": [
+        "(2x)/(y)",
+        "(2y)/(x)",
+        "2xy",
+        "(x)/(2y)",
+        "2"
+      ],
+      "answer": 0,
+      "why": "Key idea — Divide the coefficients, then subtract exponents of matching variables. The original denominator requires x ≠ 0 and y ≠ 0.\nStep 1 — Separate the factors: (6/3) × (x²)/(x) × (y)/(y²).\nStep 2 — 6 ÷ 3 = 2. For x, subtract 2 − 1 = 1.\nStep 3 — There are more y factors below. Cancel 1 matching y factor(s), leaving 1/(y) because 2 − 1 = 1.\nStep 4 — Combine: (2x)/(y).\nCheck — Multiplying this answer by the original denominator gives 6x²y.\nWatch out — Remaining denominator factors stay below the fraction bar.\nAnswer: (2x)/(y)",
+      "cite": "User-provided teacher screenshot Screenshot_20261218_191326.jpg; Screenshot_20261218_191331.jpg · exact question copy",
+      "screenshot": "Screenshot_20261218_191326.jpg; Screenshot_20261218_191331.jpg",
+      "keepOrder": true
+    },
+    {
+      "id": "num-351",
+      "area": "numerical",
+      "topic": "Exponents",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "algebra-fraction",
+      "q": "Simplify the expression “Law of Exponent”:\n(12x³y)/(4xy³)",
+      "choices": [
+        "(3x²)/(y²)",
+        "(3y²)/(x²)",
+        "3x²y²",
+        "(x²)/(3y²)",
+        "3"
+      ],
+      "answer": 0,
+      "why": "Key idea — Divide the coefficients, then subtract exponents of matching variables. The original denominator requires x ≠ 0 and y ≠ 0.\nStep 1 — Separate the factors: (12/4) × (x³)/(x) × (y)/(y³).\nStep 2 — 12 ÷ 4 = 3. For x, subtract 3 − 1 = 2.\nStep 3 — There are more y factors below. Cancel 1 matching y factor(s), leaving 1/(y²) because 3 − 1 = 2.\nStep 4 — Combine: (3x²)/(y²).\nCheck — Multiplying this answer by the original denominator gives 12x³y.\nWatch out — Remaining denominator factors stay below the fraction bar.\nAnswer: (3x²)/(y²)",
+      "cite": "Original practice variation of the user-provided teacher screenshots",
+      "keepOrder": true
+    },
+    {
+      "id": "num-352",
+      "area": "numerical",
+      "topic": "Exponents",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "algebra-fraction",
+      "q": "Simplify the expression “Law of Exponent”:\n(20x⁴y)/(5x²y³)",
+      "choices": [
+        "(4x²)/(y²)",
+        "(4y²)/(x²)",
+        "4x²y²",
+        "(x²)/(4y²)",
+        "4"
+      ],
+      "answer": 0,
+      "why": "Key idea — Divide the coefficients, then subtract exponents of matching variables. The original denominator requires x ≠ 0 and y ≠ 0.\nStep 1 — Separate the factors: (20/5) × (x⁴)/(x²) × (y)/(y³).\nStep 2 — 20 ÷ 5 = 4. For x, subtract 4 − 2 = 2.\nStep 3 — There are more y factors below. Cancel 1 matching y factor(s), leaving 1/(y²) because 3 − 1 = 2.\nStep 4 — Combine: (4x²)/(y²).\nCheck — Multiplying this answer by the original denominator gives 20x⁴y.\nWatch out — Remaining denominator factors stay below the fraction bar.\nAnswer: (4x²)/(y²)",
+      "cite": "Original practice variation of the user-provided teacher screenshots",
+      "keepOrder": true
+    },
+    {
+      "id": "num-353",
+      "area": "numerical",
+      "topic": "Exponents",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "algebra-fraction",
+      "q": "Simplify the expression “Law of Exponent”:\n(18x³y²)/(6xy³)",
+      "choices": [
+        "(3x²)/(y)",
+        "(3y)/(x²)",
+        "3x²y",
+        "(x²)/(3y)",
+        "3"
+      ],
+      "answer": 0,
+      "why": "Key idea — Divide the coefficients, then subtract exponents of matching variables. The original denominator requires x ≠ 0 and y ≠ 0.\nStep 1 — Separate the factors: (18/6) × (x³)/(x) × (y²)/(y³).\nStep 2 — 18 ÷ 6 = 3. For x, subtract 3 − 1 = 2.\nStep 3 — There are more y factors below. Cancel 2 matching y factor(s), leaving 1/(y) because 3 − 2 = 1.\nStep 4 — Combine: (3x²)/(y).\nCheck — Multiplying this answer by the original denominator gives 18x³y².\nWatch out — Remaining denominator factors stay below the fraction bar.\nAnswer: (3x²)/(y)",
+      "cite": "Original practice variation of the user-provided teacher screenshots",
+      "keepOrder": true
+    },
+    {
+      "id": "num-354",
+      "area": "numerical",
+      "topic": "Exponents",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "algebra-fraction",
+      "q": "Simplify the expression “Law of Exponent”:\n(28x²y)/(7xy⁴)",
+      "choices": [
+        "(4x)/(y³)",
+        "(4y³)/(x)",
+        "4xy³",
+        "(x)/(4y³)",
+        "4"
+      ],
+      "answer": 0,
+      "why": "Key idea — Divide the coefficients, then subtract exponents of matching variables. The original denominator requires x ≠ 0 and y ≠ 0.\nStep 1 — Separate the factors: (28/7) × (x²)/(x) × (y)/(y⁴).\nStep 2 — 28 ÷ 7 = 4. For x, subtract 2 − 1 = 1.\nStep 3 — There are more y factors below. Cancel 1 matching y factor(s), leaving 1/(y³) because 4 − 1 = 3.\nStep 4 — Combine: (4x)/(y³).\nCheck — Multiplying this answer by the original denominator gives 28x²y.\nWatch out — Remaining denominator factors stay below the fraction bar.\nAnswer: (4x)/(y³)",
+      "cite": "Original practice variation of the user-provided teacher screenshots",
+      "keepOrder": true
+    },
+    {
+      "id": "num-355",
+      "area": "numerical",
+      "topic": "Exponents",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "algebra-fraction",
+      "q": "Simplify the expression “Law of Exponent”:\n(30x⁴y²)/(5xy⁴)",
+      "choices": [
+        "(6x³)/(y²)",
+        "(6y²)/(x³)",
+        "6x³y²",
+        "(x³)/(6y²)",
+        "6"
+      ],
+      "answer": 0,
+      "why": "Key idea — Divide the coefficients, then subtract exponents of matching variables. The original denominator requires x ≠ 0 and y ≠ 0.\nStep 1 — Separate the factors: (30/5) × (x⁴)/(x) × (y²)/(y⁴).\nStep 2 — 30 ÷ 5 = 6. For x, subtract 4 − 1 = 3.\nStep 3 — There are more y factors below. Cancel 2 matching y factor(s), leaving 1/(y²) because 4 − 2 = 2.\nStep 4 — Combine: (6x³)/(y²).\nCheck — Multiplying this answer by the original denominator gives 30x⁴y².\nWatch out — Remaining denominator factors stay below the fraction bar.\nAnswer: (6x³)/(y²)",
+      "cite": "Original practice variation of the user-provided teacher screenshots",
+      "keepOrder": true
+    },
+    {
+      "id": "num-356",
+      "area": "numerical",
+      "topic": "Exponents",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "algebra-fraction",
+      "q": "Simplify the expression “Law of Exponent”:\n(24x³y)/(8x²y²)",
+      "choices": [
+        "(3x)/(y)",
+        "(3y)/(x)",
+        "3xy",
+        "(x)/(3y)",
+        "3"
+      ],
+      "answer": 0,
+      "why": "Key idea — Divide the coefficients, then subtract exponents of matching variables. The original denominator requires x ≠ 0 and y ≠ 0.\nStep 1 — Separate the factors: (24/8) × (x³)/(x²) × (y)/(y²).\nStep 2 — 24 ÷ 8 = 3. For x, subtract 3 − 2 = 1.\nStep 3 — There are more y factors below. Cancel 1 matching y factor(s), leaving 1/(y) because 2 − 1 = 1.\nStep 4 — Combine: (3x)/(y).\nCheck — Multiplying this answer by the original denominator gives 24x³y.\nWatch out — Remaining denominator factors stay below the fraction bar.\nAnswer: (3x)/(y)",
+      "cite": "Original practice variation of the user-provided teacher screenshots",
+      "keepOrder": true
+    },
+    {
+      "id": "num-357",
+      "area": "numerical",
+      "topic": "Exponents",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "algebra-fraction",
+      "q": "Simplify the expression “Law of Exponent”:\n(40x⁴y)/(8x²y⁴)",
+      "choices": [
+        "(5x²)/(y³)",
+        "(5y³)/(x²)",
+        "5x²y³",
+        "(x²)/(5y³)",
+        "5"
+      ],
+      "answer": 0,
+      "why": "Key idea — Divide the coefficients, then subtract exponents of matching variables. The original denominator requires x ≠ 0 and y ≠ 0.\nStep 1 — Separate the factors: (40/8) × (x⁴)/(x²) × (y)/(y⁴).\nStep 2 — 40 ÷ 8 = 5. For x, subtract 4 − 2 = 2.\nStep 3 — There are more y factors below. Cancel 1 matching y factor(s), leaving 1/(y³) because 4 − 1 = 3.\nStep 4 — Combine: (5x²)/(y³).\nCheck — Multiplying this answer by the original denominator gives 40x⁴y.\nWatch out — Remaining denominator factors stay below the fraction bar.\nAnswer: (5x²)/(y³)",
+      "cite": "Original practice variation of the user-provided teacher screenshots",
+      "keepOrder": true
+    },
+    {
+      "id": "num-358",
+      "area": "numerical",
+      "topic": "Factoring",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "factoring",
+      "q": "10. Factor the following expression:\nx² + 7x + 12",
+      "choices": [
+        "(x + 2)(x + 6)",
+        "(x + 3)(x + 4)",
+        "(x − 3)(x − 4)",
+        "(x + 1)(x + 12)",
+        "(x − 2)(x − 6)"
+      ],
+      "answer": 1,
+      "why": "Key idea — For x² + bx + c, find two numbers whose product is c and whose sum is b.\nStep 1 — Find factors of 12. The pair 3 and 4 has product 12 and sum 7.\nStep 2 — Both signs are positive, so the factors are (x + 3)(x + 4).\nCheck — Expand: x² + 4x + 3x + 12 = x² + 7x + 12.\nWatch out — The pair must match BOTH the product and the sum.\nAnswer: (x + 3)(x + 4)",
+      "cite": "User-provided teacher screenshot Screenshot_20261218_191337.jpg · exact question copy",
+      "screenshot": "Screenshot_20261218_191337.jpg"
+    },
+    {
+      "id": "num-359",
+      "area": "numerical",
+      "topic": "Factoring",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "factoring",
+      "q": "Factor the following expression:\nx² + 7x + 10",
+      "choices": [
+        "(x + 2)(x + 5)",
+        "(x − 2)(x − 5)",
+        "(x + 1)(x + 10)",
+        "(x + 2)(x − 5)",
+        "(x − 2)(x + 5)"
+      ],
+      "answer": 0,
+      "why": "Key idea — For x² + bx + c, find two numbers whose product is c and whose sum is b.\nStep 1 — Find factors of 10. The pair 2 and 5 has product 10 and sum 7.\nStep 2 — Both signs are positive, so the factors are (x + 2)(x + 5).\nCheck — Expand: x² + 5x + 2x + 10 = x² + 7x + 10.\nWatch out — The pair must match BOTH the product and the sum.\nAnswer: (x + 2)(x + 5)",
+      "cite": "Original practice variation of the user-provided teacher screenshots"
+    },
+    {
+      "id": "num-360",
+      "area": "numerical",
+      "topic": "Factoring",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "factoring",
+      "q": "Factor the following expression:\nx² + 8x + 15",
+      "choices": [
+        "(x + 3)(x + 5)",
+        "(x − 3)(x − 5)",
+        "(x + 1)(x + 15)",
+        "(x + 3)(x − 5)",
+        "(x − 3)(x + 5)"
+      ],
+      "answer": 0,
+      "why": "Key idea — For x² + bx + c, find two numbers whose product is c and whose sum is b.\nStep 1 — Find factors of 15. The pair 3 and 5 has product 15 and sum 8.\nStep 2 — Both signs are positive, so the factors are (x + 3)(x + 5).\nCheck — Expand: x² + 5x + 3x + 15 = x² + 8x + 15.\nWatch out — The pair must match BOTH the product and the sum.\nAnswer: (x + 3)(x + 5)",
+      "cite": "Original practice variation of the user-provided teacher screenshots"
+    },
+    {
+      "id": "num-361",
+      "area": "numerical",
+      "topic": "Factoring",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "factoring",
+      "q": "Factor the following expression:\nx² + 9x + 20",
+      "choices": [
+        "(x + 4)(x + 5)",
+        "(x − 4)(x − 5)",
+        "(x + 1)(x + 20)",
+        "(x + 4)(x − 5)",
+        "(x − 4)(x + 5)"
+      ],
+      "answer": 0,
+      "why": "Key idea — For x² + bx + c, find two numbers whose product is c and whose sum is b.\nStep 1 — Find factors of 20. The pair 4 and 5 has product 20 and sum 9.\nStep 2 — Both signs are positive, so the factors are (x + 4)(x + 5).\nCheck — Expand: x² + 5x + 4x + 20 = x² + 9x + 20.\nWatch out — The pair must match BOTH the product and the sum.\nAnswer: (x + 4)(x + 5)",
+      "cite": "Original practice variation of the user-provided teacher screenshots"
+    },
+    {
+      "id": "num-362",
+      "area": "numerical",
+      "topic": "Factoring",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "factoring",
+      "q": "Factor the following expression:\nx² + 9x + 14",
+      "choices": [
+        "(x + 2)(x + 7)",
+        "(x − 2)(x − 7)",
+        "(x + 1)(x + 14)",
+        "(x + 2)(x − 7)",
+        "(x − 2)(x + 7)"
+      ],
+      "answer": 0,
+      "why": "Key idea — For x² + bx + c, find two numbers whose product is c and whose sum is b.\nStep 1 — Find factors of 14. The pair 2 and 7 has product 14 and sum 9.\nStep 2 — Both signs are positive, so the factors are (x + 2)(x + 7).\nCheck — Expand: x² + 7x + 2x + 14 = x² + 9x + 14.\nWatch out — The pair must match BOTH the product and the sum.\nAnswer: (x + 2)(x + 7)",
+      "cite": "Original practice variation of the user-provided teacher screenshots"
+    },
+    {
+      "id": "num-363",
+      "area": "numerical",
+      "topic": "Factoring",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "factoring",
+      "q": "Factor the following expression:\nx² + 10x + 21",
+      "choices": [
+        "(x + 3)(x + 7)",
+        "(x − 3)(x − 7)",
+        "(x + 1)(x + 21)",
+        "(x + 3)(x − 7)",
+        "(x − 3)(x + 7)"
+      ],
+      "answer": 0,
+      "why": "Key idea — For x² + bx + c, find two numbers whose product is c and whose sum is b.\nStep 1 — Find factors of 21. The pair 3 and 7 has product 21 and sum 10.\nStep 2 — Both signs are positive, so the factors are (x + 3)(x + 7).\nCheck — Expand: x² + 7x + 3x + 21 = x² + 10x + 21.\nWatch out — The pair must match BOTH the product and the sum.\nAnswer: (x + 3)(x + 7)",
+      "cite": "Original practice variation of the user-provided teacher screenshots"
+    },
+    {
+      "id": "num-364",
+      "area": "numerical",
+      "topic": "Factoring",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "factoring",
+      "q": "Factor the following expression:\nx² + 11x + 28",
+      "choices": [
+        "(x + 4)(x + 7)",
+        "(x − 4)(x − 7)",
+        "(x + 1)(x + 28)",
+        "(x + 4)(x − 7)",
+        "(x − 4)(x + 7)"
+      ],
+      "answer": 0,
+      "why": "Key idea — For x² + bx + c, find two numbers whose product is c and whose sum is b.\nStep 1 — Find factors of 28. The pair 4 and 7 has product 28 and sum 11.\nStep 2 — Both signs are positive, so the factors are (x + 4)(x + 7).\nCheck — Expand: x² + 7x + 4x + 28 = x² + 11x + 28.\nWatch out — The pair must match BOTH the product and the sum.\nAnswer: (x + 4)(x + 7)",
+      "cite": "Original practice variation of the user-provided teacher screenshots"
+    },
+    {
+      "id": "num-365",
+      "area": "numerical",
+      "topic": "Factoring",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "factoring",
+      "q": "Factor the following expression:\nx² + 11x + 30",
+      "choices": [
+        "(x + 5)(x + 6)",
+        "(x − 5)(x − 6)",
+        "(x + 1)(x + 30)",
+        "(x + 5)(x − 6)",
+        "(x − 5)(x + 6)"
+      ],
+      "answer": 0,
+      "why": "Key idea — For x² + bx + c, find two numbers whose product is c and whose sum is b.\nStep 1 — Find factors of 30. The pair 5 and 6 has product 30 and sum 11.\nStep 2 — Both signs are positive, so the factors are (x + 5)(x + 6).\nCheck — Expand: x² + 6x + 5x + 30 = x² + 11x + 30.\nWatch out — The pair must match BOTH the product and the sum.\nAnswer: (x + 5)(x + 6)",
+      "cite": "Original practice variation of the user-provided teacher screenshots"
+    },
+    {
+      "id": "num-366",
+      "area": "numerical",
+      "topic": "Exponents",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "combined-powers",
+      "q": "12. Simplify the expression “Law of Exponent”:\n((x³)(x⁵))/(x²)",
+      "choices": [
+        "x⁶",
+        "x¹⁰",
+        "x⁵",
+        "x⁸",
+        "x³"
+      ],
+      "answer": 0,
+      "why": "Key idea — Add exponents when multiplying matching bases, then subtract when dividing. Here x ≠ 0.\nStep 1 — x³ × x⁵ = x^(3 + 5) = x⁸.\nStep 2 — (x⁸)/(x²) = x^(8 − 2) = x⁶.\nCheck — x⁶ × x² = x⁸, the numerator after multiplication.\nWatch out — Subtract the denominator exponent after adding the numerator exponents.\nAnswer: x⁶",
+      "cite": "User-provided teacher screenshot Screenshot_20261218_191340.jpg; Screenshot_20261218_191352.jpg · exact question copy",
+      "screenshot": "Screenshot_20261218_191340.jpg; Screenshot_20261218_191352.jpg",
+      "keepOrder": true
+    },
+    {
+      "id": "num-367",
+      "area": "numerical",
+      "topic": "Exponents",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "combined-powers",
+      "q": "Simplify the expression “Law of Exponent”:\n((x²)(x⁴))/(x³)",
+      "choices": [
+        "x³",
+        "x⁶",
+        "x⁹",
+        "x⁴",
+        "x²"
+      ],
+      "answer": 0,
+      "why": "Key idea — Add exponents when multiplying matching bases, then subtract when dividing. Here x ≠ 0.\nStep 1 — x² × x⁴ = x^(2 + 4) = x⁶.\nStep 2 — (x⁶)/(x³) = x^(6 − 3) = x³.\nCheck — x³ × x³ = x⁶, the numerator after multiplication.\nWatch out — Subtract the denominator exponent after adding the numerator exponents.\nAnswer: x³",
+      "cite": "Original practice variation of the user-provided teacher screenshots",
+      "keepOrder": true
+    },
+    {
+      "id": "num-368",
+      "area": "numerical",
+      "topic": "Exponents",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "combined-powers",
+      "q": "Simplify the expression “Law of Exponent”:\n((x⁴)(x⁵))/(x³)",
+      "choices": [
+        "x⁶",
+        "x⁹",
+        "x¹²",
+        "x⁷",
+        "x⁵"
+      ],
+      "answer": 0,
+      "why": "Key idea — Add exponents when multiplying matching bases, then subtract when dividing. Here x ≠ 0.\nStep 1 — x⁴ × x⁵ = x^(4 + 5) = x⁹.\nStep 2 — (x⁹)/(x³) = x^(9 − 3) = x⁶.\nCheck — x⁶ × x³ = x⁹, the numerator after multiplication.\nWatch out — Subtract the denominator exponent after adding the numerator exponents.\nAnswer: x⁶",
+      "cite": "Original practice variation of the user-provided teacher screenshots",
+      "keepOrder": true
+    },
+    {
+      "id": "num-369",
+      "area": "numerical",
+      "topic": "Exponents",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "combined-powers",
+      "q": "Simplify the expression “Law of Exponent”:\n((x⁵)(x⁶))/(x⁴)",
+      "choices": [
+        "x⁷",
+        "x¹¹",
+        "x¹⁵",
+        "x⁸",
+        "x⁶"
+      ],
+      "answer": 0,
+      "why": "Key idea — Add exponents when multiplying matching bases, then subtract when dividing. Here x ≠ 0.\nStep 1 — x⁵ × x⁶ = x^(5 + 6) = x¹¹.\nStep 2 — (x¹¹)/(x⁴) = x^(11 − 4) = x⁷.\nCheck — x⁷ × x⁴ = x¹¹, the numerator after multiplication.\nWatch out — Subtract the denominator exponent after adding the numerator exponents.\nAnswer: x⁷",
+      "cite": "Original practice variation of the user-provided teacher screenshots",
+      "keepOrder": true
+    },
+    {
+      "id": "num-370",
+      "area": "numerical",
+      "topic": "Exponents",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "combined-powers",
+      "q": "Simplify the expression “Law of Exponent”:\n((x³)(x⁴))/(x²)",
+      "choices": [
+        "x⁵",
+        "x⁷",
+        "x⁹",
+        "x⁶",
+        "x⁴"
+      ],
+      "answer": 0,
+      "why": "Key idea — Add exponents when multiplying matching bases, then subtract when dividing. Here x ≠ 0.\nStep 1 — x³ × x⁴ = x^(3 + 4) = x⁷.\nStep 2 — (x⁷)/(x²) = x^(7 − 2) = x⁵.\nCheck — x⁵ × x² = x⁷, the numerator after multiplication.\nWatch out — Subtract the denominator exponent after adding the numerator exponents.\nAnswer: x⁵",
+      "cite": "Original practice variation of the user-provided teacher screenshots",
+      "keepOrder": true
+    },
+    {
+      "id": "num-371",
+      "area": "numerical",
+      "topic": "Exponents",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "combined-powers",
+      "q": "Simplify the expression “Law of Exponent”:\n((x⁶)(x³))/(x⁵)",
+      "choices": [
+        "x⁴",
+        "x⁹",
+        "x¹⁴",
+        "x⁵",
+        "x³"
+      ],
+      "answer": 0,
+      "why": "Key idea — Add exponents when multiplying matching bases, then subtract when dividing. Here x ≠ 0.\nStep 1 — x⁶ × x³ = x^(6 + 3) = x⁹.\nStep 2 — (x⁹)/(x⁵) = x^(9 − 5) = x⁴.\nCheck — x⁴ × x⁵ = x⁹, the numerator after multiplication.\nWatch out — Subtract the denominator exponent after adding the numerator exponents.\nAnswer: x⁴",
+      "cite": "Original practice variation of the user-provided teacher screenshots",
+      "keepOrder": true
+    },
+    {
+      "id": "num-372",
+      "area": "numerical",
+      "topic": "Exponents",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "combined-powers",
+      "q": "Simplify the expression “Law of Exponent”:\n((x⁴)(x⁷))/(x³)",
+      "choices": [
+        "x⁸",
+        "x¹¹",
+        "x¹⁴",
+        "x⁹",
+        "x⁷"
+      ],
+      "answer": 0,
+      "why": "Key idea — Add exponents when multiplying matching bases, then subtract when dividing. Here x ≠ 0.\nStep 1 — x⁴ × x⁷ = x^(4 + 7) = x¹¹.\nStep 2 — (x¹¹)/(x³) = x^(11 − 3) = x⁸.\nCheck — x⁸ × x³ = x¹¹, the numerator after multiplication.\nWatch out — Subtract the denominator exponent after adding the numerator exponents.\nAnswer: x⁸",
+      "cite": "Original practice variation of the user-provided teacher screenshots",
+      "keepOrder": true
+    },
+    {
+      "id": "num-373",
+      "area": "numerical",
+      "topic": "Exponents",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "combined-powers",
+      "q": "Simplify the expression “Law of Exponent”:\n((x⁵)(x⁴))/(x²)",
+      "choices": [
+        "x⁷",
+        "x⁹",
+        "x¹¹",
+        "x⁸",
+        "x⁶"
+      ],
+      "answer": 0,
+      "why": "Key idea — Add exponents when multiplying matching bases, then subtract when dividing. Here x ≠ 0.\nStep 1 — x⁵ × x⁴ = x^(5 + 4) = x⁹.\nStep 2 — (x⁹)/(x²) = x^(9 − 2) = x⁷.\nCheck — x⁷ × x² = x⁹, the numerator after multiplication.\nWatch out — Subtract the denominator exponent after adding the numerator exponents.\nAnswer: x⁷",
+      "cite": "Original practice variation of the user-provided teacher screenshots",
+      "keepOrder": true
+    },
+    {
+      "id": "num-374",
+      "area": "numerical",
+      "topic": "Percent",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "value-after-increase",
+      "q": "A number is 40% greater than 150. What is the number?",
+      "choices": [
+        "190",
+        "200",
+        "210",
+        "220",
+        "60"
+      ],
+      "answer": 2,
+      "why": "Key idea — Find the increase first, then add it to the original number.\nStep 1 — 40% of 150 = (40 × 150)/100.\nStep 2 — Cancel a factor of 10 from 40 and 100, then another factor of 10 from 150 and the remaining 10. This leaves 4 × 15 = 60.\nStep 3 — 60 + 150 = 210.\nCheck — The difference is 60, which is 40% of 150.\nWatch out — 60 is only the increase. The question asks for the final number.\nAnswer: 210",
+      "cite": "User-provided teacher screenshot Screenshot_20261218_191411.jpg · exact question copy",
+      "screenshot": "Screenshot_20261218_191411.jpg"
+    },
+    {
+      "id": "num-375",
+      "area": "numerical",
+      "topic": "Percent",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "value-after-increase",
+      "q": "A number is 30% greater than 200. What is the number?",
+      "choices": [
+        "260",
+        "60",
+        "140",
+        "200",
+        "270"
+      ],
+      "answer": 0,
+      "why": "Key idea — Find the increase first, then add it to the original number.\nStep 1 — 30% of 200 = (30 × 200)/100.\nStep 2 — Cancel a factor of 10 from 30 and 100, then another factor of 10 from 200 and the remaining 10. This leaves 3 × 20 = 60.\nStep 3 — 60 + 200 = 260.\nCheck — The difference is 60, which is 30% of 200.\nWatch out — 60 is only the increase. The question asks for the final number.\nAnswer: 260",
+      "cite": "Original practice variation of the user-provided teacher screenshots"
+    },
+    {
+      "id": "num-376",
+      "area": "numerical",
+      "topic": "Percent",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "value-after-increase",
+      "q": "A number is 20% greater than 350. What is the number?",
+      "choices": [
+        "420",
+        "70",
+        "280",
+        "350",
+        "430"
+      ],
+      "answer": 0,
+      "why": "Key idea — Find the increase first, then add it to the original number.\nStep 1 — 20% of 350 = (20 × 350)/100.\nStep 2 — Cancel a factor of 10 from 20 and 100, then another factor of 10 from 350 and the remaining 10. This leaves 2 × 35 = 70.\nStep 3 — 70 + 350 = 420.\nCheck — The difference is 70, which is 20% of 350.\nWatch out — 70 is only the increase. The question asks for the final number.\nAnswer: 420",
+      "cite": "Original practice variation of the user-provided teacher screenshots"
+    },
+    {
+      "id": "num-377",
+      "area": "numerical",
+      "topic": "Percent",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "value-after-increase",
+      "q": "A number is 60% greater than 250. What is the number?",
+      "choices": [
+        "400",
+        "150",
+        "100",
+        "250",
+        "410"
+      ],
+      "answer": 0,
+      "why": "Key idea — Find the increase first, then add it to the original number.\nStep 1 — 60% of 250 = (60 × 250)/100.\nStep 2 — Cancel a factor of 10 from 60 and 100, then another factor of 10 from 250 and the remaining 10. This leaves 6 × 25 = 150.\nStep 3 — 150 + 250 = 400.\nCheck — The difference is 150, which is 60% of 250.\nWatch out — 150 is only the increase. The question asks for the final number.\nAnswer: 400",
+      "cite": "Original practice variation of the user-provided teacher screenshots"
+    },
+    {
+      "id": "num-378",
+      "area": "numerical",
+      "topic": "Algebra",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "distribute",
+      "q": "Solve for a: 5a – 2 (a-4) = 20?",
+      "choices": [
+        "4",
+        "9.33",
+        "1.71",
+        "2",
+        "12"
+      ],
+      "answer": 0,
+      "why": "Key idea — Distribute −2 to both terms in the parentheses.\nStep 1 — 5a − 2a + 8 = 20, because −2 × a = −2a and −2 × (−4) = +8.\nStep 2 — Combine like terms: 3a + 8 = 20.\nStep 3 — Move +8 across the equals sign: 3a = 20 − 8 = 12.\nStep 4 — Divide both sides by 3: (~~3~~a)/~~3~~ = 12/3, so a = 4.\nCheck — 5 × 4 − 2 × (4 − 4) = 20 ✓.\nWatch out — Multiplying two negative numbers gives +8.\nAnswer: 4",
+      "cite": "User-provided teacher screenshot Screenshot_20261218_191438.jpg · exact question copy",
+      "screenshot": "Screenshot_20261218_191438.jpg"
+    },
+    {
+      "id": "num-379",
+      "area": "numerical",
+      "topic": "Percent",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "percent-increase",
+      "q": "The price increased from 500 to 600. What is the percent increase?",
+      "choices": [
+        "10%",
+        "15%",
+        "20%",
+        "25%",
+        "30%"
+      ],
+      "answer": 2,
+      "why": "Key idea — Percentage increase = increase ÷ ORIGINAL value × 100%.\nStep 1 — 600 − 500 = 100.\nStep 2 — Divide by the original: 100/500. Both numbers end in zero, so cancel a factor of 10 to get 10/50.\nStep 3 — Reduce to 1/5 = 0.2.\nStep 4 — 0.2 × 100% = 20%.\nCheck — 20% of 500 is 100; adding it gives 600.\nWatch out — Use 500, the starting value, as the denominator.\nAnswer: 20%",
+      "cite": "User-provided teacher screenshot Screenshot_20261218_191502.jpg · exact question copy",
+      "screenshot": "Screenshot_20261218_191502.jpg"
+    },
+    {
+      "id": "num-380",
+      "area": "numerical",
+      "topic": "Percent",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "percent-increase",
+      "q": "The number of employees in a company increased from 250 to 300. What is the percentage increase?",
+      "choices": [
+        "15%",
+        "18%",
+        "20%",
+        "25%",
+        "30%"
+      ],
+      "answer": 2,
+      "why": "Key idea — Percentage increase = increase ÷ ORIGINAL value × 100%.\nStep 1 — 300 − 250 = 50.\nStep 2 — Divide by the original: 50/250. Both numbers end in zero, so cancel a factor of 10 to get 5/25.\nStep 3 — Reduce to 1/5 = 0.2.\nStep 4 — 0.2 × 100% = 20%.\nCheck — 20% of 250 is 50; adding it gives 300.\nWatch out — Use 250, the starting value, as the denominator.\nAnswer: 20%",
+      "cite": "User-provided teacher screenshot Screenshot_20261218_191651.jpg; Screenshot_20261218_191423.jpg · exact question copy",
+      "screenshot": "Screenshot_20261218_191651.jpg; Screenshot_20261218_191423.jpg"
+    },
+    {
+      "id": "num-381",
+      "area": "numerical",
+      "topic": "Percent",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "percent-increase",
+      "q": "The price increased from 400 to 500. What is the percent increase?",
+      "choices": [
+        "25%",
+        "10%",
+        "15%",
+        "20%",
+        "35%"
+      ],
+      "answer": 0,
+      "why": "Key idea — Percentage increase = increase ÷ ORIGINAL value × 100%.\nStep 1 — 500 − 400 = 100.\nStep 2 — Divide by the original: 100/400. Both numbers end in zero, so cancel a factor of 10 to get 10/40.\nStep 3 — Reduce to 1/4 = 0.25.\nStep 4 — 0.25 × 100% = 25%.\nCheck — 25% of 400 is 100; adding it gives 500.\nWatch out — Use 400, the starting value, as the denominator.\nAnswer: 25%",
+      "cite": "Original practice variation of the user-provided teacher screenshots"
+    },
+    {
+      "id": "num-382",
+      "area": "numerical",
+      "topic": "Percent",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "percent-increase",
+      "q": "The price increased from 800 to 1000. What is the percent increase?",
+      "choices": [
+        "25%",
+        "10%",
+        "15%",
+        "20%",
+        "35%"
+      ],
+      "answer": 0,
+      "why": "Key idea — Percentage increase = increase ÷ ORIGINAL value × 100%.\nStep 1 — 1000 − 800 = 200.\nStep 2 — Divide by the original: 200/800. Both numbers end in zero, so cancel a factor of 10 to get 20/80.\nStep 3 — Reduce to 1/4 = 0.25.\nStep 4 — 0.25 × 100% = 25%.\nCheck — 25% of 800 is 200; adding it gives 1000.\nWatch out — Use 800, the starting value, as the denominator.\nAnswer: 25%",
+      "cite": "Original practice variation of the user-provided teacher screenshots"
+    },
+    {
+      "id": "num-383",
+      "area": "numerical",
+      "topic": "Percent",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "percent-increase",
+      "q": "The number of employees in a company increased from 200 to 260. What is the percentage increase?",
+      "choices": [
+        "30%",
+        "10%",
+        "15%",
+        "20%",
+        "35%"
+      ],
+      "answer": 0,
+      "why": "Key idea — Percentage increase = increase ÷ ORIGINAL value × 100%.\nStep 1 — 260 − 200 = 60.\nStep 2 — Divide by the original: 60/200. Both numbers end in zero, so cancel a factor of 10 to get 6/20.\nStep 3 — Reduce to 3/10 = 0.3.\nStep 4 — 0.3 × 100% = 30%.\nCheck — 30% of 200 is 60; adding it gives 260.\nWatch out — Use 200, the starting value, as the denominator.\nAnswer: 30%",
+      "cite": "Original practice variation of the user-provided teacher screenshots"
+    }
+  ]
+}
