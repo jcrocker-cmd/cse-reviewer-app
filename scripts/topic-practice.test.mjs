@@ -23,14 +23,22 @@ function page(storage=new Map()) {
 
 test("all active questions have usable topic groups, including book categories",()=>{
   const p=page(),t=p.CSE_PRACTICE;
-  assert.equal(bank.length,1593);
+  assert.equal(bank.length,1645);
   for(const q of bank)assert.ok(t.topic(q),q.id);
   const numeric=t.groups(bank,"numerical");
-  assert.equal(numeric.Fractions.length,33);
+  assert.equal(numeric.Fractions.length,40);
   assert.equal(numeric.Decimals.length,6);
   assert.equal(numeric["Work problems"].length,40);
   const verbal=t.groups(bank,"verbal_en");
   assert.ok(verbal.Synonyms.length>0);
+  for (const [label, count] of [["Prepositions of Time",9],["Prepositions of Place",8],["Prepositions of Movement",8]]) {
+    assert.equal(verbal[label].length,count);
+    // Match the API shape: subarea is not stored in D1.
+    const apiBank=bank.map(({subarea,...q})=>q);
+    const selected=t.select(apiBank,"verbal_en",[label],count);
+    assert.equal(selected.length,count);
+    assert.ok(selected.every(q=>q.practiceTopic===label));
+  }
   assert.ok(verbal.Antonyms.length>0);
   assert.ok(verbal["Grammar / Correct usage"].some(q=>q.id==="en2-050"));
   assert.equal(t.topic(bank.find(q=>q.id==="ip-an-021")),"Single-word analogy");

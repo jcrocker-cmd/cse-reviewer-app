@@ -213,3 +213,20 @@ so its explanation uses the product-and-sum method with expansion as a check.
 Content verification: node --test scripts/screenshot-batch.test.mjs
 This independently solves all 50 questions, checks distractors, checks the nine
 transcriptions, and verifies stacked algebraic fractions.
+
+## Combined math and prepositions batch
+
+Added 25 English questions in seeds/verbal-en-03.json: 9 time examples adapted
+from John's screenshots, 8 original place questions, and 8 original movement
+questions. Answer slides become fill-in-the-blank questions; screenshot sentences
+are preserved and additional distractors are original. Each topic is independently
+selectable in topic practice. All questions include a rule and completed sentence.
+Validation: node --test scripts/prepositions.test.mjs scripts/topic-practice.test.mjs
+
+The combined batch contains 52 questions: 27 numerical in numerical-09.json
+and 25 English in verbal-en-03.json. Numerical additions: 8 percentage-of-a-fraction,
+7 fraction-of-a-whole, 4 percentage-of-a-whole, and 8 repeated-letter permutations.
+Each math explanation has numbered steps and common mistakes. Grammar explanations
+cover the clue, rule, each of five choices, usage examples, and when not to use the
+correct preposition. Active bank after importing both sets: 1,645 questions.
+Validation also includes scripts/combined-batch.test.mjs.

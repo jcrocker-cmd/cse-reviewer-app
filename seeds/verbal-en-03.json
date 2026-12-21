@@ -1,0 +1,439 @@
+{
+  "source": "Teacher screenshot time examples and original place/movement practice",
+  "questions": [
+    {
+      "id": "en3-001",
+      "area": "verbal_en",
+      "topic": "Prepositions of Time",
+      "practiceType": "prepositions-time",
+      "q": "The contest is ______ Saturday.",
+      "choices": [
+        "at",
+        "on",
+        "in",
+        "into",
+        "onto"
+      ],
+      "answer": 1,
+      "why": "Step 1 — Identify the clue. “Saturday” names a day of the week.\nStep 2 — Apply the rule. Use on with a day of the week, such as Saturday.\nStep 3 — Check each choice:\n• at — Incorrect here. Use at for a specific point: at the entrance (place) or at noon (time). “Saturday” is a day of the week, rather than a clock time or the expressions noon, midnight, or night.\n• on — Correct. Use on with a day of the week, such as Saturday.\n• in — Incorrect here. Use in for an enclosed space, such as in a drawer, or for months, years, seasons, and general parts of the day. “Saturday” is a day of the week; this sentence needs on, not the general-period use of in.\n• into — Incorrect here. Use into for movement from outside to inside, such as walk into a room. It can also describe continuation into a later period, as in work into the evening. This sentence simply states when something happens; it does not describe entering a space or continuing into a later period.\n• onto — Incorrect here. Use onto for movement to a surface, such as jump onto a platform. No movement onto a surface is described; the blank introduces a time expression.\nWhen to use on — Use on for contact with a surface, such as on the table, or for days and dates, such as on Monday.\nWhen not to use it — Do not use on for a year or month (in 2020, in July), a specific clock time (at noon), or an enclosed location (in a drawer).\nCompleted sentence — The contest is on Saturday.\nAnswer: on",
+      "cite": "Adapted to a blank from user-provided teacher screenshot Screenshot_20261219_202834.jpg; added distractors are original.",
+      "screenshot": "Screenshot_20261219_202834.jpg"
+    },
+    {
+      "id": "en3-002",
+      "area": "verbal_en",
+      "topic": "Prepositions of Time",
+      "practiceType": "prepositions-time",
+      "q": "She graduated ______ 2020.",
+      "choices": [
+        "at",
+        "on",
+        "in",
+        "into",
+        "onto"
+      ],
+      "answer": 2,
+      "why": "Step 1 — Identify the clue. “2020” names a year.\nStep 2 — Apply the rule. Use in with a year, such as 2020.\nStep 3 — Check each choice:\n• at — Incorrect here. Use at for a specific point: at the entrance (place) or at noon (time). “2020” is a year, rather than a clock time or the expressions noon, midnight, or night.\n• on — Incorrect here. Use on for contact with a surface, such as on the table, or for days and dates, such as on Monday. “2020” is a year, rather than a particular day or date. We can say on Monday morning, but use in the morning when no particular day is specified.\n• in — Correct. Use in with a year, such as 2020.\n• into — Incorrect here. Use into for movement from outside to inside, such as walk into a room. It can also describe continuation into a later period, as in work into the evening. This sentence simply states when something happens; it does not describe entering a space or continuing into a later period.\n• onto — Incorrect here. Use onto for movement to a surface, such as jump onto a platform. No movement onto a surface is described; the blank introduces a time expression.\nWhen to use in — Use in for an enclosed space, such as in a drawer, or for months, years, seasons, and general parts of the day.\nWhen not to use it — Do not use in for a named day (on Saturday) or noon (at noon). For movement from outside to inside, into is more specific.\nCompleted sentence — She graduated in 2020.\nAnswer: in",
+      "cite": "Adapted to a blank from user-provided teacher screenshot Screenshot_20261219_203007.jpg; added distractors are original.",
+      "screenshot": "Screenshot_20261219_203007.jpg"
+    },
+    {
+      "id": "en3-003",
+      "area": "verbal_en",
+      "topic": "Prepositions of Time",
+      "practiceType": "prepositions-time",
+      "q": "He exercises ______ the morning.",
+      "choices": [
+        "at",
+        "on",
+        "in",
+        "into",
+        "onto"
+      ],
+      "answer": 2,
+      "why": "Step 1 — Identify the clue. “the morning” names a general part of the day.\nStep 2 — Apply the rule. Use in with general parts of the day: in the morning, in the afternoon, and in the evening.\nStep 3 — Check each choice:\n• at — Incorrect here. Use at for a specific point: at the entrance (place) or at noon (time). “the morning” is a general part of the day, rather than a clock time or the expressions noon, midnight, or night.\n• on — Incorrect here. Use on for contact with a surface, such as on the table, or for days and dates, such as on Monday. “the morning” is a general part of the day, rather than a particular day or date. We can say on Monday morning, but use in the morning when no particular day is specified.\n• in — Correct. Use in with general parts of the day: in the morning, in the afternoon, and in the evening.\n• into — Incorrect here. Use into for movement from outside to inside, such as walk into a room. It can also describe continuation into a later period, as in work into the evening. This sentence simply states when something happens; it does not describe entering a space or continuing into a later period.\n• onto — Incorrect here. Use onto for movement to a surface, such as jump onto a platform. No movement onto a surface is described; the blank introduces a time expression.\nWhen to use in — Use in for an enclosed space, such as in a drawer, or for months, years, seasons, and general parts of the day.\nWhen not to use it — Do not use in for a named day (on Saturday) or noon (at noon). For movement from outside to inside, into is more specific.\nCompleted sentence — He exercises in the morning.\nAnswer: in",
+      "cite": "Adapted to a blank from user-provided teacher screenshot Screenshot_20261219_203017.jpg; added distractors are original.",
+      "screenshot": "Screenshot_20261219_203017.jpg"
+    },
+    {
+      "id": "en3-004",
+      "area": "verbal_en",
+      "topic": "Prepositions of Time",
+      "practiceType": "prepositions-time",
+      "q": "It rains a lot ______ July.",
+      "choices": [
+        "at",
+        "on",
+        "in",
+        "into",
+        "onto"
+      ],
+      "answer": 2,
+      "why": "Step 1 — Identify the clue. “July” names a month.\nStep 2 — Apply the rule. Use in with a month, such as July.\nStep 3 — Check each choice:\n• at — Incorrect here. Use at for a specific point: at the entrance (place) or at noon (time). “July” is a month, rather than a clock time or the expressions noon, midnight, or night.\n• on — Incorrect here. Use on for contact with a surface, such as on the table, or for days and dates, such as on Monday. “July” is a month, rather than a particular day or date. We can say on Monday morning, but use in the morning when no particular day is specified.\n• in — Correct. Use in with a month, such as July.\n• into — Incorrect here. Use into for movement from outside to inside, such as walk into a room. It can also describe continuation into a later period, as in work into the evening. This sentence simply states when something happens; it does not describe entering a space or continuing into a later period.\n• onto — Incorrect here. Use onto for movement to a surface, such as jump onto a platform. No movement onto a surface is described; the blank introduces a time expression.\nWhen to use in — Use in for an enclosed space, such as in a drawer, or for months, years, seasons, and general parts of the day.\nWhen not to use it — Do not use in for a named day (on Saturday) or noon (at noon). For movement from outside to inside, into is more specific.\nCompleted sentence — It rains a lot in July.\nAnswer: in",
+      "cite": "Adapted to a blank from user-provided teacher screenshot Screenshot_20261219_203058.jpg; added distractors are original.",
+      "screenshot": "Screenshot_20261219_203058.jpg"
+    },
+    {
+      "id": "en3-005",
+      "area": "verbal_en",
+      "topic": "Prepositions of Time",
+      "practiceType": "prepositions-time",
+      "q": "The clinic closes ______ noon.",
+      "choices": [
+        "at",
+        "on",
+        "in",
+        "into",
+        "onto"
+      ],
+      "answer": 0,
+      "why": "Step 1 — Identify the clue. “noon” names a specific time.\nStep 2 — Apply the rule. Use at with a specific time, including noon and midnight.\nStep 3 — Check each choice:\n• at — Correct. Use at with a specific time, including noon and midnight.\n• on — Incorrect here. Use on for contact with a surface, such as on the table, or for days and dates, such as on Monday. “noon” is a specific time, rather than a particular day or date. We can say on Monday morning, but use in the morning when no particular day is specified.\n• in — Incorrect here. Use in for an enclosed space, such as in a drawer, or for months, years, seasons, and general parts of the day. “noon” is a specific time; this sentence needs at, not the general-period use of in.\n• into — Incorrect here. Use into for movement from outside to inside, such as walk into a room. It can also describe continuation into a later period, as in work into the evening. This sentence simply states when something happens; it does not describe entering a space or continuing into a later period.\n• onto — Incorrect here. Use onto for movement to a surface, such as jump onto a platform. No movement onto a surface is described; the blank introduces a time expression.\nWhen to use at — Use at for a specific point: at the entrance (place) or at noon (time).\nWhen not to use it — Do not use at for a month or year (in July, in 2020) or a day (on Saturday). For movement into a place, use into instead.\nCompleted sentence — The clinic closes at noon.\nAnswer: at",
+      "cite": "Adapted to a blank from user-provided teacher screenshot Screenshot_20261219_203139.jpg; added distractors are original.",
+      "screenshot": "Screenshot_20261219_203139.jpg"
+    },
+    {
+      "id": "en3-006",
+      "area": "verbal_en",
+      "topic": "Prepositions of Time",
+      "practiceType": "prepositions-time",
+      "q": "The company started ______ 1995.",
+      "choices": [
+        "at",
+        "on",
+        "in",
+        "into",
+        "onto"
+      ],
+      "answer": 2,
+      "why": "Step 1 — Identify the clue. “1995” names a year.\nStep 2 — Apply the rule. Use in with a year, such as 1995.\nStep 3 — Check each choice:\n• at — Incorrect here. Use at for a specific point: at the entrance (place) or at noon (time). “1995” is a year, rather than a clock time or the expressions noon, midnight, or night.\n• on — Incorrect here. Use on for contact with a surface, such as on the table, or for days and dates, such as on Monday. “1995” is a year, rather than a particular day or date. We can say on Monday morning, but use in the morning when no particular day is specified.\n• in — Correct. Use in with a year, such as 1995.\n• into — Incorrect here. Use into for movement from outside to inside, such as walk into a room. It can also describe continuation into a later period, as in work into the evening. This sentence simply states when something happens; it does not describe entering a space or continuing into a later period.\n• onto — Incorrect here. Use onto for movement to a surface, such as jump onto a platform. No movement onto a surface is described; the blank introduces a time expression.\nWhen to use in — Use in for an enclosed space, such as in a drawer, or for months, years, seasons, and general parts of the day.\nWhen not to use it — Do not use in for a named day (on Saturday) or noon (at noon). For movement from outside to inside, into is more specific.\nCompleted sentence — The company started in 1995.\nAnswer: in",
+      "cite": "Adapted to a blank from user-provided teacher screenshot Screenshot_20261219_203226.jpg; added distractors are original.",
+      "screenshot": "Screenshot_20261219_203226.jpg"
+    },
+    {
+      "id": "en3-007",
+      "area": "verbal_en",
+      "topic": "Prepositions of Time",
+      "practiceType": "prepositions-time",
+      "q": "Rent is due ______ the 5th.",
+      "choices": [
+        "at",
+        "on",
+        "in",
+        "into",
+        "onto"
+      ],
+      "answer": 1,
+      "why": "Step 1 — Identify the clue. “the 5th” names a specific date.\nStep 2 — Apply the rule. Use on with a particular date. The 5th means the fifth day of the month.\nStep 3 — Check each choice:\n• at — Incorrect here. Use at for a specific point: at the entrance (place) or at noon (time). “the 5th” is a specific date, rather than a clock time or the expressions noon, midnight, or night.\n• on — Correct. Use on with a particular date. The 5th means the fifth day of the month.\n• in — Incorrect here. Use in for an enclosed space, such as in a drawer, or for months, years, seasons, and general parts of the day. “the 5th” is a specific date; this sentence needs on, not the general-period use of in.\n• into — Incorrect here. Use into for movement from outside to inside, such as walk into a room. It can also describe continuation into a later period, as in work into the evening. This sentence simply states when something happens; it does not describe entering a space or continuing into a later period.\n• onto — Incorrect here. Use onto for movement to a surface, such as jump onto a platform. No movement onto a surface is described; the blank introduces a time expression.\nWhen to use on — Use on for contact with a surface, such as on the table, or for days and dates, such as on Monday.\nWhen not to use it — Do not use on for a year or month (in 2020, in July), a specific clock time (at noon), or an enclosed location (in a drawer).\nCompleted sentence — Rent is due on the 5th.\nAnswer: on",
+      "cite": "Adapted to a blank from user-provided teacher screenshot Screenshot_20261219_203255.jpg; added distractors are original.",
+      "screenshot": "Screenshot_20261219_203255.jpg"
+    },
+    {
+      "id": "en3-008",
+      "area": "verbal_en",
+      "topic": "Prepositions of Time",
+      "practiceType": "prepositions-time",
+      "q": "We go to the beach ______ summer.",
+      "choices": [
+        "at",
+        "on",
+        "in",
+        "into",
+        "onto"
+      ],
+      "answer": 2,
+      "why": "Step 1 — Identify the clue. “summer” names a season.\nStep 2 — Apply the rule. Use in with a season, such as summer.\nStep 3 — Check each choice:\n• at — Incorrect here. Use at for a specific point: at the entrance (place) or at noon (time). “summer” is a season, rather than a clock time or the expressions noon, midnight, or night.\n• on — Incorrect here. Use on for contact with a surface, such as on the table, or for days and dates, such as on Monday. “summer” is a season, rather than a particular day or date. We can say on Monday morning, but use in the morning when no particular day is specified.\n• in — Correct. Use in with a season, such as summer.\n• into — Incorrect here. Use into for movement from outside to inside, such as walk into a room. It can also describe continuation into a later period, as in work into the evening. This sentence simply states when something happens; it does not describe entering a space or continuing into a later period.\n• onto — Incorrect here. Use onto for movement to a surface, such as jump onto a platform. No movement onto a surface is described; the blank introduces a time expression.\nWhen to use in — Use in for an enclosed space, such as in a drawer, or for months, years, seasons, and general parts of the day.\nWhen not to use it — Do not use in for a named day (on Saturday) or noon (at noon). For movement from outside to inside, into is more specific.\nCompleted sentence — We go to the beach in summer.\nAnswer: in",
+      "cite": "Adapted to a blank from user-provided teacher screenshot Screenshot_20261219_203310.jpg; added distractors are original.",
+      "screenshot": "Screenshot_20261219_203310.jpg"
+    },
+    {
+      "id": "en3-009",
+      "area": "verbal_en",
+      "topic": "Prepositions of Time",
+      "practiceType": "prepositions-time",
+      "q": "It is cooler ______ the evening.",
+      "choices": [
+        "at",
+        "on",
+        "in",
+        "into",
+        "onto"
+      ],
+      "answer": 2,
+      "why": "Step 1 — Identify the clue. “the evening” names a general part of the day.\nStep 2 — Apply the rule. Use in with the evening. Contrast this with the usual expression at night.\nStep 3 — Check each choice:\n• at — Incorrect here. Use at for a specific point: at the entrance (place) or at noon (time). “the evening” is a general part of the day, rather than a clock time or the expressions noon, midnight, or night.\n• on — Incorrect here. Use on for contact with a surface, such as on the table, or for days and dates, such as on Monday. “the evening” is a general part of the day, rather than a particular day or date. We can say on Monday morning, but use in the morning when no particular day is specified.\n• in — Correct. Use in with the evening. Contrast this with the usual expression at night.\n• into — Incorrect here. Use into for movement from outside to inside, such as walk into a room. It can also describe continuation into a later period, as in work into the evening. This sentence simply states when something happens; it does not describe entering a space or continuing into a later period.\n• onto — Incorrect here. Use onto for movement to a surface, such as jump onto a platform. No movement onto a surface is described; the blank introduces a time expression.\nWhen to use in — Use in for an enclosed space, such as in a drawer, or for months, years, seasons, and general parts of the day.\nWhen not to use it — Do not use in for a named day (on Saturday) or noon (at noon). For movement from outside to inside, into is more specific.\nCompleted sentence — It is cooler in the evening.\nAnswer: in",
+      "cite": "Adapted to a blank from user-provided teacher screenshot Screenshot_20261219_203331.jpg; added distractors are original.",
+      "screenshot": "Screenshot_20261219_203331.jpg"
+    },
+    {
+      "id": "en3-010",
+      "area": "verbal_en",
+      "topic": "Prepositions of Place",
+      "practiceType": "prepositions-place",
+      "q": "The socks are hidden ______ the bed, resting on the floor beneath it.",
+      "choices": [
+        "under",
+        "above",
+        "on",
+        "beside",
+        "behind"
+      ],
+      "answer": 0,
+      "why": "Step 1 — Identify the clue. Under means in a lower position beneath something. The clue beneath it places the socks under the bed.\nStep 2 — Apply the rule. Under means in a lower position beneath something. The clue beneath it places the socks under the bed.\nStep 3 — Check each choice:\n• under — Correct. Under means in a lower position beneath something. The clue beneath it places the socks under the bed.\n• above — Incorrect here. Use above for a higher position, such as above a doorway. The socks are beneath the bed, not higher than it.\n• on — Incorrect here. Use on for contact with a surface, such as on the table, or for days and dates, such as on Monday. The socks rest on the floor beneath the bed, not on its upper surface.\n• beside — Incorrect here. Use beside to mean next to, such as beside a desk. Beside would place the socks next to the bed, not beneath it.\n• behind — Incorrect here. Use behind for a position at the back, such as behind a house. Behind describes the rear side, not the stated position beneath the bed.\nWhen to use under — Use under for a position beneath something, such as under a bed.\nWhen not to use it — Do not use under for a higher position (above) or contact with an upper surface (on).\nCompleted sentence — The socks are hidden under the bed, resting on the floor beneath it.\nAnswer: under",
+      "cite": "Original grammar practice: prepositions of place"
+    },
+    {
+      "id": "en3-011",
+      "area": "verbal_en",
+      "topic": "Prepositions of Place",
+      "practiceType": "prepositions-place",
+      "q": "The book is lying ______ the table, touching its upper surface.",
+      "choices": [
+        "under",
+        "on",
+        "inside",
+        "behind",
+        "beside"
+      ],
+      "answer": 1,
+      "why": "Step 1 — Identify the clue. On describes contact with a surface. The book touches the top of the table.\nStep 2 — Apply the rule. On describes contact with a surface. The book touches the top of the table.\nStep 3 — Check each choice:\n• under — Incorrect here. Use under for a position beneath something, such as under a bed. The book touches the upper surface, not the space beneath the table.\n• on — Correct. On describes contact with a surface. The book touches the top of the table.\n• inside — Incorrect here. Use inside for a position within an enclosed space, such as inside a box. The sentence places the book on the surface, not in an enclosed part of the table.\n• behind — Incorrect here. Use behind for a position at the back, such as behind a house. The sentence describes contact with the upper surface, not the rear side.\n• beside — Incorrect here. Use beside to mean next to, such as beside a desk. Beside means next to the table; it does not express contact with its upper surface.\nWhen to use on — Use on for contact with a surface, such as on the table, or for days and dates, such as on Monday.\nWhen not to use it — Do not use on for a year or month (in 2020, in July), a specific clock time (at noon), or an enclosed location (in a drawer).\nCompleted sentence — The book is lying on the table, touching its upper surface.\nAnswer: on",
+      "cite": "Original grammar practice: prepositions of place"
+    },
+    {
+      "id": "en3-012",
+      "area": "verbal_en",
+      "topic": "Prepositions of Place",
+      "practiceType": "prepositions-place",
+      "q": "The keys are ______ the closed drawer, completely enclosed by it.",
+      "choices": [
+        "above",
+        "under",
+        "in",
+        "beside",
+        "behind"
+      ],
+      "answer": 2,
+      "why": "Step 1 — Identify the clue. In means inside an enclosed space. The closed drawer contains the keys.\nStep 2 — Apply the rule. In means inside an enclosed space. The closed drawer contains the keys.\nStep 3 — Check each choice:\n• above — Incorrect here. Use above for a higher position, such as above a doorway. The keys are enclosed by the drawer, not higher than it.\n• under — Incorrect here. Use under for a position beneath something, such as under a bed. The keys are inside the drawer, not beneath it.\n• in — Correct. In means inside an enclosed space. The closed drawer contains the keys.\n• beside — Incorrect here. Use beside to mean next to, such as beside a desk. The keys are enclosed, not next to the drawer.\n• behind — Incorrect here. Use behind for a position at the back, such as behind a house. Behind places the keys at the back of the drawer rather than enclosed within it.\nWhen to use in — Use in for an enclosed space, such as in a drawer, or for months, years, seasons, and general parts of the day.\nWhen not to use it — Do not use in for a named day (on Saturday) or noon (at noon). For movement from outside to inside, into is more specific.\nCompleted sentence — The keys are in the closed drawer, completely enclosed by it.\nAnswer: in",
+      "cite": "Original grammar practice: prepositions of place"
+    },
+    {
+      "id": "en3-013",
+      "area": "verbal_en",
+      "topic": "Prepositions of Place",
+      "practiceType": "prepositions-place",
+      "q": "The clock hangs directly ______ the doorway, higher than its top edge.",
+      "choices": [
+        "below",
+        "inside",
+        "beside",
+        "above",
+        "behind"
+      ],
+      "answer": 3,
+      "why": "Step 1 — Identify the clue. Above means at a higher level. The clock is higher than the top of the doorway.\nStep 2 — Apply the rule. Above means at a higher level. The clock is higher than the top of the doorway.\nStep 3 — Check each choice:\n• below — Incorrect here. Use below for a lower position, such as below a window. Below is the opposite of the stated higher position.\n• inside — Incorrect here. Use inside for a position within an enclosed space, such as inside a box. The clock is higher than the doorway, not within it.\n• beside — Incorrect here. Use beside to mean next to, such as beside a desk. Beside means next to it; the clue says directly higher than it.\n• above — Correct. Above means at a higher level. The clock is higher than the top of the doorway.\n• behind — Incorrect here. Use behind for a position at the back, such as behind a house. Behind means at the back; it does not express the stated higher position.\nWhen to use above — Use above for a higher position, such as above a doorway.\nWhen not to use it — Do not use above for a lower position (below/under) or simply being next to something (beside).\nCompleted sentence — The clock hangs directly above the doorway, higher than its top edge.\nAnswer: above",
+      "cite": "Original grammar practice: prepositions of place"
+    },
+    {
+      "id": "en3-014",
+      "area": "verbal_en",
+      "topic": "Prepositions of Place",
+      "practiceType": "prepositions-place",
+      "q": "The pharmacy is ______ the bank and the bakery, with one building on each side.",
+      "choices": [
+        "under",
+        "above",
+        "inside",
+        "behind",
+        "between"
+      ],
+      "answer": 4,
+      "why": "Step 1 — Identify the clue. Between places something in the space separating two named things: the bank and the bakery.\nStep 2 — Apply the rule. Between places something in the space separating two named things: the bank and the bakery.\nStep 3 — Check each choice:\n• under — Incorrect here. Use under for a position beneath something, such as under a bed. The pharmacy is in the gap between the buildings, not beneath them.\n• above — Incorrect here. Use above for a higher position, such as above a doorway. The buildings are on either side, not below the pharmacy.\n• inside — Incorrect here. Use inside for a position within an enclosed space, such as inside a box. The pharmacy is not described as enclosed within either building.\n• behind — Incorrect here. Use behind for a position at the back, such as behind a house. Behind would place it at the rear; one building on each side instead indicates between.\n• between — Correct. Between places something in the space separating two named things: the bank and the bakery.\nWhen to use between — Use between for the space separating distinct things, such as between the bank and the bakery.\nWhen not to use it — Do not use between to describe being inside one object or simply behind it. Here it identifies the space separating the two named buildings.\nCompleted sentence — The pharmacy is between the bank and the bakery, with one building on each side.\nAnswer: between",
+      "cite": "Original grammar practice: prepositions of place"
+    },
+    {
+      "id": "en3-015",
+      "area": "verbal_en",
+      "topic": "Prepositions of Place",
+      "practiceType": "prepositions-place",
+      "q": "The bicycle is parked ______ the house, on its rear side.",
+      "choices": [
+        "behind",
+        "inside",
+        "above",
+        "under",
+        "in front of"
+      ],
+      "answer": 0,
+      "why": "Step 1 — Identify the clue. Behind means at the back. The clue rear side identifies the position.\nStep 2 — Apply the rule. Behind means at the back. The clue rear side identifies the position.\nStep 3 — Check each choice:\n• behind — Correct. Behind means at the back. The clue rear side identifies the position.\n• inside — Incorrect here. Use inside for a position within an enclosed space, such as inside a box. The bicycle is on the rear side of the house, not inside it.\n• above — Incorrect here. Use above for a higher position, such as above a doorway. Above would put it higher than the house, not at its rear.\n• under — Incorrect here. Use under for a position beneath something, such as under a bed. Under would put it beneath the house, not at its rear.\n• in front of — Incorrect here. Use in front of for a position on the front side, such as in front of a house. The front side is the opposite of the rear side stated.\nWhen to use behind — Use behind for a position at the back, such as behind a house.\nWhen not to use it — Do not use behind for the front side (in front of) or the left/right side (beside).\nCompleted sentence — The bicycle is parked behind the house, on its rear side.\nAnswer: behind",
+      "cite": "Original grammar practice: prepositions of place"
+    },
+    {
+      "id": "en3-016",
+      "area": "verbal_en",
+      "topic": "Prepositions of Place",
+      "practiceType": "prepositions-place",
+      "q": "The chair is ______ the desk, directly next to its left side.",
+      "choices": [
+        "above",
+        "beside",
+        "under",
+        "inside",
+        "behind"
+      ],
+      "answer": 1,
+      "why": "Step 1 — Identify the clue. Beside means next to. The chair is next to the left side of the desk.\nStep 2 — Apply the rule. Beside means next to. The chair is next to the left side of the desk.\nStep 3 — Check each choice:\n• above — Incorrect here. Use above for a higher position, such as above a doorway. The chair is next to the left side, not higher than the desk.\n• beside — Correct. Beside means next to. The chair is next to the left side of the desk.\n• under — Incorrect here. Use under for a position beneath something, such as under a bed. The chair is next to the desk, not beneath it.\n• inside — Incorrect here. Use inside for a position within an enclosed space, such as inside a box. The chair is next to the desk, not enclosed within it.\n• behind — Incorrect here. Use behind for a position at the back, such as behind a house. The clue identifies the left side, not the rear side.\nWhen to use beside — Use beside to mean next to, such as beside a desk.\nWhen not to use it — Do not use beside for a position beneath (under), above, or inside an object.\nCompleted sentence — The chair is beside the desk, directly next to its left side.\nAnswer: beside",
+      "cite": "Original grammar practice: prepositions of place"
+    },
+    {
+      "id": "en3-017",
+      "area": "verbal_en",
+      "topic": "Prepositions of Place",
+      "practiceType": "prepositions-place",
+      "q": "Please meet me ______ the entrance to the museum.",
+      "choices": [
+        "into",
+        "onto",
+        "at",
+        "through",
+        "across"
+      ],
+      "answer": 2,
+      "why": "Step 1 — Identify the clue. At identifies a meeting point or location. Into, onto, through, and across express movement and do not fit this request to meet at a point.\nStep 2 — Apply the rule. At identifies a meeting point or location. Into, onto, through, and across express movement and do not fit this request to meet at a point.\nStep 3 — Check each choice:\n• into — Incorrect here. Use into for movement from outside to inside, such as walk into a room. It can also describe continuation into a later period, as in work into the evening. The sentence specifies where to meet, not movement into an enclosed space.\n• onto — Incorrect here. Use onto for movement to a surface, such as jump onto a platform. The entrance is a meeting point here, not a surface to move onto.\n• at — Correct. At identifies a meeting point or location. Into, onto, through, and across express movement and do not fit this request to meet at a point.\n• through — Incorrect here. Use through for a path inside something and out the other side, such as through a tunnel. Passing through an entrance is movement; the request specifies a meeting location.\n• across — Incorrect here. Use across for movement from one side to the other, such as across a road. Crossing an entrance is a path, not the stated meeting point.\nWhen to use at — Use at for a specific point: at the entrance (place) or at noon (time).\nWhen not to use it — Do not use at for a month or year (in July, in 2020) or a day (on Saturday). For movement into a place, use into instead.\nCompleted sentence — Please meet me at the entrance to the museum.\nAnswer: at",
+      "cite": "Original grammar practice: prepositions of place"
+    },
+    {
+      "id": "en3-018",
+      "area": "verbal_en",
+      "topic": "Prepositions of Movement",
+      "practiceType": "prepositions-movement",
+      "q": "She walked ______ the room from the hallway and remained inside.",
+      "choices": [
+        "into",
+        "out of",
+        "away from",
+        "past",
+        "around"
+      ],
+      "answer": 0,
+      "why": "Step 1 — Identify the clue. Into expresses movement from outside to inside. She starts in the hallway and ends inside the room.\nStep 2 — Apply the rule. Into expresses movement from outside to inside. She starts in the hallway and ends inside the room.\nStep 3 — Check each choice:\n• into — Correct. Into expresses movement from outside to inside. She starts in the hallway and ends inside the room.\n• out of — Incorrect here. Use out of for movement from inside to outside, such as out of a room. Out of would mean leaving the room, the opposite of ending inside it.\n• away from — Incorrect here. Use away from for movement that increases the distance from something. Away from means getting farther from the room, not entering it.\n• past — Incorrect here. Use past for movement beyond a reference point, such as walk past a shop. Past means going beyond the room without expressing entry; the sentence says she remained inside.\n• around — Incorrect here. Use around for a route surrounding or avoiding something, such as around a building. Around would describe a route surrounding the room rather than entering it.\nWhen to use into — Use into for movement from outside to inside, such as walk into a room. It can also describe continuation into a later period, as in work into the evening.\nWhen not to use it — Do not use into for a stationary location (in) or an exit (out of).\nCompleted sentence — She walked into the room from the hallway and remained inside.\nAnswer: into",
+      "cite": "Original grammar practice: prepositions of movement"
+    },
+    {
+      "id": "en3-019",
+      "area": "verbal_en",
+      "topic": "Prepositions of Movement",
+      "practiceType": "prepositions-movement",
+      "q": "He stepped ______ the house and stood outside on the porch.",
+      "choices": [
+        "into",
+        "out of",
+        "toward",
+        "around",
+        "past"
+      ],
+      "answer": 1,
+      "why": "Step 1 — Identify the clue. Out of expresses movement from inside to outside. He leaves the house and ends on the porch.\nStep 2 — Apply the rule. Out of expresses movement from inside to outside. He leaves the house and ends on the porch.\nStep 3 — Check each choice:\n• into — Incorrect here. Use into for movement from outside to inside, such as walk into a room. It can also describe continuation into a later period, as in work into the evening. Into means entering; the sentence says he ends outside. To step into the house and then stand outside would require an additional unmentioned exit.\n• out of — Correct. Out of expresses movement from inside to outside. He leaves the house and ends on the porch.\n• toward — Incorrect here. Use toward for movement in the direction of something, getting closer to it. Toward means approaching the house, not exiting from it.\n• around — Incorrect here. Use around for a route surrounding or avoiding something, such as around a building. Around describes a route surrounding the house, not the exit onto the porch.\n• past — Incorrect here. Use past for movement beyond a reference point, such as walk past a shop. Past means going beyond the house, not stepping from inside to the porch.\nWhen to use out of — Use out of for movement from inside to outside, such as out of a room.\nWhen not to use it — Do not use out of for entry (into) or merely approaching something (toward).\nCompleted sentence — He stepped out of the house and stood outside on the porch.\nAnswer: out of",
+      "cite": "Original grammar practice: prepositions of movement"
+    },
+    {
+      "id": "en3-020",
+      "area": "verbal_en",
+      "topic": "Prepositions of Movement",
+      "practiceType": "prepositions-movement",
+      "q": "They walked ______ the road from one side to the other.",
+      "choices": [
+        "along",
+        "toward",
+        "across",
+        "away from",
+        "around"
+      ],
+      "answer": 2,
+      "why": "Step 1 — Identify the clue. Across describes movement from one side to the other. Along would mean following the length of the road.\nStep 2 — Apply the rule. Across describes movement from one side to the other. Along would mean following the length of the road.\nStep 3 — Check each choice:\n• along — Incorrect here. Use along for movement following the length of something, such as along a road. Along follows the road’s length; the sentence describes going from one side to the other.\n• toward — Incorrect here. Use toward for movement in the direction of something, getting closer to it. Toward means approaching the road; it does not express crossing it.\n• across — Correct. Across describes movement from one side to the other. Along would mean following the length of the road.\n• away from — Incorrect here. Use away from for movement that increases the distance from something. Away from means leaving the road behind, not crossing to the other side.\n• around — Incorrect here. Use around for a route surrounding or avoiding something, such as around a building. Around describes a route around something; the sentence describes crossing the road itself.\nWhen to use across — Use across for movement from one side to the other, such as across a road.\nWhen not to use it — Do not use across for following the length of a road (along) or merely approaching it (toward).\nCompleted sentence — They walked across the road from one side to the other.\nAnswer: across",
+      "cite": "Original grammar practice: prepositions of movement"
+    },
+    {
+      "id": "en3-021",
+      "area": "verbal_en",
+      "topic": "Prepositions of Movement",
+      "practiceType": "prepositions-movement",
+      "q": "The train traveled ______ the tunnel, entering one end and leaving the other.",
+      "choices": [
+        "over",
+        "around",
+        "toward",
+        "through",
+        "away from"
+      ],
+      "answer": 3,
+      "why": "Step 1 — Identify the clue. Through means passing inside something and out the other side. The train passes inside the tunnel.\nStep 2 — Apply the rule. Through means passing inside something and out the other side. The train passes inside the tunnel.\nStep 3 — Check each choice:\n• over — Incorrect here. Use over for movement above or across the top of something, such as jump over a fence. Over would describe a route above the tunnel, not inside it.\n• around — Incorrect here. Use around for a route surrounding or avoiding something, such as around a building. Around would bypass the tunnel instead of entering it.\n• toward — Incorrect here. Use toward for movement in the direction of something, getting closer to it. Toward describes approaching the tunnel, not entering and leaving its opposite end.\n• through — Correct. Through means passing inside something and out the other side. The train passes inside the tunnel.\n• away from — Incorrect here. Use away from for movement that increases the distance from something. Away from describes getting farther from the tunnel, not passing inside it.\nWhen to use through — Use through for a path inside something and out the other side, such as through a tunnel.\nWhen not to use it — Do not use through when the route goes above (over) or bypasses (around) the object.\nCompleted sentence — The train traveled through the tunnel, entering one end and leaving the other.\nAnswer: through",
+      "cite": "Original grammar practice: prepositions of movement"
+    },
+    {
+      "id": "en3-022",
+      "area": "verbal_en",
+      "topic": "Prepositions of Movement",
+      "practiceType": "prepositions-movement",
+      "q": "She walked ______ the station, getting closer to it with every step.",
+      "choices": [
+        "away from",
+        "out of",
+        "past",
+        "around",
+        "toward"
+      ],
+      "answer": 4,
+      "why": "Step 1 — Identify the clue. Toward indicates movement in the direction of something. Getting closer identifies this direction.\nStep 2 — Apply the rule. Toward indicates movement in the direction of something. Getting closer identifies this direction.\nStep 3 — Check each choice:\n• away from — Incorrect here. Use away from for movement that increases the distance from something. Away from increases the distance, contradicting getting closer.\n• out of — Incorrect here. Use out of for movement from inside to outside, such as out of a room. Out of describes leaving the station from inside, not approaching it.\n• past — Incorrect here. Use past for movement beyond a reference point, such as walk past a shop. Past describes going beyond the station, not continued approach.\n• around — Incorrect here. Use around for a route surrounding or avoiding something, such as around a building. Around describes a surrounding route, not specifically getting closer with every step.\n• toward — Correct. Toward indicates movement in the direction of something. Getting closer identifies this direction.\nWhen to use toward — Use toward for movement in the direction of something, getting closer to it.\nWhen not to use it — Do not use toward when the distance is increasing (away from). Toward does not by itself say the destination was reached.\nCompleted sentence — She walked toward the station, getting closer to it with every step.\nAnswer: toward",
+      "cite": "Original grammar practice: prepositions of movement"
+    },
+    {
+      "id": "en3-023",
+      "area": "verbal_en",
+      "topic": "Prepositions of Movement",
+      "practiceType": "prepositions-movement",
+      "q": "The child ran ______ the barking dog, increasing the distance between them.",
+      "choices": [
+        "away from",
+        "toward",
+        "into",
+        "over",
+        "through"
+      ],
+      "answer": 0,
+      "why": "Step 1 — Identify the clue. Away from indicates movement that increases the distance from something. The child gets farther from the dog.\nStep 2 — Apply the rule. Away from indicates movement that increases the distance from something. The child gets farther from the dog.\nStep 3 — Check each choice:\n• away from — Correct. Away from indicates movement that increases the distance from something. The child gets farther from the dog.\n• toward — Incorrect here. Use toward for movement in the direction of something, getting closer to it. Toward means getting closer, the opposite of the stated movement.\n• into — Incorrect here. Use into for movement from outside to inside, such as walk into a room. It can also describe continuation into a later period, as in work into the evening. Into describes entry or collision, not increasing separation.\n• over — Incorrect here. Use over for movement above or across the top of something, such as jump over a fence. Over describes passing above something, not the direction of increasing distance asked for here.\n• through — Incorrect here. Use through for a path inside something and out the other side, such as through a tunnel. Through describes a path inside something; a dog is not a passage, and this does not express moving farther away.\nWhen to use away from — Use away from for movement that increases the distance from something.\nWhen not to use it — Do not use away from when the person is getting closer (toward).\nCompleted sentence — The child ran away from the barking dog, increasing the distance between them.\nAnswer: away from",
+      "cite": "Original grammar practice: prepositions of movement"
+    },
+    {
+      "id": "en3-024",
+      "area": "verbal_en",
+      "topic": "Prepositions of Movement",
+      "practiceType": "prepositions-movement",
+      "q": "He climbed ______ the stairs from the ground floor to the second floor.",
+      "choices": [
+        "down",
+        "up",
+        "under",
+        "around",
+        "away from"
+      ],
+      "answer": 1,
+      "why": "Step 1 — Identify the clue. Up indicates movement to a higher level. He goes from the ground floor to the second floor.\nStep 2 — Apply the rule. Up indicates movement to a higher level. He goes from the ground floor to the second floor.\nStep 3 — Check each choice:\n• down — Incorrect here. Use down for movement to a lower level, such as down the stairs. Down would lead to a lower floor, the opposite direction.\n• up — Correct. Up indicates movement to a higher level. He goes from the ground floor to the second floor.\n• under — Incorrect here. Use under for a position beneath something, such as under a bed. Under describes a position beneath the stairs, not climbing them.\n• around — Incorrect here. Use around for a route surrounding or avoiding something, such as around a building. Around describes a route surrounding the stairs, not ascending them.\n• away from — Incorrect here. Use away from for movement that increases the distance from something. Away from means leaving the stairs, not climbing to a higher floor.\nWhen to use up — Use up for movement to a higher level, such as up the stairs.\nWhen not to use it — Do not use up for movement to a lower level (down).\nCompleted sentence — He climbed up the stairs from the ground floor to the second floor.\nAnswer: up",
+      "cite": "Original grammar practice: prepositions of movement"
+    },
+    {
+      "id": "en3-025",
+      "area": "verbal_en",
+      "topic": "Prepositions of Movement",
+      "practiceType": "prepositions-movement",
+      "q": "She walked ______ the stairs from the second floor to the ground floor.",
+      "choices": [
+        "up",
+        "under",
+        "down",
+        "around",
+        "away from"
+      ],
+      "answer": 2,
+      "why": "Step 1 — Identify the clue. Down indicates movement to a lower level. She goes from the second floor to the ground floor.\nStep 2 — Apply the rule. Down indicates movement to a lower level. She goes from the second floor to the ground floor.\nStep 3 — Check each choice:\n• up — Incorrect here. Use up for movement to a higher level, such as up the stairs. Up would lead to a higher floor, the opposite direction.\n• under — Incorrect here. Use under for a position beneath something, such as under a bed. Under describes being beneath the stairs, not descending them.\n• down — Correct. Down indicates movement to a lower level. She goes from the second floor to the ground floor.\n• around — Incorrect here. Use around for a route surrounding or avoiding something, such as around a building. Around describes a surrounding route, not walking down the steps.\n• away from — Incorrect here. Use away from for movement that increases the distance from something. Away from means leaving the stairs, not using them to reach a lower floor.\nWhen to use down — Use down for movement to a lower level, such as down the stairs.\nWhen not to use it — Do not use down for movement to a higher level (up).\nCompleted sentence — She walked down the stairs from the second floor to the ground floor.\nAnswer: down",
+      "cite": "Original grammar practice: prepositions of movement"
+    }
+  ]
+}

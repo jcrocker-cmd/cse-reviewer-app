@@ -1,0 +1,475 @@
+{
+  "source": "Percentage and fraction practice plus teacher screenshot numerical questions",
+  "questions": [
+    {
+      "id": "num-384",
+      "area": "numerical",
+      "topic": "Percent",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "percent-of-fraction",
+      "q": "What is 20% of 1/2?",
+      "choices": [
+        "1/10",
+        "1/5",
+        "2/5",
+        "1/20",
+        "1/2"
+      ],
+      "answer": 0,
+      "why": "Key idea — “Of” means multiply. Change the percent to a fraction over 100.\nStep 1 — 20% = 20/100.\nStep 2 — (20/100) × (1/2) = 20/200.\nStep 3 — Divide the numerator and denominator by 20: 20/200 = 1/10.\nWatch out — Multiply by the given fraction; do not divide by it. Because 20% is less than 100%, the answer must be smaller than 1/2.\nAnswer: 1/10",
+      "cite": "Original practice question requested by John: percentage of a fraction"
+    },
+    {
+      "id": "num-385",
+      "area": "numerical",
+      "topic": "Percent",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "percent-of-fraction",
+      "q": "What is 25% of 3/4?",
+      "choices": [
+        "3/8",
+        "3/16",
+        "1/4",
+        "3/4",
+        "1/16"
+      ],
+      "answer": 1,
+      "why": "Key idea — “Of” means multiply. Change the percent to a fraction over 100.\nStep 1 — 25% = 25/100.\nStep 2 — (25/100) × (3/4) = 75/400.\nStep 3 — Divide the numerator and denominator by 25: 75/400 = 3/16.\nWatch out — Multiply by the given fraction; do not divide by it. Because 25% is less than 100%, the answer must be smaller than 3/4.\nAnswer: 3/16",
+      "cite": "Original practice question requested by John: percentage of a fraction"
+    },
+    {
+      "id": "num-386",
+      "area": "numerical",
+      "topic": "Percent",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "percent-of-fraction",
+      "q": "What is 40% of 5/8?",
+      "choices": [
+        "5/16",
+        "1/2",
+        "1/4",
+        "2/5",
+        "1/8"
+      ],
+      "answer": 2,
+      "why": "Key idea — “Of” means multiply. Change the percent to a fraction over 100.\nStep 1 — 40% = 40/100.\nStep 2 — (40/100) × (5/8) = 200/800.\nStep 3 — Divide the numerator and denominator by 200: 200/800 = 1/4.\nWatch out — Multiply by the given fraction; do not divide by it. Because 40% is less than 100%, the answer must be smaller than 5/8.\nAnswer: 1/4",
+      "cite": "Original practice question requested by John: percentage of a fraction"
+    },
+    {
+      "id": "num-387",
+      "area": "numerical",
+      "topic": "Percent",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "percent-of-fraction",
+      "q": "What is 60% of 2/3?",
+      "choices": [
+        "1/5",
+        "3/5",
+        "2/3",
+        "2/5",
+        "1/3"
+      ],
+      "answer": 3,
+      "why": "Key idea — “Of” means multiply. Change the percent to a fraction over 100.\nStep 1 — 60% = 60/100.\nStep 2 — (60/100) × (2/3) = 120/300.\nStep 3 — Divide the numerator and denominator by 60: 120/300 = 2/5.\nWatch out — Multiply by the given fraction; do not divide by it. Because 60% is less than 100%, the answer must be smaller than 2/3.\nAnswer: 2/5",
+      "cite": "Original practice question requested by John: percentage of a fraction"
+    },
+    {
+      "id": "num-388",
+      "area": "numerical",
+      "topic": "Percent",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "percent-of-fraction",
+      "q": "What is 75% of 4/5?",
+      "choices": [
+        "3/4",
+        "4/5",
+        "1/5",
+        "2/5",
+        "3/5"
+      ],
+      "answer": 4,
+      "why": "Key idea — “Of” means multiply. Change the percent to a fraction over 100.\nStep 1 — 75% = 75/100.\nStep 2 — (75/100) × (4/5) = 300/500.\nStep 3 — Divide the numerator and denominator by 100: 300/500 = 3/5.\nWatch out — Multiply by the given fraction; do not divide by it. Because 75% is less than 100%, the answer must be smaller than 4/5.\nAnswer: 3/5",
+      "cite": "Original practice question requested by John: percentage of a fraction"
+    },
+    {
+      "id": "num-389",
+      "area": "numerical",
+      "topic": "Percent",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "percent-of-fraction",
+      "q": "What is 10% of 7/10?",
+      "choices": [
+        "7/100",
+        "7/10",
+        "1/10",
+        "7/20",
+        "1/7"
+      ],
+      "answer": 0,
+      "why": "Key idea — “Of” means multiply. Change the percent to a fraction over 100.\nStep 1 — 10% = 10/100.\nStep 2 — (10/100) × (7/10) = 70/1000.\nStep 3 — Divide the numerator and denominator by 10: 70/1000 = 7/100.\nWatch out — Multiply by the given fraction; do not divide by it. Because 10% is less than 100%, the answer must be smaller than 7/10.\nAnswer: 7/100",
+      "cite": "Original practice question requested by John: percentage of a fraction"
+    },
+    {
+      "id": "num-390",
+      "area": "numerical",
+      "topic": "Percent",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "percent-of-fraction",
+      "q": "What is 30% of 5/6?",
+      "choices": [
+        "3/10",
+        "1/4",
+        "5/18",
+        "1/6",
+        "5/6"
+      ],
+      "answer": 1,
+      "why": "Key idea — “Of” means multiply. Change the percent to a fraction over 100.\nStep 1 — 30% = 30/100.\nStep 2 — (30/100) × (5/6) = 150/600.\nStep 3 — Divide the numerator and denominator by 150: 150/600 = 1/4.\nWatch out — Multiply by the given fraction; do not divide by it. Because 30% is less than 100%, the answer must be smaller than 5/6.\nAnswer: 1/4",
+      "cite": "Original practice question requested by John: percentage of a fraction"
+    },
+    {
+      "id": "num-391",
+      "area": "numerical",
+      "topic": "Percent",
+      "subarea": "Math problems and basic operations",
+      "practiceType": "percent-of-fraction",
+      "q": "What is 50% of 3/7?",
+      "choices": [
+        "3/7",
+        "1/7",
+        "3/14",
+        "1/2",
+        "6/7"
+      ],
+      "answer": 2,
+      "why": "Key idea — “Of” means multiply. Change the percent to a fraction over 100.\nStep 1 — 50% = 50/100.\nStep 2 — (50/100) × (3/7) = 150/700.\nStep 3 — Divide the numerator and denominator by 50: 150/700 = 3/14.\nWatch out — Multiply by the given fraction; do not divide by it. Because 50% is less than 100%, the answer must be smaller than 3/7.\nAnswer: 3/14",
+      "cite": "Original practice question requested by John: percentage of a fraction"
+    },
+    {
+      "id": "num-392",
+      "area": "numerical",
+      "topic": "Fractions",
+      "practiceType": "fraction-of-whole",
+      "q": "What is 3/5 of 150?",
+      "choices": [
+        "60",
+        "75",
+        "90",
+        "100",
+        "30"
+      ],
+      "answer": 2,
+      "why": "Key idea — “Of” means multiply. To find 3/5 of a whole number, divide by 5, then multiply by 3.\nStep 1 — Find one of 5 equal parts: 150 ÷ 5 = 30.\nStep 2 — Take 3 of those equal parts: 30 × 3 = 90.\nCheck — 90/150 simplifies to 3/5. Since 3/5 is less than 1, 90 is less than 150.\nWatch out — 30 is only one part; the question asks for 3 parts. Do not reverse the fraction.\nAnswer: 90",
+      "cite": "User-provided teacher screenshot Screenshot_20261218_212952.jpg · exact question copy; original explanation",
+      "screenshot": "Screenshot_20261218_212952.jpg"
+    },
+    {
+      "id": "num-393",
+      "area": "numerical",
+      "topic": "Fractions",
+      "practiceType": "fraction-of-whole",
+      "q": "What is 2/3 of 180?",
+      "choices": [
+        "60",
+        "120",
+        "90",
+        "270",
+        "360"
+      ],
+      "answer": 1,
+      "why": "Key idea — “Of” means multiply. To find 2/3 of a whole number, divide by 3, then multiply by 2.\nStep 1 — Find one of 3 equal parts: 180 ÷ 3 = 60.\nStep 2 — Take 2 of those equal parts: 60 × 2 = 120.\nCheck — 120/180 simplifies to 2/3. Since 2/3 is less than 1, 120 is less than 180.\nWatch out — 60 is only one part; the question asks for 2 parts. Do not reverse the fraction.\nAnswer: 120",
+      "cite": "Original same-method practice requested by John"
+    },
+    {
+      "id": "num-394",
+      "area": "numerical",
+      "topic": "Fractions",
+      "practiceType": "fraction-of-whole",
+      "q": "What is 3/4 of 240?",
+      "choices": [
+        "180",
+        "60",
+        "80",
+        "320",
+        "720"
+      ],
+      "answer": 0,
+      "why": "Key idea — “Of” means multiply. To find 3/4 of a whole number, divide by 4, then multiply by 3.\nStep 1 — Find one of 4 equal parts: 240 ÷ 4 = 60.\nStep 2 — Take 3 of those equal parts: 60 × 3 = 180.\nCheck — 180/240 simplifies to 3/4. Since 3/4 is less than 1, 180 is less than 240.\nWatch out — 60 is only one part; the question asks for 3 parts. Do not reverse the fraction.\nAnswer: 180",
+      "cite": "Original same-method practice requested by John"
+    },
+    {
+      "id": "num-395",
+      "area": "numerical",
+      "topic": "Fractions",
+      "practiceType": "fraction-of-whole",
+      "q": "What is 5/6 of 210?",
+      "choices": [
+        "35",
+        "42",
+        "175",
+        "252",
+        "1050"
+      ],
+      "answer": 2,
+      "why": "Key idea — “Of” means multiply. To find 5/6 of a whole number, divide by 6, then multiply by 5.\nStep 1 — Find one of 6 equal parts: 210 ÷ 6 = 35.\nStep 2 — Take 5 of those equal parts: 35 × 5 = 175.\nCheck — 175/210 simplifies to 5/6. Since 5/6 is less than 1, 175 is less than 210.\nWatch out — 35 is only one part; the question asks for 5 parts. Do not reverse the fraction.\nAnswer: 175",
+      "cite": "Original same-method practice requested by John"
+    },
+    {
+      "id": "num-396",
+      "area": "numerical",
+      "topic": "Fractions",
+      "practiceType": "fraction-of-whole",
+      "q": "What is 4/7 of 280?",
+      "choices": [
+        "40",
+        "70",
+        "160",
+        "1960",
+        "1120"
+      ],
+      "answer": 2,
+      "why": "Key idea — “Of” means multiply. To find 4/7 of a whole number, divide by 7, then multiply by 4.\nStep 1 — Find one of 7 equal parts: 280 ÷ 7 = 40.\nStep 2 — Take 4 of those equal parts: 40 × 4 = 160.\nCheck — 160/280 simplifies to 4/7. Since 4/7 is less than 1, 160 is less than 280.\nWatch out — 40 is only one part; the question asks for 4 parts. Do not reverse the fraction.\nAnswer: 160",
+      "cite": "Original same-method practice requested by John"
+    },
+    {
+      "id": "num-397",
+      "area": "numerical",
+      "topic": "Fractions",
+      "practiceType": "fraction-of-whole",
+      "q": "What is 7/8 of 320?",
+      "choices": [
+        "40",
+        "280",
+        "2240",
+        "2560",
+        "45"
+      ],
+      "answer": 1,
+      "why": "Key idea — “Of” means multiply. To find 7/8 of a whole number, divide by 8, then multiply by 7.\nStep 1 — Find one of 8 equal parts: 320 ÷ 8 = 40.\nStep 2 — Take 7 of those equal parts: 40 × 7 = 280.\nCheck — 280/320 simplifies to 7/8. Since 7/8 is less than 1, 280 is less than 320.\nWatch out — 40 is only one part; the question asks for 7 parts. Do not reverse the fraction.\nAnswer: 280",
+      "cite": "Original same-method practice requested by John"
+    },
+    {
+      "id": "num-398",
+      "area": "numerical",
+      "topic": "Fractions",
+      "practiceType": "fraction-of-whole",
+      "q": "What is 5/9 of 450?",
+      "choices": [
+        "50",
+        "90",
+        "250",
+        "810",
+        "2250"
+      ],
+      "answer": 2,
+      "why": "Key idea — “Of” means multiply. To find 5/9 of a whole number, divide by 9, then multiply by 5.\nStep 1 — Find one of 9 equal parts: 450 ÷ 9 = 50.\nStep 2 — Take 5 of those equal parts: 50 × 5 = 250.\nCheck — 250/450 simplifies to 5/9. Since 5/9 is less than 1, 250 is less than 450.\nWatch out — 50 is only one part; the question asks for 5 parts. Do not reverse the fraction.\nAnswer: 250",
+      "cite": "Original same-method practice requested by John"
+    },
+    {
+      "id": "num-399",
+      "area": "numerical",
+      "topic": "Percent",
+      "practiceType": "percent-of-whole",
+      "q": "What is 30% of 350?",
+      "choices": [
+        "95",
+        "100",
+        "105",
+        "115",
+        "35"
+      ],
+      "answer": 2,
+      "why": "Key idea — Percent means out of 100, and “of” means multiply.\nStep 1 — Write 30% as 30/100 and simplify: 3/10.\nStep 2 — Divide the whole by the denominator: 350 ÷ 10 = 35.\nStep 3 — Multiply by the numerator: 35 × 3 = 105.\nCheck — 105 ÷ 350 × 100 = 30%.\nWatch out — The question asks only for the percentage amount, not the whole plus or minus that amount.\nAnswer: 105",
+      "cite": "User-provided teacher screenshot Screenshot_20261218_212948.jpg · exact question copy; original explanation",
+      "screenshot": "Screenshot_20261218_212948.jpg"
+    },
+    {
+      "id": "num-400",
+      "area": "numerical",
+      "topic": "Percent",
+      "practiceType": "percent-of-whole",
+      "q": "What is 20% of 140?",
+      "choices": [
+        "14",
+        "28",
+        "20",
+        "70",
+        "120"
+      ],
+      "answer": 1,
+      "why": "Key idea — Percent means out of 100, and “of” means multiply.\nStep 1 — Write 20% as 20/100 and simplify: 1/5.\nStep 2 — Divide the whole by the denominator: 140 ÷ 5 = 28.\nStep 3 — Multiply by the numerator: 28 × 1 = 28.\nCheck — 28 ÷ 140 × 100 = 20%.\nWatch out — The question asks only for the percentage amount, not the whole plus or minus that amount.\nAnswer: 28",
+      "cite": "Original same-method practice requested by John"
+    },
+    {
+      "id": "num-401",
+      "area": "numerical",
+      "topic": "Percent",
+      "practiceType": "percent-of-whole",
+      "q": "What is 35% of 240?",
+      "choices": [
+        "35",
+        "24",
+        "840",
+        "84",
+        "156"
+      ],
+      "answer": 3,
+      "why": "Key idea — Percent means out of 100, and “of” means multiply.\nStep 1 — Write 35% as 35/100 and simplify: 7/20.\nStep 2 — Divide the whole by the denominator: 240 ÷ 20 = 12.\nStep 3 — Multiply by the numerator: 12 × 7 = 84.\nCheck — 84 ÷ 240 × 100 = 35%.\nWatch out — The question asks only for the percentage amount, not the whole plus or minus that amount.\nAnswer: 84",
+      "cite": "Original same-method practice requested by John"
+    },
+    {
+      "id": "num-402",
+      "area": "numerical",
+      "topic": "Percent",
+      "practiceType": "percent-of-whole",
+      "q": "What is 15% of 360?",
+      "choices": [
+        "36",
+        "15",
+        "54",
+        "306",
+        "540"
+      ],
+      "answer": 2,
+      "why": "Key idea — Percent means out of 100, and “of” means multiply.\nStep 1 — Write 15% as 15/100 and simplify: 3/20.\nStep 2 — Divide the whole by the denominator: 360 ÷ 20 = 18.\nStep 3 — Multiply by the numerator: 18 × 3 = 54.\nCheck — 54 ÷ 360 × 100 = 15%.\nWatch out — The question asks only for the percentage amount, not the whole plus or minus that amount.\nAnswer: 54",
+      "cite": "Original same-method practice requested by John"
+    },
+    {
+      "id": "num-403",
+      "area": "numerical",
+      "topic": "Permutations",
+      "practiceType": "repeated-letter-arrangements",
+      "q": "How many different arrangements can be made from the letters of the word BANANA?",
+      "choices": [
+        "30",
+        "60",
+        "120",
+        "720",
+        "360"
+      ],
+      "answer": 1,
+      "why": "Key idea — Swapping identical letters does not create a new arrangement. Divide the factorial of the total letters by the factorial of each repeated-letter count.\nStep 1 — BANANA has 6 letters. A occurs 3 times; N occurs 2 times.\nStep 2 — Set up 6! ÷ (3! × 2!). Here n! means n × (n − 1) × ... × 1.\nStep 3 — 6! = 6 × 5 × 4 × 3 × 2 × 1 = 720. The denominator is 6 × 2 = 12.\nStep 4 — 720 ÷ 12 = 60.\nTeacher’s shortcut — Cancel 3 × 2 × 1 from 6! against 3!, leaving (6 × 5 × 4) ÷ (2 × 1) = 120 ÷ 2 = 60.\nWatch out — 6! alone counts arrangements of identical letters more than once. Divide for every repeated letter, not just one.\nAnswer: 60",
+      "cite": "User-provided teacher screenshot Screenshot_20261218_222859.jpg · exact question copy; original explanation",
+      "screenshot": "Screenshot_20261218_222859.jpg"
+    },
+    {
+      "id": "num-404",
+      "area": "numerical",
+      "topic": "Permutations",
+      "practiceType": "repeated-letter-arrangements",
+      "q": "How many different arrangements can be made from the letters of the word APPLE?",
+      "choices": [
+        "120",
+        "20",
+        "60",
+        "30",
+        "240"
+      ],
+      "answer": 2,
+      "why": "Key idea — Swapping identical letters does not create a new arrangement. Divide the factorial of the total letters by the factorial of each repeated-letter count.\nStep 1 — APPLE has 5 letters. P occurs 2 times.\nStep 2 — Set up 5! ÷ (2!). Here n! means n × (n − 1) × ... × 1.\nStep 3 — 5! = 5 × 4 × 3 × 2 × 1 = 120. The denominator is 2 = 2.\nStep 4 — 120 ÷ 2 = 60.\nWatch out — 5! alone counts arrangements of identical letters more than once. Divide for every repeated letter, not just one.\nAnswer: 60",
+      "cite": "Original same-method practice requested by John"
+    },
+    {
+      "id": "num-405",
+      "area": "numerical",
+      "topic": "Permutations",
+      "practiceType": "repeated-letter-arrangements",
+      "q": "How many different arrangements can be made from the letters of the word LETTER?",
+      "choices": [
+        "720",
+        "360",
+        "120",
+        "180",
+        "60"
+      ],
+      "answer": 3,
+      "why": "Key idea — Swapping identical letters does not create a new arrangement. Divide the factorial of the total letters by the factorial of each repeated-letter count.\nStep 1 — LETTER has 6 letters. E occurs 2 times; T occurs 2 times.\nStep 2 — Set up 6! ÷ (2! × 2!). Here n! means n × (n − 1) × ... × 1.\nStep 3 — 6! = 6 × 5 × 4 × 3 × 2 × 1 = 720. The denominator is 2 × 2 = 4.\nStep 4 — 720 ÷ 4 = 180.\nWatch out — 6! alone counts arrangements of identical letters more than once. Divide for every repeated letter, not just one.\nAnswer: 180",
+      "cite": "Original same-method practice requested by John"
+    },
+    {
+      "id": "num-406",
+      "area": "numerical",
+      "topic": "Permutations",
+      "practiceType": "repeated-letter-arrangements",
+      "q": "How many different arrangements can be made from the letters of the word MAMMA?",
+      "choices": [
+        "10",
+        "20",
+        "30",
+        "60",
+        "120"
+      ],
+      "answer": 0,
+      "why": "Key idea — Swapping identical letters does not create a new arrangement. Divide the factorial of the total letters by the factorial of each repeated-letter count.\nStep 1 — MAMMA has 5 letters. M occurs 3 times; A occurs 2 times.\nStep 2 — Set up 5! ÷ (3! × 2!). Here n! means n × (n − 1) × ... × 1.\nStep 3 — 5! = 5 × 4 × 3 × 2 × 1 = 120. The denominator is 6 × 2 = 12.\nStep 4 — 120 ÷ 12 = 10.\nWatch out — 5! alone counts arrangements of identical letters more than once. Divide for every repeated letter, not just one.\nAnswer: 10",
+      "cite": "Original same-method practice requested by John"
+    },
+    {
+      "id": "num-407",
+      "area": "numerical",
+      "topic": "Permutations",
+      "practiceType": "repeated-letter-arrangements",
+      "q": "How many different arrangements can be made from the letters of the word COCOA?",
+      "choices": [
+        "120",
+        "60",
+        "30",
+        "20",
+        "10"
+      ],
+      "answer": 2,
+      "why": "Key idea — Swapping identical letters does not create a new arrangement. Divide the factorial of the total letters by the factorial of each repeated-letter count.\nStep 1 — COCOA has 5 letters. C occurs 2 times; O occurs 2 times.\nStep 2 — Set up 5! ÷ (2! × 2!). Here n! means n × (n − 1) × ... × 1.\nStep 3 — 5! = 5 × 4 × 3 × 2 × 1 = 120. The denominator is 2 × 2 = 4.\nStep 4 — 120 ÷ 4 = 30.\nWatch out — 5! alone counts arrangements of identical letters more than once. Divide for every repeated letter, not just one.\nAnswer: 30",
+      "cite": "Original same-method practice requested by John"
+    },
+    {
+      "id": "num-408",
+      "area": "numerical",
+      "topic": "Permutations",
+      "practiceType": "repeated-letter-arrangements",
+      "q": "How many different arrangements can be made from the letters of the word PAPAYA?",
+      "choices": [
+        "720",
+        "360",
+        "120",
+        "30",
+        "60"
+      ],
+      "answer": 4,
+      "why": "Key idea — Swapping identical letters does not create a new arrangement. Divide the factorial of the total letters by the factorial of each repeated-letter count.\nStep 1 — PAPAYA has 6 letters. P occurs 2 times; A occurs 3 times.\nStep 2 — Set up 6! ÷ (2! × 3!). Here n! means n × (n − 1) × ... × 1.\nStep 3 — 6! = 6 × 5 × 4 × 3 × 2 × 1 = 720. The denominator is 2 × 6 = 12.\nStep 4 — 720 ÷ 12 = 60.\nWatch out — 6! alone counts arrangements of identical letters more than once. Divide for every repeated letter, not just one.\nAnswer: 60",
+      "cite": "Original same-method practice requested by John"
+    },
+    {
+      "id": "num-409",
+      "area": "numerical",
+      "topic": "Permutations",
+      "practiceType": "repeated-letter-arrangements",
+      "q": "How many different arrangements can be made from the letters of the word SUCCESS?",
+      "choices": [
+        "5040",
+        "2520",
+        "840",
+        "420",
+        "210"
+      ],
+      "answer": 3,
+      "why": "Key idea — Swapping identical letters does not create a new arrangement. Divide the factorial of the total letters by the factorial of each repeated-letter count.\nStep 1 — SUCCESS has 7 letters. S occurs 3 times; C occurs 2 times.\nStep 2 — Set up 7! ÷ (3! × 2!). Here n! means n × (n − 1) × ... × 1.\nStep 3 — 7! = 7 × 6 × 5 × 4 × 3 × 2 × 1 = 5040. The denominator is 6 × 2 = 12.\nStep 4 — 5040 ÷ 12 = 420.\nWatch out — 7! alone counts arrangements of identical letters more than once. Divide for every repeated letter, not just one.\nAnswer: 420",
+      "cite": "Original same-method practice requested by John"
+    },
+    {
+      "id": "num-410",
+      "area": "numerical",
+      "topic": "Permutations",
+      "practiceType": "repeated-letter-arrangements",
+      "q": "How many different arrangements can be made from the letters of the word BALLOON?",
+      "choices": [
+        "5040",
+        "2520",
+        "1260",
+        "840",
+        "420"
+      ],
+      "answer": 2,
+      "why": "Key idea — Swapping identical letters does not create a new arrangement. Divide the factorial of the total letters by the factorial of each repeated-letter count.\nStep 1 — BALLOON has 7 letters. L occurs 2 times; O occurs 2 times.\nStep 2 — Set up 7! ÷ (2! × 2!). Here n! means n × (n − 1) × ... × 1.\nStep 3 — 7! = 7 × 6 × 5 × 4 × 3 × 2 × 1 = 5040. The denominator is 2 × 2 = 4.\nStep 4 — 5040 ÷ 4 = 1260.\nWatch out — 7! alone counts arrangements of identical letters more than once. Divide for every repeated letter, not just one.\nAnswer: 1260",
+      "cite": "Original same-method practice requested by John"
+    }
+  ]
+}
